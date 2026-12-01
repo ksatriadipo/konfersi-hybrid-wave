@@ -1,0 +1,9 @@
+{
+  "name": "konfersi-hybrid-wave",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Halaman Konfersi Hybrid Wave", "onAutoForward": "openBrowser" }
+  },
+  "postAttachCommand": "nohup python3 -m http.server 8000 >/tmp/http.log 2>&1 &"
+}

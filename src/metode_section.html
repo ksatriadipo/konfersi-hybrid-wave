@@ -1,0 +1,695 @@
+<!-- ================================================================ METODE KONFERSI WAVE -->
+<section class="tab" id="metode">
+  <div class="card pad mhero">
+    <div class="eyebrow">Belajar ulang dari nol · ±45–60 menit</div>
+    <h2>Metode Konfersi Wave, dijelaskan pelan-pelan</h2>
+    <p class="lead" style="margin-bottom:6px">Halaman ini ditulis untuk yang sudah lama tidak menyentuh metode numerik. Setiap tahap dimulai dari
+      <b>pertanyaan yang dijawab</b>, lalu <b>intuisi</b>, lalu <b>demo yang bisa digeser</b>, baru <b>rumus</b>. Rumus lengkap selalu ada di kotak
+      "Rumus lengkap", tetapi tidak wajib dibaca untuk paham alurnya. Istilah bergaris titik-titik bisa disorot untuk melihat artinya.</p>
+    <div class="prog">
+      <div class="bar"><i id="kwbar"></i></div><span id="kwprog">0/10 bagian dipahami</span>
+      <label class="tog"><input type="checkbox" id="kwall"> Buka semua rumus</label>
+      <button class="btn" id="kwreset">Reset progres</button>
+    </div>
+    <div class="toc" id="kwtoc">
+      <a href="#m-masalah" data-k="masalah">0 · Masalahnya</a>
+      <a href="#m-bekal" data-k="bekal">Bekal numerik</a>
+      <a href="#m-input" data-k="input">1 · Input</a>
+      <a href="#m-calib" data-k="calib">2 · Kalibrasi</a>
+      <a href="#m-pca" data-k="pca">3 · PCA</a>
+      <a href="#m-mda" data-k="mda">4 · MDA</a>
+      <a href="#m-swan" data-k="swan">5 · SWAN</a>
+      <a href="#m-rbf" data-k="rbf">6 · RBF</a>
+      <a href="#m-map" data-k="map">7 · Peta 2D</a>
+      <a href="#m-val" data-k="val">8 · Validasi</a>
+      <a href="#m-walk">Ikuti satu jam</a>
+    </div>
+  </div>
+
+  <!-- 0 MASALAH -->
+  <article class="card pad mstep" id="m-masalah">
+    <div class="hd"><span class="no">0</span><h3>Masalahnya: kenapa tidak jalankan SWAN saja?</h3></div>
+    <p class="ask">Pertanyaan klien: "Berapa tinggi gelombang di lokasi kami, setiap jam, selama 30 tahun?"</p>
+    <p>30 tahun = <b>±263.000 jam</b>. Data gelombang global (<span class="term" data-tip="Reanalisis ECMWF: model atmosfer + gelombang global yang 'disetel' dengan observasi, tersedia per jam sejak 1940, grid gelombang ±0,5° (±55 km).">ERA5</span>)
+      memang tersedia per jam, tetapi gridnya ±55 km dan hanya akurat di laut lepas. Di selat dan dekat pantai, gelombang berubah karena
+      dasar laut dan daratan: membelok (<span class="term" data-tip="Refraksi: gelombang membelok karena bagian yang di perairan dangkal bergerak lebih lambat, sehingga puncaknya cenderung sejajar kontur kedalaman.">refraksi</span>),
+      meninggi saat mendangkal (<span class="term" data-tip="Shoaling: saat gelombang masuk perairan dangkal, kecepatannya turun dan energinya 'menumpuk', sehingga tingginya naik sebelum pecah.">shoaling</span>),
+      tergerus gesekan dasar, lalu pecah. Untuk menghitung itu kita butuh model gelombang resolusi tinggi seperti <b>SWAN</b> (grid ±1 km).</p>
+    <p>Masalahnya waktu. Menjalankan SWAN terus-menerus 30 tahun butuh <b>±14 hari</b> komputasi untuk satu domain kecil. Kalau klien minta
+      ganti domain atau resolusi, ulang lagi 14 hari.</p>
+    <h4>Triknya: membuat "kamus"</h4>
+    <p>Kondisi laut lepas jam ini sering <i>sangat mirip</i> dengan kondisi di ribuan jam lain. Jadi tidak perlu menghitung setiap jam.
+      Cukup hitung sejumlah kecil kondisi yang mewakili semuanya, lalu "terjemahkan" sisanya.</p>
+    <div class="analog">
+      <div><b><span class="ix">MDA</span>Pilih entri kamus</b>Dari 263 ribu jam, pilih ±200 kondisi offshore yang <i>paling beragam</i>, termasuk badai yang jarang.</div>
+      <div><b><span class="ix">SWAN</span>Terjemahkan entri</b>Jalankan penerjemah yang mahal tapi akurat (SWAN) hanya untuk 200 entri itu. ±1 jam total.</div>
+      <div><b><span class="ix">RBF</span>Terjemahkan sisanya</b>Untuk tiap jam lain, cari entri yang mirip lalu campur hasilnya secara cerdas. Hitungan ini instan.</div>
+    </div>
+    <p style="margin-top:12px">Hasilnya ±63 menit, bukan 14 hari. Galat tambahannya kecil: ±4 cm Hs dibanding menjalankan SWAN langsung. Ide ini
+      dari Camus dkk. (2011), Universidad de Cantabria, yang kemudian dipakai luas (lihat tab Silsilah).</p>
+
+    <h4>Tonton dulu: seluruh alur dalam ±30 detik</h4>
+    <div class="demo anim" id="aStory">
+      <div class="dh">Animasi · seluruh alur</div>
+      <canvas></canvas>
+      <div class="scap"><span class="snum"></span><b class="stitle"></b><p class="stext"></p></div>
+      <div class="sctl"><button class="btn" data-a="prev" aria-label="Adegan sebelumnya">◀</button><button class="btn primary" data-a="play">⏸ Jeda</button><button class="btn" data-a="next" aria-label="Adegan berikutnya">▶</button><button class="btn" data-a="replay">↻ Ulang adegan</button><div class="sdots"></div></div>
+    </div>
+    <h4>Peta perjalanan</h4>
+    <div class="mflow">
+      <div class="phase">
+        <h4>Fase A · Data &amp; seleksi</h4>
+        <div class="pd">Bekerja dengan semua jam, tapi hanya angka (murah)</div>
+        <a class="node" href="#m-input"><b>1 · Input &amp; grid</b><span>Kumpulkan forcing, dasar laut, garis pantai</span></a>
+        <a class="node" href="#m-calib"><b>2 · Kalibrasi</b><span>Betulkan bias ERA5 pakai satelit</span></a>
+        <a class="node" href="#m-pca"><b>3 · PCA</b><span>Ringkas 19 angka per jam jadi ±14</span></a>
+        <a class="node" href="#m-mda"><b>4 · MDA</b><span>Pilih 200 jam paling beragam</span></a>
+      </div>
+      <div class="arrow">→</div>
+      <div class="phase">
+        <h4>Fase B · Simulasi</h4>
+        <div class="pd">Hanya 200 + 50 kasus, tapi fisika penuh (mahal)</div>
+        <a class="node" href="#m-swan"><b>5 · SWAN stasioner</b><span>Hitung gelombang di seluruh grid untuk tiap kasus</span></a>
+        <div class="note" style="margin-top:8px">6 kasus jalan paralel di Docker, ±1 menit per kasus.</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="phase">
+        <h4>Fase C · Rekonstruksi &amp; validasi</h4>
+        <div class="pd">Kembali ke semua jam (murah lagi)</div>
+        <a class="node" href="#m-rbf"><b>6 · RBF</b><span>Interpolasi dari 200 kasus ke 263 ribu jam</span></a>
+        <a class="node" href="#m-map"><b>7 · Peta 2D</b><span>Sama, untuk setiap sel grid + statistik</span></a>
+        <a class="node" href="#m-val"><b>8 · Validasi</b><span>Seberapa benar? Cek dengan kasus uji &amp; satelit</span></a>
+      </div>
+    </div>
+    <div class="dims" aria-label="Dimensi data di tiap tahap">
+      <span class="d">ERA5 <b>263rb</b> jam × <b>19</b> angka</span><span class="ar">→</span>
+      <span class="d">PCA <b>263rb × 14</b></span><span class="ar">→</span>
+      <span class="d">MDA <b>200 × 14</b></span><span class="ar">→</span>
+      <span class="d">SWAN <b>200</b> peta × 5977 sel</span><span class="ar">→</span>
+      <span class="d">RBF <b>263rb × 5977</b> nilai Hs</span><span class="ar">→</span>
+      <span class="d">Statistik &amp; produk</span>
+    </div>
+    <p class="cap">Angka dari run Selat Singapura 1995–2024.</p>
+    <label class="got"><input type="checkbox" data-got="masalah"><span>Saya paham kenapa perlu metode hibrida</span></label>
+  </article>
+
+  <!-- BEKAL -->
+  <article class="card pad mstep" id="m-bekal">
+    <div class="hd"><span class="no">★</span><h3>Bekal numerik 5 menit</h3></div>
+    <p class="ask">Enam konsep yang dipakai berulang. Buka yang terasa asing saja.</p>
+    <div class="refresh">
+      <details class="rf"><summary>Vektor &amp; jarak <small>· dipakai di PCA, MDA, RBF</small></summary>
+        <p>Kondisi laut pada satu jam bisa ditulis sebagai daftar angka, misalnya (Hs, periode, arah, angin…). Daftar angka ini disebut
+          <b>vektor</b>, dan bisa dibayangkan sebagai satu titik di "ruang kondisi" berdimensi banyak.</p>
+        <p>Dua jam dikatakan <b>mirip</b> bila titiknya berdekatan. Jarak yang dipakai adalah jarak Euclid, yaitu Pythagoras yang diperluas:</p>
+        <div class="eq">$$\lVert\mathbf x-\mathbf y\rVert=\sqrt{(x_1-y_1)^2+(x_2-y_2)^2+\dots+(x_d-y_d)^2}$$</div>
+        <p>Penting: "dekat" di sini artinya <i>kondisinya mirip</i>, bukan lokasinya berdekatan di peta.</p>
+      </details>
+      <details class="rf"><summary>Sistem persamaan linear &amp; invers <small>· dipakai di RBF</small></summary>
+        <p>Banyak masalah numerik berujung pada mencari \(\mathbf a\) dari \(A\mathbf a=\mathbf F\): M persamaan dengan M bilangan tak diketahui.
+          Solusinya \(\mathbf a=A^{-1}\mathbf F\), dengan \(A^{-1}\) (invers) sebagai "kebalikan" A, seperti 1/x untuk angka.</p>
+        <p>Bila dua baris A hampir sama, A disebut <b>hampir singular</b>. Ibaratnya membagi dengan angka yang hampir nol: hasilnya meledak dan
+          sangat sensitif terhadap pembulatan. Kode kita menolak kasus ini dengan aturan "elemen \(A^{-1}\) &gt; 10¹²".</p>
+      </details>
+      <details class="rf"><summary>Interpolasi vs regresi <small>· inti RBF</small></summary>
+        <p><b>Regresi</b> mencari kurva terbaik yang mendekati titik data, tapi tidak harus melewatinya (contoh: garis tren).
+          <b>Interpolasi</b> mencari kurva yang <i>melewati</i> semua titik data, lalu memakai kurva itu untuk menebak nilai di antara titik.</p>
+        <p>RBF adalah interpolasi. Karena SWAN deterministik (input sama, hasil sama), kita ingin kurva yang setia pada setiap hasil SWAN.</p>
+      </details>
+      <details class="rf"><summary>Statistik dasar <small>· kalibrasi &amp; validasi</small></summary>
+        <p><b>Rata-rata</b> \(\bar x\). <b>Simpangan baku</b> σ: seberapa menyebar data dari rata-ratanya. <b>Korelasi</b> r (−1 sampai 1):
+          seberapa kompak dua deret naik-turun bersama, tanpa peduli selisih nilainya.</p>
+        <p><b>Kuantil</b> \(Q(p)\): nilai yang tidak dilampaui oleh p bagian data. P99 = nilai yang hanya dilampaui 1% waktu, cara umum
+          menyebut "kondisi badai tahunan".</p>
+      </details>
+      <details class="rf"><summary>Spektrum gelombang <small>· input &amp; keluaran SWAN</small></summary>
+        <p>Laut yang tampak acak sebenarnya jumlah banyak gelombang sinus dengan frekuensi dan arah berbeda. <b>Spektrum</b> E(f, θ)
+          menyatakan berapa energi yang ada di tiap frekuensi f dan arah θ.</p>
+        <p>Dari spektrum diturunkan angka ringkas: <b>Hs</b> = 4√(luas di bawah spektrum), yaitu tinggi rata-rata sepertiga gelombang tertinggi.
+          <b>Tp</b> = periode di puncak spektrum. <b>Tm−1,0</b> = periode rata-rata berbobot energi.</p>
+      </details>
+      <details class="rf"><summary>Persamaan kekekalan di grid <small>· cara SWAN menghitung</small></summary>
+        <p>Model numerik membagi laut menjadi kotak-kotak (sel). Di tiap sel berlaku neraca sederhana:</p>
+        <p style="text-align:center"><b>perubahan energi = yang masuk − yang keluar + yang ditambah angin − yang hilang (pecah, gesekan)</b></p>
+        <p>Itu adalah <span class="term" data-tip="Persamaan diferensial parsial: persamaan yang memuat turunan terhadap lebih dari satu variabel (x, y, frekuensi, arah).">PDE</span>
+          yang ditulis untuk tiap sel. SWAN menyelesaikan ribuan neraca ini bersamaan secara iteratif sampai semuanya seimbang.</p>
+      </details>
+    </div>
+    <label class="got"><input type="checkbox" data-got="bekal"><span>Bekal numerik sudah segar lagi</span></label>
+  </article>
+
+  <!-- 1 INPUT -->
+  <article class="card pad mstep" id="m-input">
+    <div class="hd"><span class="no">1</span><h3>Input data &amp; grid komputasi</h3><span class="src">stage grid, data · data/*.py, swan_io.py</span></div>
+    <p class="ask">Apa saja yang harus diketahui model, dan di mana diambilnya?</p>
+    <p>SWAN butuh tiga hal: <b>kondisi di tepi domain</b> (gelombang yang masuk, angin, muka air), <b>bentuk dasar laut</b>, dan
+      <b>batas darat</b>. Gelombang offshore diambil dari ERA5 di <b>satu titik per sisi laut</b>. Angin dan pasut diambil di satu titik dekat
+      pusat domain. Semuanya per jam.</p>
+    <div class="demo">
+      <div class="dh">Skema domain</div>
+      <svg class="schem" viewBox="0 0 640 300" role="img" aria-label="Skema domain SWAN">
+        <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--faint)" stroke-width="1"/></pattern>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--c-offshore)"/></marker></defs>
+        <rect x="120" y="50" width="400" height="200" fill="var(--soft)" stroke="var(--accent)" stroke-width="2"/>
+        <g stroke="var(--rule)" stroke-width="1">
+          <path d="M160 50V250M200 50V250M240 50V250M280 50V250M320 50V250M360 50V250M400 50V250M440 50V250M480 50V250M120 90H520M120 130H520M120 170H520M120 210H520"/></g>
+        <path d="M200 50 C230 95 300 110 340 100 C380 92 420 70 450 50 Z" fill="url(#hatch)" stroke="var(--faint)"/>
+        <text x="320" y="80" class="sm" text-anchor="middle">darat (garis pantai BIG / citra)</text>
+        <path d="M120 250 L520 250" stroke="var(--accent)" stroke-width="5" opacity=".35"/>
+        <path d="M120 50 L120 250" stroke="var(--accent)" stroke-width="5" opacity=".35"/>
+        <path d="M520 50 L520 250" stroke="var(--accent)" stroke-width="5" opacity=".35"/>
+        <circle cx="70" cy="150" r="7" fill="var(--c-ekstrem)"/><text x="70" y="176" class="sm" text-anchor="middle">ERA5 sisi W</text>
+        <circle cx="570" cy="150" r="7" fill="var(--c-ekstrem)"/><text x="570" y="176" class="sm" text-anchor="middle">ERA5 sisi E</text>
+        <circle cx="320" cy="285" r="7" fill="var(--c-ekstrem)"/><text x="380" y="289" class="sm">ERA5 sisi S</text>
+        <path d="M80 150 H116" stroke="var(--c-offshore)" stroke-width="2" marker-end="url(#ah)"/>
+        <path d="M560 150 H524" stroke="var(--c-offshore)" stroke-width="2" marker-end="url(#ah)"/>
+        <path d="M320 276 V254" stroke="var(--c-offshore)" stroke-width="2" marker-end="url(#ah)"/>
+        <rect x="304" y="164" width="12" height="12" fill="var(--accent)"/><text x="322" y="174" class="sm">angin &amp; pasut (1 titik)</text>
+        <g fill="var(--c-siklon)"><path d="M180 205l6 10h-12z"/><path d="M430 140l6 10h-12z"/><path d="M260 120l6 10h-12z"/></g>
+        <text x="186" y="232" class="sm">titik tujuan</text>
+        <text x="120" y="40" class="sm">sisi terbuka = garis biru tebal (≥30% sel tepi lebih dalam dari 5 m)</text>
+        <text x="524" y="268" class="sm">grid ±1 km</text>
+      </svg>
+      <p class="cap">Titik ERA5 sengaja agak di luar domain (dibulatkan ke grid 0,25°) karena ERA5 sering kosong dekat pantai. Bila kosong, digeser 0,25° lagi ke luar, maksimal 5 kali.</p>
+    </div>
+    <div class="io">
+      <div><span class="k">Masukan</span><ul>
+        <li>ERA5 per jam: Hs (<code>swh</code>), periode Tm−1,0 (<code>mwp</code>), arah (<code>mwd</code>), angin <code>u10</code>, <code>v10</code></li>
+        <li>Pasut FES2022b di titik pasut</li>
+        <li>Batimetri: GEBCO 2024 → BATNAS 6″ → data user (yang belakangan menang)</li>
+        <li>Garis pantai: BIG 1:10K (Indonesia) atau klasifikasi citra</li>
+      </ul></div>
+      <div><span class="k">Keluaran</span><ul>
+        <li><code>bottom.dep</code>: kedalaman di tiap sel grid</li>
+        <li>Tabel per jam: Hs, Tm, arah per sisi, angin, muka air</li>
+        <li><code>obs.loc</code>: titik tujuan (otomatis 6 titik bila kosong)</li>
+      </ul></div>
+    </div>
+    <div class="tipbox"><b>Hal yang mudah terlewat:</b> ERA5 memberi Tm−1,0 (periode rata-rata energi), bukan Tp (periode puncak).
+      SWAN butuh Tp untuk membentuk spektrum, jadi nanti di tahap 5 ada konversi yang merupakan salah satu asumsi metode.</div>
+    <details class="deep"><summary>Rumus lengkap: momen spektral, pasut, blending batimetri, grid</summary>
+      <h4>Parameter spektral ERA5</h4>
+      <div class="eq">$$m_n=\int_0^{2\pi}\!\!\int_0^\infty f^{\,n}\,E(f,\theta)\,df\,d\theta,\qquad H_s=4\sqrt{m_0},\qquad T_{m-1,0}=\frac{m_{-1}}{m_0}$$</div>
+      <p>\(m_n\) disebut <b>momen ke-n</b> spektrum: luas di bawah spektrum yang diberi bobot \(f^n\). Dengan n = −1, frekuensi rendah
+        (gelombang panjang) mendapat bobot lebih besar, sehingga T<sub>m−1,0</sub> stabil dan peka terhadap swell.</p>
+      <h4>Prediksi pasut FES2022</h4>
+      <div class="eq">$$\eta(t)=\sum_{k} f_k(t)\,H_k\cos\!\big(\omega_k t+V_k(t)+u_k(t)-G_k\big)$$</div>
+      <table class="sym">
+        <tr><td>\(H_k,\,G_k\)</td><td>amplitudo &amp; fase konstituen k (M2, S2, K1, O1, …), diinterpolasi pada bentuk kompleks \(H_k e^{-iG_k}\) agar fase tidak melompat di 0/360°</td></tr>
+        <tr><td>\(\omega_k\)</td><td>frekuensi sudut konstituen (misalnya M2: satu siklus per 12,42 jam)</td></tr>
+        <tr><td>\(f_k,\,u_k,\,V_k\)</td><td>koreksi nodal (siklus bulan 18,6 tahun) dan argumen astronomis; dihitung pyTMD</td></tr>
+      </table>
+      <p>Artinya: pasut = jumlah banyak gelombang cosinus dengan periode yang diketahui dari astronomi. FES menyediakan amplitudo dan fase tiap komponen di setiap lokasi.</p>
+      <h4>Penggabungan batimetri</h4>
+      <div class="eq">$$w=\operatorname{clip}\!\left(\frac{\mathrm{EDT}\cdot\Delta x_{px}}{1000\ \text{m}},\,0,\,1\right),\qquad z=w\,z_{baru}+(1-w)\,z_{lama}$$</div>
+      <p>EDT = jarak dari tepi cakupan data baru. Di dalam data baru w = 1 (pakai penuh); dalam pita 1 km di tepinya w naik bertahap dari 0
+        ke 1, sehingga tidak ada "tebing" palsu di batas dua dataset.</p>
+      <h4>Grid SWAN</h4>
+      <div class="eq">$$\Delta y=\frac{\Delta x_m}{111\,320},\quad \Delta x=\frac{\Delta x_m}{111\,320\cos\varphi_0},\quad n_x=\mathrm{round}\tfrac{E-W}{\Delta x}+1,\quad n_y=\mathrm{round}\tfrac{N-S}{\Delta y}+1$$</div>
+      <p>1° lintang ≈ 111,32 km; 1° bujur lebih pendek sebesar cos(lintang). Contoh: bbox Selat Singapura dengan Δx 1000 m → 151 × 68 titik.</p>
+    </details>
+    <details class="quiz"><summary>Domain punya dua sisi terbuka ke laut. Berapa titik ERA5 gelombang yang dipakai?</summary>
+      <div>Dua, satu per sisi. Bila kedua titik ternyata jatuh di sel ERA5 yang sama, keduanya digabung menjadi satu. Angin tetap satu titik
+        untuk seluruh domain.</div></details>
+    <label class="got"><input type="checkbox" data-got="input"><span>Saya paham input dan grid</span></label>
+  </article>
+
+  <!-- 2 KALIBRASI -->
+  <article class="card pad mstep" id="m-calib">
+    <div class="hd"><span class="no">2</span><h3>Kalibrasi ERA5 dengan satelit (quantile mapping)</h3><span class="src">stage calib · calib.py, data/imos.py</span></div>
+    <p class="ask">ERA5 adalah model, bukan pengukuran. Bagaimana kalau angkanya kekecilan?</p>
+    <p>Di selat sempit ERA5 sering <b>meremehkan</b> Hs karena gridnya terlalu kasar untuk melihat selat. Satelit
+      <span class="term" data-tip="Altimeter radar di satelit (Jason, Sentinel-3, CryoSat, SARAL, dll.) mengukur Hs dari bentuk pantulan radar di permukaan laut, sepanjang lintasan orbitnya.">altimeter</span>
+      mengukur Hs langsung, tetapi hanya saat lewat (beberapa kali sebulan). Kita pakai satelit untuk menyetel ulang ERA5.</p>
+    <p><b>Cara quantile mapping:</b> urutkan semua nilai ERA5 dari kecil ke besar, urutkan juga semua nilai satelit. Pasangkan yang
+      peringkatnya sama: nilai di 1% terbawah ERA5 dengan nilai di 1% terbawah satelit, begitu seterusnya sampai 99%. Kalau ERA5
+      konsisten kekecilan, 99 pasangan itu membentuk garis yang miring di atas garis 1:1. Garis itu (kemiringan <b>a</b>, titik potong <b>b</b>)
+      menjadi rumus koreksi: Hs<sub>baru</sub> = a·Hs<sub>ERA5</sub> + b.</p>
+    <div class="demo anim" id="aQM">
+      <div class="dh">Animasi · cara kerja quantile mapping</div>
+      <canvas></canvas>
+      <div class="scap"><span class="snum"></span><b class="stitle"></b><p class="stext"></p></div>
+      <div class="sctl"><button class="btn" data-a="prev" aria-label="Adegan sebelumnya">◀</button><button class="btn primary" data-a="play">⏸ Jeda</button><button class="btn" data-a="next" aria-label="Adegan berikutnya">▶</button><button class="btn" data-a="replay">↻ Ulang adegan</button><div class="sdots"></div></div>
+    </div>
+    <div class="demo" id="dqm">
+      <div class="dh">Demo · quantile mapping</div>
+      <p class="dd">Data sintetis. Geser bias dan korelasi ERA5, lalu lihat apa yang bisa dan tidak bisa diperbaiki kalibrasi.</p>
+      <div class="ctl">
+        <label>ERA5 kekecilan <input type="range" id="qmS" min="0.4" max="1.2" step="0.05" value="0.65"><output id="qmSo"></output></label>
+        <label>Korelasi ERA5–satelit <input type="range" id="qmR" min="0.2" max="0.98" step="0.02" value="0.85"><output id="qmRo"></output></label>
+      </div>
+      <div class="dgrid">
+        <div><svg id="qmQQ"></svg><div class="cap">Q–Q plot: tiap titik = satu kuantil (1%…99%). Oranye = ERA5 mentah, biru = setelah kalibrasi.</div></div>
+        <div><svg id="qmTS"></svg><div class="cap">Potongan deret 10 hari: abu-abu = "kebenaran" (satelit), oranye = ERA5, biru = ERA5 terkalibrasi.</div></div>
+      </div>
+      <div class="readout" id="qmOut"></div>
+      <div class="dnote" id="qmNote"></div>
+    </div>
+    <p><b>Kenapa per sektor arah?</b> Bias ERA5 sering berbeda menurut arah datang gelombang. Gelombang dari arah selat sempit lebih
+      diremehkan daripada dari laut terbuka. Jadi dibuat 4 pasang (a, b), satu per kuadran arah (U, T, S, B). Sektor yang datanya &lt; 40
+      memakai pasangan global.</p>
+    <p><b>Uji jujur:</b> koefisien dilatih pakai data tahun genap, lalu dicek pada tahun ganjil yang tidak dilihat saat melatih. Kalau
+      perbaikannya tetap terlihat di tahun ganjil, kalibrasinya bukan kebetulan.</p>
+    <details class="deep"><summary>Rumus lengkap: kolokasi, QM, angin</summary>
+      <h4>a. Mencocokkan satelit dengan titik ERA5 (kolokasi)</h4>
+      <div class="eq">$$d_i=111{,}32\sqrt{(\Delta\lambda_i\cos\varphi)^2+\Delta\varphi_i^2}\ \text{km},\qquad w_i=\max\!\Big(1-\frac{d_i}{R},\,10^{-3}\Big),\qquad o_{lintasan}=\frac{\sum_i w_i v_i}{\sum_i w_i}$$</div>
+      <table class="sym">
+        <tr><td>\(d_i\)</td><td>jarak titik ukur satelit ke titik ERA5 (km), dengan koreksi cos lintang</td></tr>
+        <tr><td>\(R\)</td><td>radius pencarian: 50 km untuk Hs, 25 km untuk angin</td></tr>
+        <tr><td>\(w_i\)</td><td>bobot: makin dekat, makin besar (1 di titik ERA5, 0 di tepi radius)</td></tr>
+        <tr><td>\(o_{lintasan}\)</td><td>satu nilai per lintasan satelit (min. 5 titik), dipasangkan dengan ERA5 jam terdekat (selisih ≤ 30 menit)</td></tr>
+      </table>
+      <h4>b. Quantile mapping</h4>
+      <div class="eq">$$(a,b)=\arg\min_{a,b}\sum_{p=0{,}01}^{0{,}99}\Big[Q_{sat}(p)-\big(a\,Q_{ERA5}(p)+b\big)\Big]^2$$</div>
+      <p>Baca: cari a dan b yang membuat jumlah kuadrat selisih antara kuantil satelit dan kuantil ERA5 terkoreksi sekecil mungkin.
+        Ini regresi linear biasa, tetapi pada <i>kuantil</i>, bukan pada pasangan per jam.</p>
+      <div class="eq">$$H_s'=\max\!\big(a_s H_s+b_s,\ 0\big),\qquad s=\text{sektor arah}\in\{315\text{–}45^\circ,\ 45\text{–}135^\circ,\ 135\text{–}225^\circ,\ 225\text{–}315^\circ\}$$</div>
+      <h4>c. Angin: kecepatan dikoreksi, arah dipertahankan</h4>
+      <div class="eq">$$U=\sqrt{u_{10}^2+v_{10}^2},\quad U'=\max(a_wU+b_w,0),\quad k=\frac{U'}{\max(U,0{,}1)},\quad (u_{10}',v_{10}')=k\,(u_{10},v_{10})$$</div>
+      <p>Komponen u dan v dikalikan faktor yang sama, sehingga vektor angin memanjang atau memendek tanpa berputar.</p>
+    </details>
+    <div class="why"><b>Batas yang perlu diingat.</b> QM membetulkan <i>distribusi</i> (rata-rata, ekor badai), tetapi tidak bisa membetulkan
+      <i>waktu</i> kejadian. Kalau korelasi ERA5–satelit rendah (r ≤ 0,6, dan log akan memberi peringatan), deret per jamnya tetap meleset
+      walau statistiknya benar. Coba di demo: turunkan korelasi ke 0,3.</div>
+    <details class="quiz"><summary>Setelah QM, apakah korelasi r ERA5 dengan satelit naik?</summary>
+      <div>Tidak. QM adalah transformasi linear naik (a &gt; 0), sehingga urutan dan pola naik-turun deret tidak berubah dan korelasinya tetap.
+        Yang berubah adalah bias dan skala. Lihat angka r di demo: sebelum dan sesudah sama persis.</div></details>
+    <label class="got"><input type="checkbox" data-got="calib"><span>Saya paham kalibrasi</span></label>
+  </article>
+
+  <!-- 3 PCA -->
+  <article class="card pad mstep" id="m-pca">
+    <div class="hd"><span class="no">3</span><h3>Meringkas kondisi: standardisasi &amp; PCA</h3><span class="src">stage select · hybrid.reduce</span></div>
+    <p class="ask">Satu jam diwakili 19 angka dengan satuan berbeda. Bagaimana membandingkan dua jam secara adil?</p>
+    <p>Untuk tiap jam kita susun satu vektor: Hs, periode, cos(arah), sin(arah) untuk tiap sisi, lalu angin u, v, dan muka air.
+      Dengan 4 sisi: 4×4 + 2 + 1 = <b>19 angka</b>. Arah ditulis sebagai (cos, sin) karena 359° dan 1° sebenarnya hampir sama; dalam
+      bentuk cos/sin keduanya memang berdekatan, sedangkan sebagai angka biasa selisihnya 358.</p>
+    <p>Ada dua masalah sebelum bisa mengukur jarak antar jam:</p>
+    <p><b>1. Satuan berbeda.</b> Hs dalam meter (variasi ±0,4), periode dalam detik (variasi ±1,5). Tanpa penyetaraan, periode akan
+      mendominasi jarak hanya karena angkanya lebih besar. Solusi: <b>z-score</b>, yaitu kurangi rata-rata lalu bagi simpangan baku, sehingga
+      semua variabel bervariasi ±1.</p>
+    <p><b>2. Informasi dobel.</b> Hs di sisi Barat dan Selatan biasanya naik bersama karena badainya sama. Kalau dihitung terpisah, informasi
+      yang sama dihitung dua kali. <b>PCA</b> memutar sumbu koordinat supaya sumbu pertama (PC1) mengikuti arah variasi terbesar, sumbu
+      kedua tegak lurus dengannya, dan seterusnya. Sumbu-sumbu terakhir yang hampir tidak bervariasi dibuang.</p>
+    <div class="demo anim" id="aPCA">
+      <div class="dh">Animasi · PCA mencari dan memutar sumbu</div>
+      <canvas></canvas>
+      <div class="scap"><span class="snum"></span><b class="stitle"></b><p class="stext"></p></div>
+      <div class="sctl"><button class="btn" data-a="prev" aria-label="Adegan sebelumnya">◀</button><button class="btn primary" data-a="play">⏸ Jeda</button><button class="btn" data-a="next" aria-label="Adegan berikutnya">▶</button><button class="btn" data-a="replay">↻ Ulang adegan</button><div class="sdots"></div></div>
+    </div>
+    <div class="demo" id="dpca">
+      <div class="dh">Demo · z-score &amp; PCA dengan 2 variabel</div>
+      <p class="dd">Hs (m) dan periode (s) yang saling berkorelasi. Matikan z-score dan lihat PC1 "tertarik" ke sumbu periode karena satuannya.</p>
+      <div class="ctl">
+        <label>Korelasi Hs–periode <input type="range" id="pcR" min="0" max="0.95" step="0.05" value="0.75"><output id="pcRo"></output></label>
+        <label><input type="checkbox" id="pcZ" checked> Standardisasi (z-score)</label>
+        <label><input type="checkbox" id="pcRot"> Tampilkan dalam koordinat PC</label>
+      </div>
+      <svg id="pcSvg"></svg>
+      <div class="readout" id="pcOut"></div>
+    </div>
+    <p>Di Selat Singapura, 19 angka cukup diwakili <b>14 komponen</b> yang menjelaskan 99% variasi. Terakhir, tiap komponen
+      diskalakan ke rentang 0–1. Ruang 14 dimensi berskala 0–1 inilah tempat MDA dan RBF bekerja.</p>
+    <details class="deep"><summary>Rumus lengkap: z-score, SVD, pemilihan d</summary>
+      <div class="eq">$$\mathbf x(t)=\big[H_{s,n},\ T_{m,n},\ \cos\theta_n,\ \sin\theta_n\ (\text{tiap sisi }n),\ u_{10},\ v_{10},\ \eta\big]\in\mathbb{R}^{p}$$</div>
+      <div class="eq">$$Z_{tj}=\frac{X_{tj}-\mu_j}{\sigma_j}\qquad\text{(z-score kolom j)}$$</div>
+      <div class="eq">$$Z=U\,S\,V^{\top}\qquad\text{(SVD)},\qquad \rho_d=\frac{\sum_{i\le d}s_i^2}{\sum_i s_i^2},\qquad d=\min\{d:\rho_d\ge 0{,}99\}$$</div>
+      <div class="eq">$$P=Z\,V_{[:,1:d]},\qquad \hat P_{tk}=\frac{P_{tk}-\min_t P_{tk}}{\max_t P_{tk}-\min_t P_{tk}}\in[0,1]$$</div>
+      <table class="sym">
+        <tr><td>SVD</td><td><span class="term" data-tip="Singular Value Decomposition: menguraikan matriks data menjadi rotasi (V), skala (S), dan koordinat baru (U). Kolom V = arah sumbu PC.">dekomposisi nilai singular</span>; kolom \(V\) = arah sumbu PC (disebut EOF)</td></tr>
+        <tr><td>\(s_i^2\)</td><td>sebanding dengan varians di sepanjang sumbu PC ke-i (diurutkan besar → kecil)</td></tr>
+        <tr><td>\(\rho_d\)</td><td>fraksi variasi total yang dijelaskan d sumbu pertama</td></tr>
+        <tr><td>\(P\)</td><td>koordinat tiap jam di sumbu PC: N jam × d angka</td></tr>
+        <tr><td>\(\hat P\)</td><td>skor PC yang diskalakan 0–1 per komponen</td></tr>
+      </table>
+    </details>
+    <div class="why"><b>Catatan desain.</b> Skala 0–1 per komponen membuat PC kecil (yang hanya menjelaskan sedikit variasi) punya rentang sama
+      dengan PC1. Di MDA dan RBF semua PC jadi berbobot setara. Ini mengikuti Camus dkk. (2011), tetapi berarti komponen "kurang penting"
+      tetap ikut menentukan kasus mana yang dipilih.</div>
+    <details class="quiz"><summary>Kenapa arah tidak dimasukkan sebagai angka derajat langsung?</summary>
+      <div>Karena arah melingkar: 359° dan 1° hanya berbeda 2°, tetapi sebagai angka selisihnya 358. Dengan (cos θ, sin θ), keduanya menjadi
+        titik yang berdekatan di lingkaran satuan, sehingga jaraknya benar.</div></details>
+    <label class="got"><input type="checkbox" data-got="pca"><span>Saya paham z-score &amp; PCA</span></label>
+  </article>
+
+  <!-- 4 MDA -->
+  <article class="card pad mstep" id="m-mda">
+    <div class="hd"><span class="no">4</span><h3>Memilih kasus: Maximum Dissimilarity Algorithm (MDA)</h3><span class="src">stage select · hybrid.mda</span></div>
+    <p class="ask">Dari 263 ribu jam, 200 jam mana yang paling layak disimulasikan?</p>
+    <p>Kalau dipilih acak, sebagian besar jatuh di kondisi yang sering terjadi (laut tenang) dan badai yang langka hampir tidak terwakili.
+      Akibatnya saat menebak kondisi badai, RBF harus menebak jauh dari data (ekstrapolasi), dan di situ galatnya besar.</p>
+    <p>MDA memilih seperti orang yang <b>memasang tiang lampu</b> di lapangan gelap: tiang pertama di titik paling ekstrem, lalu setiap tiang
+      berikutnya dipasang di tempat yang <b>paling gelap</b>, yaitu yang paling jauh dari semua tiang yang sudah ada. Hasilnya lapangan
+      tertutup merata sampai ke pojok-pojoknya.</p>
+    <div class="demo" id="dmda">
+      <div class="dh">Demo · MDA langkah demi langkah</div>
+      <p class="dd">900 "jam" sintetis di ruang 2 PC. Titik makin oranye = makin jauh dari kasus terpilih terdekat. Tanda × = kandidat berikutnya.</p>
+      <div class="ctl">
+        <button class="btn primary" id="mdaOne">+1 kasus</button>
+        <button class="btn" id="mdaTen">+10 kasus</button>
+        <button class="btn" id="mdaReset">Reset</button>
+        <button class="btn" id="mdaPlay">▶ Putar otomatis</button>
+        <label><input type="checkbox" id="mdaCov" checked> Tampilkan jangkauan "lampu"</label>
+        <label><input type="checkbox" id="mdaRand"> Bandingkan dengan pilihan acak</label>
+      </div>
+      <div class="dgrid">
+        <div><svg id="mdaSvg"></svg></div>
+        <div><svg id="mdaCurve"></svg><div class="cap">Jarak terjauh sembarang jam ke kasus terdekat ("titik paling gelap"). Makin kecil = cakupan makin baik.</div></div>
+      </div>
+      <div class="readout" id="mdaOut"></div>
+    </div>
+    <p>Kasus pertama sengaja <b>jam dengan Hs offshore terbesar</b>, supaya badai terbesar dalam catatan pasti ikut disimulasikan.</p>
+    <h4>Kasus uji: ujian yang tidak bocor</h4>
+    <p>Selain 200 kasus MDA, dipilih <b>50 jam lain secara acak</b> (seed 42). Sepuluh di antaranya sengaja dari 1% jam terganas. Kasus uji ini
+      juga disimulasikan SWAN, tetapi <b>tidak diberikan</b> ke RBF. Nanti tebakan RBF untuk 50 jam ini dibandingkan dengan jawaban SWAN
+      yang sebenarnya, seperti ujian dengan soal yang belum pernah dilihat.</p>
+    <details class="deep"><summary>Rumus lengkap: iterasi max-min &amp; kasus uji</summary>
+      <div class="eq">$$i_1=\arg\max_t\ \max_n H_{s,n}(t),\qquad D_t=\big\lVert\hat{\mathbf p}_t-\hat{\mathbf p}_{i_1}\big\rVert^2$$</div>
+      <div class="eq">$$\text{ulangi M−1 kali:}\quad i_{new}=\arg\max_t D_t,\qquad D_t\leftarrow\min\!\Big(D_t,\ \big\lVert\hat{\mathbf p}_t-\hat{\mathbf p}_{i_{new}}\big\rVert^2\Big)$$</div>
+      <table class="sym">
+        <tr><td>\(\hat{\mathbf p}_t\)</td><td>koordinat PC (0–1) jam t</td></tr>
+        <tr><td>\(D_t\)</td><td>jarak kuadrat jam t ke kasus terpilih <i>terdekat</i> ("seberapa gelap" titik itu)</td></tr>
+        <tr><td>\(\arg\max_t\)</td><td>"jam t yang membuat nilai ini paling besar"</td></tr>
+      </table>
+      <p>Trik efisiensi: D<sub>t</sub> tidak dihitung ulang dari nol. Setiap ada kasus baru, cukup bandingkan dengan jarak ke kasus baru itu saja.
+        Total biaya ±N·M·d operasi (263rb × 200 × 14 ≈ 0,7 miliar), beberapa detik di NumPy.</p>
+      <div class="eq">$$\mathcal T=\{t\notin\text{MDA}:\ H_s^{max}(t)\ge Q_{0{,}99}\},\qquad n_{top}=\min\big(|\mathcal T|,\ \lfloor K/5\rfloor\big)$$</div>
+      <p>K = 50 kasus uji: n<sub>top</sub> = 10 dari jam ≥ P99, 40 dari jam lain; semua bukan kasus MDA.</p>
+    </details>
+    <details class="quiz"><summary>Di demo, setelah ±30 kasus kurva MDA turun jauh lebih cepat daripada acak. Apa artinya untuk badai?</summary>
+      <div>MDA menjamin tidak ada kondisi, termasuk badai, yang jauh dari kasus yang disimulasikan. Pilihan acak meninggalkan "titik gelap" di
+        ekor distribusi, dan justru di sanalah nilai rencana (Hs ekstrem) ditentukan.</div></details>
+    <label class="got"><input type="checkbox" data-got="mda"><span>Saya paham MDA</span></label>
+  </article>
+
+  <!-- 5 SWAN -->
+  <article class="card pad mstep" id="m-swan">
+    <div class="hd"><span class="no">5</span><h3>Simulasi SWAN stasioner per kasus</h3><span class="src">stage run · swan_io.write_input, runner.py</span></div>
+    <p class="ask">Untuk satu kondisi offshore, seperti apa gelombang di setiap titik domain?</p>
+    <p>Untuk tiap kasus, kondisi jam itu "dibekukan": gelombang di tiap sisi, angin, dan muka air dianggap konstan. SWAN lalu mencari
+      keadaan <b>setimbang</b> gelombang di seluruh grid. Itulah arti <span class="term" data-tip="Stasioner: tidak ada turunan terhadap waktu. Model mencari kondisi akhir yang seimbang dengan forcing, bukan mengikuti evolusi jam demi jam.">stasioner</span>.
+      Ini wajar bila gelombang hanya butuh 1–2 jam untuk melintasi domain, lebih cepat daripada perubahan cuaca.</p>
+    <h4>Tonton: gelombang dari laut lepas ke pantai</h4>
+    <div class="demo anim" id="aWave">
+      <div class="dh">Animasi · refraksi, shoaling, pecah</div>
+      <p class="dd">Domain contoh 8 × 5 km: laut dalam di bawah, pantai di atas, ada tanjung, pulau, dan dangkalan. Geser arah, periode, dan muka air.</p>
+      <div class="ctl">
+        <button class="btn primary" id="wvPlay">⏸ Jeda</button>
+        <label>Arah datang <input type="range" id="wvDir" min="140" max="220" step="10" value="200"><output id="wvDiro"></output></label>
+        <label>Periode <input type="range" id="wvT" min="4" max="14" step="1" value="8"><output id="wvTo"></output></label>
+        <label>Muka air <input type="range" id="wvTide" min="-1" max="1.5" step="0.5" value="0"><output id="wvTideo"></output></label>
+        <label><input type="checkbox" id="wvHs"> Tampilkan Hs (yang dihitung SWAN)</label>
+      </div>
+      <canvas></canvas>
+      <div class="readout" id="wvOut"></div>
+      <div class="dnote"><b>Perhatikan:</b> (1) puncak gelombang <b>membelok</b> mengikuti kontur saat masuk perairan dangkal (refraksi), (2) jaraknya
+        <b>merapat</b> karena gelombang melambat, (3) di atas dangkalan gelombang <b>memusat</b>, (4) di belakang pulau dan tanjung ada <b>bayangan</b>,
+        (5) dekat pantai gelombang <b>pecah</b> (putih). Periode panjang (swell) lebih "merasakan" dasar laut, jadi membelok lebih kuat.
+        SWAN tidak menghitung puncak satu per satu seperti ini; SWAN menghitung <i>energi rata-ratanya</i>. Centang "Tampilkan Hs" untuk melihat versi SWAN.</div>
+    </div>
+    <h4>a. Apa yang dihitung SWAN di tiap sel</h4>
+    <div class="demo">
+      <div class="dh">Skema · neraca energi satu sel</div>
+      <svg class="schem" viewBox="0 0 640 250" role="img" aria-label="Neraca energi satu sel SWAN">
+        <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+          <marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--c-ekstrem)"/></marker>
+          <marker id="ah4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs>
+        <rect x="250" y="70" width="140" height="110" rx="6" fill="var(--soft)" stroke="var(--ink)"/>
+        <text x="320" y="118" class="lbl" text-anchor="middle">energi gelombang</text><text x="320" y="136" class="sm" text-anchor="middle">per frekuensi &amp; arah</text>
+        <path d="M130 125 H244" stroke="var(--accent)" stroke-width="3" marker-end="url(#ah2)" class="flow"/><text x="130" y="115" class="sm">masuk dari sel tetangga</text>
+        <path d="M396 125 H510" stroke="var(--accent)" stroke-width="3" marker-end="url(#ah2)" class="flow"/><text x="420" y="115" class="sm">keluar ke sel berikut</text>
+        <path d="M290 20 V64" stroke="var(--ok)" stroke-width="3" marker-end="url(#ah4)" class="flow"/><text x="296" y="36" class="sm">+ angin (S_in)</text>
+        <path d="M265 186 V230" stroke="var(--c-ekstrem)" stroke-width="3" marker-end="url(#ah3)" class="flow"/><text x="160" y="244" class="sm">− pecah (S_brk), gesekan dasar (S_bfr)</text>
+        <path d="M360 186 V230" stroke="var(--c-ekstrem)" stroke-width="3" marker-end="url(#ah3)" class="flow"/><text x="368" y="222" class="sm">− whitecapping (S_wc)</text>
+        <path d="M395 75 q40 -30 0 -55" fill="none" stroke="var(--muted)" stroke-width="2"/><text x="425" y="42" class="sm">pindah antar-frekuensi (S_nl3, S_nl4)</text>
+        <path d="M245 75 q-40 -30 0 -55" fill="none" stroke="var(--muted)" stroke-width="2"/><text x="40" y="42" class="sm">belok arah (refraksi c_θ)</text>
+      </svg>
+      <p class="cap">SWAN menulis neraca ini untuk setiap sel × 36 arah × 30 frekuensi (±10 ribu sel × 1080 = 11 juta "kotak energi"), lalu menyelesaikannya
+        berulang (iterasi) sampai stabil.</p>
+    </div>
+    <h4>b. Spektrum yang dimasukkan di tepi</h4>
+    <p>ERA5 hanya memberi angka ringkas (Hs, Tm−1,0, arah), padahal SWAN butuh spektrum lengkap. Jadi kita <b>mengasumsikan bentuk</b>
+      spektrum standar <span class="term" data-tip="JONSWAP: bentuk spektrum dari eksperimen Laut Utara 1973. Mirip spektrum laut tenang Pierson–Moskowitz, tetapi puncaknya lebih tajam (faktor γ). γ = 3,3 adalah nilai klasik untuk laut yang masih dibangkitkan angin.">JONSWAP</span>,
+      lalu mengatur tinggi dan posisi puncaknya supaya cocok dengan Hs dan periode ERA5. Karena ERA5 memberi Tm−1,0 sedangkan JONSWAP
+      ditulis dengan Tp, dipakai konversi <b>Tp = Tm−1,0 / 0,90</b>. Demo di bawah menunjukkan dari mana angka 0,90 itu.</p>
+    <div class="demo" id="djs">
+      <div class="dh">Demo · spektrum JONSWAP &amp; asal angka 0,90</div>
+      <div class="ctl">
+        <label>Hs <input type="range" id="jsH" min="0.5" max="4" step="0.1" value="1.5"><output id="jsHo"></output></label>
+        <label>Tp <input type="range" id="jsT" min="3" max="14" step="0.5" value="6"><output id="jsTo"></output></label>
+        <label>γ (ketajaman puncak) <input type="range" id="jsG" min="1" max="7" step="0.1" value="3.3"><output id="jsGo"></output></label>
+      </div>
+      <div id="aSea">
+        <div class="ctl"><button class="btn" id="seaPlay">⏸ Jeda</button><label><input type="checkbox" id="seaComp"> Tampilkan 3 komponen terbesar</label></div>
+        <canvas></canvas>
+        <div class="cap">Permukaan laut yang dibangun dari spektrum di bawah: jumlah 90 gelombang sinus dengan tinggi sesuai energi tiap frekuensi dan fase acak. Hasilnya tampak acak, tinggi tiap gelombang berbeda-beda, tetapi statistiknya (Hs) tetap. Geser γ besar: gelombang lebih teratur dan berkelompok.</div>
+      </div>
+      <svg id="jsSvg"></svg>
+      <div class="readout" id="jsOut"></div>
+      <div class="dnote" id="jsNote"></div>
+    </div>
+    <h4>c. Angin &amp; muka air</h4>
+    <p>Angin dimasukkan sebagai satu kecepatan dan arah untuk seluruh domain. Muka air pasut jam itu menaikkan atau menurunkan kedalaman di semua sel.
+      Saat surut, dangkalan lebih dangkal sehingga gelombang lebih cepat pecah.</p>
+    <details class="deep"><summary>Rumus lengkap: syarat batas, JONSWAP, persamaan aksi, setelan fisika</summary>
+      <div class="eq">$$H_{s,b}=\max(H_s,\,0{,}05),\qquad T_{p,b}=\max\!\Big(\frac{T_{m-1,0}}{0{,}90},\,1{,}5\Big),\qquad \sigma_\theta=25^\circ$$</div>
+      <div class="eq">$$E(f)=\alpha g^2(2\pi)^{-4}f^{-5}\exp\!\Big[-\tfrac54\Big(\tfrac{f}{f_p}\Big)^{-4}\Big]\gamma^{\exp\left[-\frac{(f-f_p)^2}{2\sigma^2f_p^2}\right]},\quad \sigma=\begin{cases}0{,}07 & f\le f_p\\0{,}09 & f>f_p\end{cases}$$</div>
+      <table class="sym">
+        <tr><td>\(f^{-5}\exp[\dots]\)</td><td>bentuk dasar Pierson–Moskowitz: naik tajam dari frekuensi rendah, turun pelan (∝ f⁻⁵) di frekuensi tinggi</td></tr>
+        <tr><td>\(\gamma^{\dots}\)</td><td>faktor penajam puncak; γ = 1 kembali ke Pierson–Moskowitz</td></tr>
+        <tr><td>\(\alpha\)</td><td>skala tinggi, diatur SWAN sehingga \(4\sqrt{m_0}=H_{s,b}\)</td></tr>
+        <tr><td>\(f_p=1/T_p\)</td><td>frekuensi puncak</td></tr>
+        <tr><td>\(\sigma_\theta=25^\circ\)</td><td>sebaran arah: energi tersebar ±25° di sekitar arah utama (setara cos<sup>m</sup>θ dengan m ≈ 9,5)</td></tr>
+      </table>
+      <div class="eq">$$U_{10}=\sqrt{u_{10}^2+v_{10}^2},\qquad \theta_w=\big(270^\circ-\operatorname{atan2}(v_{10},u_{10})\big)\bmod 360^\circ,\qquad h=d+\eta(t)$$</div>
+      <p>θ<sub>w</sub> mengubah komponen u (ke timur) dan v (ke utara) menjadi arah <i>datang</i> angin dalam konvensi nautika (0° = dari utara).</p>
+      <div class="eq">$$\underbrace{\frac{\partial (c_x N)}{\partial x}+\frac{\partial (c_y N)}{\partial y}}_{\text{rambat di peta}}+\underbrace{\frac{\partial (c_\sigma N)}{\partial \sigma}}_{\text{geser frekuensi}}+\underbrace{\frac{\partial (c_\theta N)}{\partial \theta}}_{\text{belok arah}}=\frac{S_{tot}}{\sigma},\qquad N=\frac{E(\sigma,\theta)}{\sigma}$$</div>
+      <p>Ini neraca di skema (a) dalam bentuk matematis. Tidak ada suku ∂N/∂t karena stasioner. N disebut <i>action density</i>; SWAN memakai
+        N, bukan E, karena N kekal saat ada arus. \(\partial(c_x N)/\partial x\) = selisih "yang keluar − yang masuk" dalam arah x.</p>
+      <div class="eq">$$S_{tot}=S_{in}+S_{wc}+S_{nl4}+S_{nl3}+S_{bfr}+S_{brk}$$</div>
+      <table class="sym">
+        <tr><td>\(S_{in},S_{wc}\)</td><td>input angin &amp; whitecapping: <code>GEN3 WESTHUYSEN</code></td></tr>
+        <tr><td>\(S_{nl4}\)</td><td>interaksi kuadruplet (DIA) di laut dalam: energi pindah ke frekuensi lebih rendah</td></tr>
+        <tr><td>\(S_{nl3}\)</td><td>interaksi triad di perairan dangkal: <code>TRIAD</code></td></tr>
+        <tr><td>\(S_{bfr}\)</td><td>gesekan dasar JONSWAP, \(C_b=0{,}038\ \text{m}^2\text{s}^{-3}\)</td></tr>
+        <tr><td>\(S_{brk}\)</td><td>pecah gelombang Battjes–Janssen: gelombang pecah bila tingginya melebihi ±0,73 × kedalaman</td></tr>
+      </table>
+      <p><b>Diskretisasi:</b> grid ±1000 m, 36 arah (tiap 10°), 30 frekuensi logaritmik 0,03–1,0 Hz (periode 1–33 s), koordinat sferis.
+        Keluaran per kasus: tabel di titik tujuan dan peta NetCDF (Hs, Tps, Dir).</p>
+    </details>
+    <div class="why"><b>Asumsi utama tahap ini.</b> (1) Stasioner: domain harus kecil, puluhan km. (2) Satu spektrum seragam per sisi, satu puncak:
+      bila swell dan wind sea datang bersamaan dari arah berbeda, keduanya dipaksa menjadi satu. (3) Angin seragam. (4) Tanpa arus, tanpa
+      difraksi dan refleksi. (5) Tp = Tm−1,0/0,90 hanya tepat untuk γ ≈ 3,3.</div>
+    <details class="quiz"><summary>Kenapa stasioner aman untuk Selat Singapura tapi berisiko untuk domain 500 km?</summary>
+      <div>Energi gelombang 8 s di laut dalam merambat dengan cepat rambat grup c<sub>g</sub> = gT/4π ≈ 6 m/s ≈ 22 km/jam, sehingga melintasi 50 km
+        butuh ±2 jam, dan di perairan dangkal sedikit lebih lama. Forcing biasanya tidak banyak berubah dalam waktu itu. Untuk 500 km butuh hampir sehari;
+        selama itu badai sudah bergerak, jadi menganggap seluruh domain seimbang dengan forcing satu jam sudah tidak valid.</div></details>
+    <label class="got"><input type="checkbox" data-got="swan"><span>Saya paham simulasi SWAN</span></label>
+  </article>
+
+  <!-- 6 RBF -->
+  <article class="card pad mstep" id="m-rbf">
+    <div class="hd"><span class="no">6</span><h3>Rekonstruksi dengan RBF (Radial Basis Function)</h3><span class="src">stage reconstruct · hybrid.rbf_fit</span></div>
+    <p class="ask">Kita punya jawaban SWAN untuk 200 kondisi. Bagaimana menebak jawaban untuk 263 ribu kondisi lainnya?</p>
+    <p>Bayangkan tiap kasus SWAN sebagai <b>gundukan</b> berbentuk lonceng (Gaussian) yang berpusat di posisi kasus itu dalam ruang PC.
+      Jawaban untuk kondisi baru = <b>jumlah semua gundukan</b> di posisi itu, ditambah satu <b>bidang miring</b> (suku linear) yang menangkap tren umum.
+      Tinggi tiap gundukan (bobot a<sub>j</sub>) diatur sehingga kurva gabungannya melewati semua 200 jawaban SWAN.</p>
+    <p>Satu kenop penting: <b>lebar gundukan c</b>. Terlalu sempit, kurva jadi bergerigi dan kembali ke bidang miring di antara kasus.
+      Terlalu lebar, gundukan saling tumpang-tindih dan sistem persamaan jadi hampir singular. Coba sendiri:</p>
+    <div class="demo" id="drbf">
+      <div class="dh">Demo · RBF 1 dimensi</div>
+      <p class="dd">Sumbu x = satu komponen kondisi offshore (0–1); sumbu y = Hs di pantai. Kurva abu-abu = "kebenaran" (anggap SWAN). Titik = kasus MDA.</p>
+      <div class="ctl">
+        <label>Jumlah kasus M <input type="range" id="rbM" min="4" max="24" step="1" value="8"><output id="rbMo"></output></label>
+        <label>Lebar c <input type="range" id="rbC" min="-2.2" max="0.3" step="0.02" value="-1"><output id="rbCo"></output></label>
+        <button class="btn primary" id="rbBest">Pilih c terbaik (Rippa)</button>
+        <button class="btn" id="rbBuild">▶ Animasi: bangun RBF</button>
+        <button class="btn" id="rbLooBtn">▶ Animasi: leave-one-out</button>
+        <label><input type="checkbox" id="rbBumps" checked> Tampilkan gundukan</label>
+      </div>
+      <div class="dgrid">
+        <div><svg id="rbSvg"></svg><div class="cap">Biru tebal = hasil RBF. Tipis = tiap gundukan a<sub>j</sub>φ. Putus-putus = suku linear.</div></div>
+        <div><svg id="rbLoo"></svg><div class="cap">Galat leave-one-out E(c) untuk tiap lebar. Titik = c sekarang; segitiga = c terbaik. Celah = c ditolak (hampir singular).</div></div>
+      </div>
+      <div class="dnote" id="rbCap"></div>
+      <svg id="rbTs" style="margin-top:12px"></svg>
+      <div class="cap">Tahap akhir: deret offshore x(t) 300 jam dimasukkan ke RBF. Abu-abu = kebenaran, biru = rekonstruksi. Inilah yang terjadi untuk 263 ribu jam.</div>
+      <div class="readout" id="rbOut"></div>
+    </div>
+    <h4>Memilih c secara otomatis: trik Rippa</h4>
+    <p>Cara jujur menilai c: buang satu kasus, bangun RBF dari sisanya, tebak kasus yang dibuang, catat galatnya. Ulangi untuk semua kasus.
+      Ini disebut <span class="term" data-tip="Leave-one-out cross-validation: tiap data secara bergantian disembunyikan, lalu ditebak dari data lain.">leave-one-out</span>.
+      Naifnya butuh 200 kali fitting per kandidat c. Rippa (1999) menunjukkan bahwa semua 200 galat itu bisa dibaca langsung dari <b>satu</b>
+      matriks invers. Kode mencoba 28 kandidat c, lalu memilih yang galatnya terkecil, terpisah untuk Hs, Tp, cos, dan sin.</p>
+    <p><b>Arah dihitung lewat cos dan sin</b>, lalu disatukan kembali dengan atan2. Alasannya sama seperti di PCA: merata-rata 350° dan 10°
+      harus memberi 0°, bukan 180°.</p>
+    <details class="deep"><summary>Rumus lengkap: fungsi RBF, sistem linear, Rippa, pasca-proses</summary>
+      <div class="eq">$$\hat f(\mathbf x)=\underbrace{b_0+\sum_{l=1}^{d}b_l x_l}_{\text{bidang miring}}+\underbrace{\sum_{j=1}^{M}a_j\,\phi\big(\lVert\mathbf x-\mathbf C_j\rVert\big)}_{\text{jumlah gundukan}},\qquad \phi(r)=\exp\!\Big(-\frac{r^2}{2c^2}\Big)$$</div>
+      <table class="sym">
+        <tr><td>\(\mathbf C_j\)</td><td>pusat gundukan = koordinat PC kasus MDA ke-j</td></tr>
+        <tr><td>\(a_j\)</td><td>tinggi gundukan j (bisa negatif)</td></tr>
+        <tr><td>\(b_0, b_l\)</td><td>koefisien bidang miring (d+1 angka)</td></tr>
+        <tr><td>\(c\)</td><td>lebar gundukan (shape parameter)</td></tr>
+      </table>
+      <p>Syarat "melewati semua kasus" memberi M persamaan; syarat tambahan \(\sum_j a_j=0\) dan \(\sum_j a_j\mathbf C_j=0\) memberi d+1 persamaan
+        lagi agar gundukan tidak "mencuri" peran bidang miring. Dalam bentuk matriks:</p>
+      <div class="eq">$$\underbrace{\begin{bmatrix}\Phi & P\\ P^{\top} & 0\end{bmatrix}}_{A}\begin{bmatrix}\mathbf a\\ \mathbf b\end{bmatrix}=\begin{bmatrix}\mathbf F\\ \mathbf 0\end{bmatrix},\qquad \Phi_{ij}=\phi\big(\lVert\mathbf C_i-\mathbf C_j\rVert\big),\qquad P=\big[\mathbf 1\ \ C\big]$$</div>
+      <p>F = hasil SWAN di 200 kasus. Ini sistem linear (M+d+1) persamaan, misalnya 215 × 215, yang diselesaikan sekali.</p>
+      <div class="eq">$$c_0=\operatorname{median}_j\ \min_{i\ne j}\lVert\mathbf C_i-\mathbf C_j\rVert,\qquad c\in\{c_0\cdot10^{s}\},\ \ s=-0{,}5\ \dots\ 1{,}3\ \ (28\ \text{nilai})$$</div>
+      <p>c<sub>0</sub> = jarak khas antar kasus tetangga; kandidat c berkisar 0,3× sampai 20× jarak itu.</p>
+      <div class="eq">$$e_k=\frac{\big(A^{-1}[\mathbf F;\mathbf 0]\big)_k}{\big(A^{-1}\big)_{kk}},\qquad E(c)=\sqrt{\frac1M\sum_{k=1}^{M}e_k^2},\qquad c^*=\arg\min_c E(c)$$</div>
+      <p>e<sub>k</sub> = galat tebakan kasus k bila kasus k dibuang (rumus Rippa). Kandidat dengan \(\max|A^{-1}|>10^{12}\) dilewati.</p>
+      <div class="eq">$$H_s=\max(\hat f_{H},0),\qquad T_p=\max(\hat f_{T},1),\qquad \theta=\operatorname{atan2}(\hat f_{\sin},\hat f_{\cos})\bmod 360^\circ$$</div>
+      <p>Kasus "tenang" di titik terlindung (Hs &lt; 0,01 m, Tp kosong) diisi median Tp/arah kasus lain supaya tidak merusak interpolasi.
+        Run dihentikan bila kasus SWAN yang valid &lt; max(20, 0,8 M).</p>
+    </details>
+    <details class="quiz"><summary>Di demo, kenapa RBF bagus di tengah tapi meleset di ujung kanan saat M kecil?</summary>
+      <div>Di ujung, tidak ada kasus di sebelah kanan, jadi RBF harus ekstrapolasi dan hanya mengandalkan bidang miring. Karena itu MDA sengaja
+        memasukkan titik ekstrem lebih dulu, dan bidang miring tetap dipertahankan di RBF.</div></details>
+    <label class="got"><input type="checkbox" data-got="rbf"><span>Saya paham RBF</span></label>
+  </article>
+
+  <!-- 7 PETA -->
+  <article class="card pad mstep" id="m-map">
+    <div class="hd"><span class="no">7</span><h3>Peta 2D: koefisien transfer &amp; statistik</h3><span class="src">stage maps · pipeline.maps2d</span></div>
+    <p class="ask">Tahap 6 untuk beberapa titik. Bagaimana untuk seluruh peta, ±6000 sel?</p>
+    <p>Prinsipnya sama: tiap sel basah punya RBF sendiri. Ada dua trik supaya ringan.</p>
+    <p><b>Trik 1: satu c untuk semua sel.</b> Matriks A hanya bergantung pada posisi kasus dan c, bukan pada sel. Kalau semua sel memakai c yang
+      sama (median dari 120 sel acak), A cukup diselesaikan <b>sekali</b> untuk semua ±6000 sel × 4 variabel sekaligus.</p>
+    <p><b>Trik 2: simpan resep, bukan masakan.</b> Peta Hs per jam selama 30 tahun = 263rb jam × 5977 sel × 4 byte ≈ <b>6,3 GB</b> per variabel.
+      Yang disimpan adalah <b>koefisien transfer</b> (215 angka per sel per variabel, total ±20 MB untuk 4 variabel). Dengan koefisien ini, Hs di sel mana pun pada jam mana pun bisa
+      dihitung ulang dalam milidetik. Begitulah fitur jendela waktu, probe, dan animasi di dashboard bekerja.</p>
+    <p><b>Statistik dihitung sambil jalan</b> (streaming), 2000 jam per potong: jumlah untuk rata-rata, maksimum, hitungan untuk peluang
+      terlampaui, dan histogram untuk kuantil. Deret lengkap tidak pernah ditahan di memori.</p>
+    <div class="demo anim" id="aStream">
+      <div class="dh">Animasi · peta per jam &amp; statistik streaming</div>
+      <div class="ctl"><button class="btn primary" id="stPlay">⏸ Jeda</button><button class="btn" id="stReset">↻ Ulang</button></div>
+      <canvas></canvas>
+      <p class="stext dnote"></p>
+    </div>
+    <details class="deep"><summary>Rumus lengkap: c bersama, koefisien transfer, statistik</summary>
+      <div class="eq">$$\bar c=\operatorname{median}\{c^*_{H_s}(\text{sel}_i)\},\ i\in 120\ \text{sel acak},\qquad \begin{bmatrix}\mathbf a\\ \mathbf b\end{bmatrix}=A(\bar c)^{-1}\begin{bmatrix}F\\ \mathbf 0\end{bmatrix},\quad F\in\mathbb R^{M\times 4n_{sel}}$$</div>
+      <div class="eq">$$H_s(\text{sel}_i,t)=\sum_{j=1}^{M}a_{ij}\,\phi\big(\lVert\hat{\mathbf p}_t-\mathbf C_j\rVert\big)+b_{i0}+\sum_{l=1}^{d}b_{il}\,\hat p_{tl}$$</div>
+      <p>Bagian \(\phi(\lVert\hat{\mathbf p}_t-\mathbf C_j\rVert)\) sama untuk semua sel pada jam t, jadi dihitung sekali per jam lalu dikalikan
+        dengan matriks koefisien: satu perkalian matriks besar.</p>
+      <div class="eq">$$\overline{H_s}=\frac1N\sum_t H_s,\qquad P(H_s>h)=\frac{\#\{t:H_s(t)>h\}}{N},\quad h\in\{0{,}5;\,1;\,1{,}5;\,2\}\ \text{m}$$</div>
+      <div class="eq">$$Q(p)=\Big(k^*+\tfrac12\Big)\cdot0{,}02\ \text{m},\qquad k^*=\text{bin pertama dengan kumulatif}\ge p\quad(250\ \text{bin})$$</div>
+      <div class="eq">$$\bar\theta=\operatorname{atan2}\!\Big(\sum_t H_s\sin\theta_t,\ \sum_t H_s\cos\theta_t\Big)$$</div>
+      <p>Arah rata-rata dihitung sebagai jumlah vektor berbobot Hs, sehingga arah saat gelombang besar lebih menentukan daripada arah saat tenang.</p>
+    </details>
+    <div class="why"><b>Batas.</b> Histogram berhenti di 5 m: kuantil untuk Hs &gt; 5 m terpotong. c bersama sedikit kurang optimal dibanding c per sel,
+      ditukar dengan kecepatan.</div>
+    <details class="quiz"><summary>Klien minta deret Hs per jam di koordinat baru setelah run selesai. Perlu jalankan SWAN lagi?</summary>
+      <div>Tidak, selama koordinat itu ada di dalam domain. Ambil koefisien transfer sel terdekat lalu evaluasi untuk semua jam. Itu fitur probe di dashboard.</div></details>
+    <label class="got"><input type="checkbox" data-got="map"><span>Saya paham peta 2D &amp; koefisien transfer</span></label>
+  </article>
+
+  <!-- 8 VALIDASI -->
+  <article class="card pad mstep" id="m-val">
+    <div class="hd"><span class="no">8</span><h3>Validasi: seberapa benar hasilnya?</h3><span class="src">stage validate · valstats.py, altval.py</span></div>
+    <p class="ask">Ada dua pertanyaan berbeda, dan masing-masing punya ujiannya sendiri.</p>
+    <div class="io">
+      <div><span class="k">Uji 1 · Validasi silang</span><b>"Apakah RBF menebak SWAN dengan baik?"</b><br>RBF vs SWAN langsung pada 50 kasus uji.
+        Hanya mengukur galat <i>interpolasi</i>. Selat Singapura: RMSE 0,04 m.</div>
+      <div><span class="k">Uji 2 · Satelit</span><b>"Apakah hasil akhir cocok dengan laut sungguhan?"</b><br>Model vs altimeter di dalam domain.
+        Mengukur <i>seluruh rantai</i>: forcing, fisika, interpolasi. Selat Singapura: RMSE 0,23 m.</div>
+    </div>
+    <p>Selisih besar antara keduanya adalah pelajaran penting: <b>interpolasi bukan masalah utamanya</b>. Galat terbesar datang dari ERA5 dan
+      dari asumsi fisika di tahap 5.</p>
+    <p>Untuk satelit, titik ukur di sepanjang lintasan digabung per 5 titik berurutan (<b>segmen</b>) untuk meredam derau, hanya yang ≥ 5 km dari
+      pantai, lalu dipasangkan dengan sel model terdekat pada jam terdekat.</p>
+    <div class="demo anim" id="aSat">
+      <div class="dh">Animasi · satelit lewat, titik dikelompokkan per 5</div>
+      <div class="ctl"><button class="btn primary" id="satPlay">⏸ Jeda</button></div>
+      <canvas></canvas>
+      <div class="cap">Satelit melintas dan mengukur Hs tiap ±7 km. Titik dalam 5 km dari pantai dibuang (×) karena pantulan radar dari darat merusak ukuran. Sisanya dikelompokkan per 5 titik berurutan (warna bergantian); tiap kelompok dirata-rata menjadi satu <b>segmen</b> (lingkaran) lalu dibandingkan dengan model di posisi dan jam yang sama (grafik kanan).</div>
+    </div>
+    <div class="demo" id="dmet">
+      <div class="dh">Demo · apa yang ditangkap tiap metrik</div>
+      <p class="dd">300 pasangan sintetis. Geser satu kenop per kali dan lihat metrik mana yang bereaksi.</p>
+      <div class="ctl">
+        <label>Bias (geser) <input type="range" id="mtB" min="-0.4" max="0.4" step="0.02" value="0"><output id="mtBo"></output></label>
+        <label>Skala (meremehkan badai) <input type="range" id="mtS" min="0.6" max="1.3" step="0.02" value="1"><output id="mtSo"></output></label>
+        <label>Derau acak <input type="range" id="mtN" min="0" max="0.5" step="0.02" value="0.1"><output id="mtNo"></output></label>
+      </div>
+      <div class="dgrid">
+        <div><svg id="mtSvg"></svg></div>
+        <div><table class="t" id="mtTab"></table></div>
+      </div>
+    </div>
+    <details class="deep"><summary>Rumus lengkap: metrik &amp; uji statistik</summary>
+      <div class="eq">$$\text{bias}=\overline{m-o},\quad \text{RMSE}=\sqrt{\overline{(m-o)^2}},\quad \text{SI}=\frac{\operatorname{sd}(m-o)}{\bar o},\quad r=\frac{\operatorname{cov}(m,o)}{\sigma_m\sigma_o}$$</div>
+      <div class="eq">$$d_W=1-\frac{\sum(m-o)^2}{\sum\big(|m-\bar o|+|o-\bar o|\big)^2},\qquad \text{slope}_0=\frac{\sum o\,m}{\sum o^2}$$</div>
+      <div class="eq">$$n_{eff}=n\,\frac{1-\rho_1}{1+\rho_1},\qquad t=\frac{\text{bias}}{\operatorname{sd}(m-o)/\sqrt{n_{eff}}}$$</div>
+      <table class="sym">
+        <tr><td>m, o</td><td>model, observasi</td></tr>
+        <tr><td>SI</td><td>scatter index: sebaran galat relatif terhadap rata-rata observasi (tanpa bias)</td></tr>
+        <tr><td>\(d_W\)</td><td>indeks kesesuaian Willmott, 0–1 (1 = sempurna); peka terhadap bias dan skala</td></tr>
+        <tr><td>\(\text{slope}_0\)</td><td>kemiringan garis lewat titik nol; &lt; 1 = model meremehkan nilai besar</td></tr>
+        <tr><td>\(n_{eff}\)</td><td>jumlah sampel efektif: data berurutan saling mirip (autokorelasi ρ<sub>1</sub>), jadi informasi barunya lebih sedikit dari n</td></tr>
+        <tr><td>t</td><td>uji-t: apakah bias berbeda nyata dari nol, dengan n<sub>eff</sub> supaya tidak terlalu percaya diri</td></tr>
+      </table>
+      <p>Ditambah uji KS (apakah dua distribusi sama) dan selang kepercayaan 95% dari bootstrap 1000 kali. Hasil dipecah per grup: semua,
+        Hs ≥ 1 m, jarak dari pantai, dan musim.</p>
+    </details>
+    <details class="quiz"><summary>Model punya r = 0,95 tapi slope₀ = 0,8. Apa yang salah?</summary>
+      <div>Pola naik-turunnya benar (r tinggi), tetapi nilai besar diremehkan ±20%. Gejala ini khas forcing yang meremehkan badai, dan itulah
+        yang dikoreksi kalibrasi tahap 2 (di Selat Singapura slope naik dari 0,79 ke 0,89).</div></details>
+    <label class="got"><input type="checkbox" data-got="val"><span>Saya paham validasi</span></label>
+  </article>
+
+  <!-- WALK -->
+  <article class="card pad mstep" id="m-walk">
+    <div class="hd"><span class="no">✓</span><h3>Ikuti satu jam dari awal sampai akhir</h3></div>
+    <p class="ask">Rangkuman: apa yang terjadi pada satu jam, misalnya 15 Desember 2019 pukul 06:00 UTC, saat monsun timur laut. <i>Angka ilustratif, bukan dari run nyata.</i></p>
+    <table class="t walk">
+      <tr><th>Tahap</th><th>Yang terjadi pada jam ini</th><th>Contoh nilai</th></tr>
+      <tr><td>1 Input</td><td>Diambil dari ERA5 di 4 titik sisi + angin + pasut</td><td class="v">E: Hs 1,30 m, Tm 5,2 s, 45° · angin 9 m/s dari 40° · η +0,6 m</td></tr>
+      <tr><td>2 Kalibrasi</td><td>Arah 45° masuk sektor 45–135°, dipakai a, b sektor itu</td><td class="v">Hs E 1,30 → 1,52 m</td></tr>
+      <tr><td>3 PCA</td><td>19 angka → z-score → 14 skor PC → skala 0–1</td><td class="v">PC1 0,81 · PC2 0,34 · …</td></tr>
+      <tr><td>4 MDA</td><td>Jam ini bukan kasus MDA, tapi ada kasus mirip di dekatnya</td><td class="v">kasus terdekat c0037, jarak 0,05</td></tr>
+      <tr><td>5 SWAN</td><td><b>Tidak dijalankan</b> untuk jam ini; SWAN hanya jalan untuk 200 + 50 kasus</td><td class="v">—</td></tr>
+      <tr><td>6 RBF</td><td>Jumlah gundukan dari kasus-kasus di sekitar + bidang miring</td><td class="v">Titik_1: Hs 0,94 m, Tp 5,9 s, 52°</td></tr>
+      <tr><td>7 Peta</td><td>Sama untuk 5977 sel; ikut dijumlahkan ke statistik</td><td class="v">masuk histogram, P(Hs &gt; 0,5 m), rata-rata DJF</td></tr>
+      <tr><td>8 Validasi</td><td>Kebetulan Sentinel-3A lewat pukul 06:12: segmennya dibandingkan</td><td class="v">model 0,88 m vs satelit 0,97 m</td></tr>
+    </table>
+  </article>
+
+  <h3>Angka acuan Selat Singapura 1995–2024 (200 kasus, terkalibrasi)</h3>
+  <div class="card pad">
+    <table class="t">
+      <tr><th>Uji</th><th>Apa yang diukur</th><th>Hasil</th></tr>
+      <tr><td>Validasi silang 2D</td><td>Galat interpolasi RBF</td><td>RMSE 0,042 m</td></tr>
+      <tr><td>Vs SWAN non-stasioner (Des 2019–Jan 2020)</td><td>Galat asumsi stasioner + forcing seragam</td><td>RMSE 0,072 m, bias +0,038 m</td></tr>
+      <tr><td>Satelit, semua segmen</td><td>Rantai penuh vs observasi</td><td>bias −0,10 → −0,04 m setelah kalibrasi</td></tr>
+      <tr><td>Satelit, H<sub>s</sub> ≥ 1 m</td><td>Ekor atas</td><td>bias −0,28 → −0,16 m; slope<sub>0</sub> 0,79 → 0,89</td></tr>
+    </table>
+  </div>
+
+  <h3>Parameter default</h3>
+  <div class="card pad">
+    <table class="t">
+      <tr><th>Komponen</th><th>Nilai</th><th>Komponen</th><th>Nilai</th></tr>
+      <tr><td>Resolusi grid</td><td>1000 m</td><td>Varians PCA</td><td>99%</td></tr>
+      <tr><td>Arah × frekuensi</td><td>36 × 30 (0,03–1,0 Hz)</td><td>Kasus MDA / uji</td><td>200 / 50</td></tr>
+      <tr><td>Spektrum boundary</td><td>JONSWAP γ 3,3, σ<sub>θ</sub> 25°</td><td>T<sub>p</sub> dari ERA5</td><td>T<sub>m−1,0</sub> / 0,90</td></tr>
+      <tr><td>Fisika SWAN</td><td>GEN3 Westhuysen, triad, BJ 0,73, friksi 0,038</td><td>Kernel RBF</td><td>Gaussian + linear</td></tr>
+      <tr><td>Kandidat c</td><td>28, c<sub>0</sub>·10<sup>−0,5…1,3</sup></td><td>Sektor QM</td><td>4 × 90°, min 40 sampel</td></tr>
+      <tr><td>Periode minimum</td><td>365 hari (disarankan 20–30 tahun)</td><td>Seed</td><td>kasus uji 42 · sel c 0 · bootstrap 0</td></tr>
+    </table>
+  </div>
+
+  <h3>Rujukan metode</h3>
+  <div class="card pad" style="font-size:14px">
+    <p class="apa">Battjes, J. A., &amp; Janssen, J. P. F. M. (1978). Energy loss and set-up due to breaking of random waves. <i>Coastal Engineering Proceedings</i>, 1(16), 569–587.</p>
+    <p class="apa">Camus, P., Mendez, F. J., Medina, R., &amp; Cofiño, A. S. (2011). Analysis of clustering and selection algorithms for the study of multivariate wave climate. <i>Coastal Engineering</i>, 58(6), 453–462.</p>
+    <p class="apa">Camus, P., Mendez, F. J., &amp; Medina, R. (2011). A hybrid efficient method to downscale wave climate to coastal areas. <i>Coastal Engineering</i>, 58(9), 851–862.</p>
+    <p class="apa">Hasselmann, K., dkk. (1973). Measurements of wind-wave growth and swell decay during the Joint North Sea Wave Project (JONSWAP). <i>Deutsche Hydrographische Zeitschrift</i>, A8(12).</p>
+    <p class="apa">Kennard, R. W., &amp; Stone, L. A. (1969). Computer aided design of experiments. <i>Technometrics</i>, 11(1), 137–148.</p>
+    <p class="apa">Rippa, S. (1999). An algorithm for selecting a good value for the parameter c in radial basis function interpolation. <i>Advances in Computational Mathematics</i>, 11, 193–210.</p>
+    <p class="apa">van der Westhuysen, A. J., Zijlema, M., &amp; Battjes, J. A. (2007). Nonlinear saturation-based whitecapping dissipation in SWAN for deep and shallow water. <i>Coastal Engineering</i>, 54(2), 151–170.</p>
+    <p class="apa">Willmott, C. J. (1981). On the validation of models. <i>Physical Geography</i>, 2(2), 184–194.</p>
+    <p class="count" style="margin:8px 0 0">Demo memakai data sintetis untuk ilustrasi. Rumus dirender dengan KaTeX dari cdnjs; tanpa internet rumus tampil sebagai teks LaTeX mentah.</p>
+  </div>
+</section>
+

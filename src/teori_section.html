@@ -1,0 +1,379 @@
+<!-- ================================================================ TEORI GELOMBANG -->
+<section class="tab on" id="teori">
+  <div class="card pad mhero">
+    <div class="eyebrow">Belajar ulang dari nol · ±60–90 menit</div>
+    <h2>Teori Gelombang: dari Newton sampai SWAN</h2>
+    <p class="lead" style="margin-bottom:6px">Bagian ini mengajak kamu menyusun ulang teori gelombang air dari dasarnya: persamaan aliran fluida, teori linear Airy,
+      dispersi, energi, sampai cara model modern seperti SWAN bekerja. Setiap konsep punya animasi atau kalkulator yang bisa dimainkan,
+      soal cek pemahaman, dan sumber aslinya. Arus dibahas terpisah nanti; di sini fokus pada <b>gelombang</b>.</p>
+    <div class="prog">
+      <div class="bar"><i id="twbar"></i></div><span id="twprog">0/10 bagian dipahami</span>
+      <label class="tog"><input type="checkbox" id="twall"> Buka semua rumus</label>
+      <button class="btn" id="twreset">Reset progres</button>
+    </div>
+    <div class="toc" id="twtoc">
+      <a href="#t-sejarah" data-k="sejarah">0 · Sejarah</a>
+      <a href="#t-dasar" data-k="dasar">1 · Dasar hidrodinamika</a>
+      <a href="#t-airy" data-k="airy">2 · Teori linear</a>
+      <a href="#t-dispersi" data-k="dispersi">3 · Dispersi</a>
+      <a href="#t-energi" data-k="energi">4 · Energi &amp; pecah</a>
+      <a href="#t-refraksi" data-k="refraksi">5 · Refraksi</a>
+      <a href="#t-nonlinear" data-k="nonlinear">6 · Nonlinear</a>
+      <a href="#t-acak" data-k="acak">7 · Gelombang acak</a>
+      <a href="#t-angin" data-k="angin">8 · Pembangkitan</a>
+      <a href="#t-model" data-k="model">9 · Model numerik</a>
+      <a href="#t-sumber">Sumber</a>
+    </div>
+  </div>
+
+  <!-- 0 SEJARAH -->
+  <article class="card pad mstep" id="t-sejarah">
+    <div class="hd"><span class="no">0</span><h3>Sejarah singkat: 340 tahun memahami gelombang</h3></div>
+    <p class="ask">Siapa menemukan apa, dan kenapa itu penting untuk pekerjaan kita sekarang?</p>
+    <p>Teori gelombang berkembang dalam empat gelombang besar (pun intended): <b>matematika klasik</b> (abad 18–19: bentuk dan kecepatan
+      gelombang), <b>nonlinear</b> (akhir abad 19: gelombang curam dan soliton), <b>statistik &amp; spektral</b> (sejak Perang Dunia II: laut yang acak),
+      dan <b>numerik</b> (sejak 1960-an: komputer menyelesaikan persamaannya). Klik titik di linimasa.</p>
+    <div class="demo">
+      <div class="dh">Linimasa interaktif</div>
+      <div class="tl-legend" id="tlLegend"></div>
+      <div class="tl-wrap"><svg id="tlSvg" role="img" aria-label="Linimasa teori gelombang"></svg></div>
+      <div class="tl-card" id="tlCard"></div>
+      <div class="sctl"><button class="btn" id="tlPrev">◀ Sebelumnya</button><button class="btn" id="tlNext">Berikutnya ▶</button></div>
+    </div>
+    <details class="quiz"><summary>Sverdrup &amp; Munk mengembangkan prakiraan gelombang untuk keperluan apa?</summary>
+      <div>Untuk operasi pendaratan amfibi Sekutu di Perang Dunia II, termasuk Normandia 1944. Dari sana lahir konsep <b>tinggi gelombang signifikan</b>
+        (rata-rata sepertiga gelombang tertinggi), yang dipakai sampai sekarang karena paling cocok dengan tinggi yang "dirasakan" pengamat.</div></details>
+    <label class="got"><input type="checkbox" data-got2="sejarah"><span>Saya punya gambaran besar sejarahnya</span></label>
+  </article>
+
+  <!-- 1 DASAR -->
+  <article class="card pad mstep" id="t-dasar">
+    <div class="hd"><span class="no">1</span><h3>Dasar hidrodinamika: dari Navier–Stokes ke persamaan Laplace</h3></div>
+    <p class="ask">Gelombang adalah gerak air. Persamaan apa yang mengatur gerak itu, dan bagaimana menyederhanakannya sampai bisa dipecahkan?</p>
+    <p>Semua dimulai dari dua hukum kekekalan: <b>massa</b> (air tidak hilang atau muncul) dan <b>momentum</b> (hukum Newton F = m·a untuk
+      sebongkah air). Hasilnya persamaan Navier–Stokes: lengkap, tapi terlalu sulit untuk dipecahkan langsung. Teori gelombang klasik
+      lahir dari serangkaian <b>asumsi yang masuk akal</b> yang membuang bagian yang tidak penting. Ikuti langkahnya:</p>
+    <div class="demo">
+      <div class="dh">Langkah demi langkah</div>
+      <div class="stepper" id="dsStep"></div>
+      <div class="sctl"><button class="btn" id="dsPrev">◀</button><button class="btn primary" id="dsNext">Langkah berikutnya ▶</button><span class="count" id="dsNum" style="margin:0 0 0 8px"></span></div>
+    </div>
+    <div class="demo anim" id="aFlow">
+      <div class="dh">Animasi · medan kecepatan di bawah gelombang (u = ∇φ)</div>
+      <div class="ctl"><button class="btn primary" id="flPlay">⏸ Jeda</button>
+        <label>Kedalaman relatif h/L <input type="range" id="flD" min="0.05" max="0.6" step="0.01" value="0.25"><output id="flDo"></output></label></div>
+      <canvas></canvas>
+      <div class="cap">Panah = kecepatan air dari solusi persamaan Laplace (teori linear). Di bawah puncak air bergerak <b>maju</b>, di bawah lembah <b>mundur</b>,
+        di depan puncak <b>naik</b>, di belakangnya <b>turun</b>. Kecepatan mengecil ke arah dasar. Tidak ada pusaran: alirannya irotasional.</div>
+    </div>
+    <details class="deep"><summary>Rumus lengkap: syarat batas &amp; linearisasi</summary>
+      <div class="eq">$$\nabla^2\phi=\frac{\partial^2\phi}{\partial x^2}+\frac{\partial^2\phi}{\partial z^2}=0\qquad -h\le z\le\eta$$</div>
+      <div class="eq">$$\underbrace{\frac{\partial\phi}{\partial z}=0}_{z=-h:\ \text{dasar kedap}},\qquad \underbrace{\frac{\partial\eta}{\partial t}+\frac{\partial\phi}{\partial x}\frac{\partial\eta}{\partial x}=\frac{\partial\phi}{\partial z}}_{z=\eta:\ \text{kinematik}},\qquad \underbrace{\frac{\partial\phi}{\partial t}+\tfrac12|\nabla\phi|^2+g\eta=0}_{z=\eta:\ \text{dinamik (Bernoulli, p = 0)}}$$</div>
+      <p>Kesulitannya: dua syarat di permukaan itu <b>nonlinear</b> (ada perkalian) dan berlaku di η yang justru belum diketahui. Trik Airy:
+        anggap gelombang <b>kecil</b> (amplitudo ≪ panjang gelombang dan ≪ kedalaman). Perkalian dua besaran kecil diabaikan, dan syarat
+        dipindahkan dari z = η ke z = 0:</p>
+      <div class="eq">$$\frac{\partial\eta}{\partial t}=\frac{\partial\phi}{\partial z},\qquad \frac{\partial\phi}{\partial t}+g\eta=0\qquad\text{di } z=0$$</div>
+      <p>Hasilnya masalah <b>linear</b> yang bisa diselesaikan dengan pemisahan variabel → teori Airy (bagian 2).</p>
+    </details>
+    <details class="quiz"><summary>Kenapa boleh mengabaikan viskositas untuk gelombang laut?</summary>
+      <div>Efek viskositas hanya terasa di lapisan batas setebal milimeter–sentimeter (√(2ν/ω) ≈ 1–2 mm untuk T = 8 s), sedangkan gelombangnya
+        bermeter-meter. Gesekan dasar tetap penting untuk perjalanan jauh di perairan dangkal, sehingga dimasukkan kembali belakangan sebagai
+        suku "gesekan dasar" di SWAN.</div></details>
+    <p class="srcs">Sumber: Dean &amp; Dalrymple (1991) bab 3; Holthuijsen (2007) bab 5; Kundu &amp; Cohen, <i>Fluid Mechanics</i>, bab 7.</p>
+    <label class="got"><input type="checkbox" data-got2="dasar"><span>Saya paham asal persamaan gelombang</span></label>
+  </article>
+
+  <!-- 2 AIRY -->
+  <article class="card pad mstep" id="t-airy">
+    <div class="hd"><span class="no">2</span><h3>Teori linear (Airy, 1841): bentuk gelombang &amp; gerak partikel</h3></div>
+    <p class="ask">Kalau gelombang lewat, apakah airnya ikut pergi?</p>
+    <p>Tidak. Yang berpindah adalah <b>energi</b> dan <b>bentuk</b>; partikel air hanya berputar di tempat. Di laut dalam lintasannya
+      <b>lingkaran</b> yang mengecil cepat ke bawah (pada kedalaman setengah panjang gelombang tinggal ±4%). Di air dangkal lintasannya menjadi
+      <b>elips pipih</b> dan dasar laut ikut "merasakan" gelombang. Itulah awal refraksi, gesekan dasar, dan transpor sedimen.</p>
+    <div class="demo anim" id="aOrbit">
+      <div class="dh">Animasi · orbit partikel air</div>
+      <div class="ctl"><button class="btn primary" id="orPlay">⏸ Jeda</button>
+        <label>Kedalaman relatif h/L <input type="range" id="orD" min="0.04" max="0.6" step="0.01" value="0.5"><output id="orDo"></output></label>
+        <label>Tinggi H/L <input type="range" id="orH" min="0.01" max="0.08" step="0.005" value="0.04"><output id="orHo"></output></label>
+        <label><input type="checkbox" id="orTrail" checked> Jejak orbit</label></div>
+      <canvas></canvas>
+      <div class="readout" id="orOut"></div>
+    </div>
+    <details class="deep"><summary>Rumus lengkap: solusi Airy</summary>
+      <div class="eq">$$\eta=\frac H2\cos(kx-\omega t),\qquad \phi=\frac{gH}{2\omega}\frac{\cosh k(z+h)}{\cosh kh}\sin(kx-\omega t)$$</div>
+      <div class="eq">$$u=\frac{\partial\phi}{\partial x}=\frac{H}{2}\,\omega\,\frac{\cosh k(z+h)}{\sinh kh}\cos(kx-\omega t),\qquad w=\frac{\partial\phi}{\partial z}=\frac{H}{2}\,\omega\,\frac{\sinh k(z+h)}{\sinh kh}\sin(kx-\omega t)$$</div>
+      <div class="eq">$$\text{sumbu orbit: }\ A=\frac H2\frac{\cosh k(z+h)}{\sinh kh}\ (\text{horizontal}),\qquad B=\frac H2\frac{\sinh k(z+h)}{\sinh kh}\ (\text{vertikal})$$</div>
+      <table class="sym">
+        <tr><td>\(k=2\pi/L\)</td><td>bilangan gelombang (radian per meter)</td></tr>
+        <tr><td>\(\omega=2\pi/T\)</td><td>frekuensi sudut (radian per detik)</td></tr>
+        <tr><td>\(\cosh,\sinh\)</td><td>fungsi hiperbolik: \(\cosh x=(e^x+e^{-x})/2\). Untuk kh besar keduanya ≈ \(e^{x}/2\) → orbit lingkaran yang meluruh \(e^{kz}\)</td></tr>
+        <tr><td>A, B</td><td>setengah sumbu elips; di dasar (z = −h) B = 0: partikel hanya bergeser maju-mundur</td></tr>
+      </table>
+      <p>Batas klasik: <b>laut dalam</b> h/L &gt; 1/2 (dasar tidak terasa), <b>laut dangkal</b> h/L &lt; 1/20 (kecepatan horizontal seragam dari atas ke bawah), di antaranya <b>transisi</b>.</p>
+    </details>
+    <details class="quiz"><summary>Gelombang T = 10 s (L₀ ≈ 156 m) di kedalaman 50 m: laut dalam, transisi, atau dangkal?</summary>
+      <div>h/L₀ = 50/156 ≈ 0,32 &lt; 0,5, jadi <b>transisi</b>. Dasar laut sudah sedikit terasa (orbit di dasar tidak nol). Gelombang swell panjang
+        "merasakan" dasar jauh lebih awal daripada wind sea pendek, itulah kenapa swell lebih kuat terefraksi.</div></details>
+    <p class="srcs">Sumber: Airy (1841); Dean &amp; Dalrymple (1991) bab 3–4; CEM (USACE 2002) Part II-1.</p>
+    <label class="got"><input type="checkbox" data-got2="airy"><span>Saya paham teori linear &amp; orbit partikel</span></label>
+  </article>
+
+  <!-- 3 DISPERSI -->
+  <article class="card pad mstep" id="t-dispersi">
+    <div class="hd"><span class="no">3</span><h3>Relasi dispersi, kecepatan fase &amp; kecepatan grup</h3></div>
+    <p class="ask">Kenapa swell dari badai jauh tiba lebih dulu daripada gelombang pendek? Dan kenapa gelombang melambat di pantai?</p>
+    <p>Rumus paling penting dalam teori gelombang adalah <b>relasi dispersi</b>. Ia menghubungkan periode (T), panjang gelombang (L), dan
+      kedalaman (h). Konsekuensinya: di laut dalam, gelombang <b>panjang bergerak lebih cepat</b> (gelombang "menyebar" menurut periode, itulah
+      arti dispersi). Di air dangkal semua gelombang bergerak dengan kecepatan sama, √(gh), dan makin dangkal makin lambat.</p>
+    <div class="eq">$$\omega^2=g\,k\tanh(kh)\qquad\Longleftrightarrow\qquad L=\frac{gT^2}{2\pi}\tanh\!\Big(\frac{2\pi h}{L}\Big)$$</div>
+    <div class="demo">
+      <div class="dh">Kalkulator dispersi</div>
+      <div class="ctl">
+        <label>Periode T <input type="range" id="dpT" min="2" max="20" step="0.5" value="8"><output id="dpTo"></output></label>
+        <label>Kedalaman h <input type="range" id="dpH" min="0.5" max="200" step="0.5" value="10"><output id="dpHo"></output></label>
+      </div>
+      <svg id="dpSvg"></svg>
+      <div class="readout" id="dpOut"></div>
+    </div>
+    <p><b>Kecepatan grup.</b> Gelombang nyata datang berkelompok. Puncak individu bergerak dengan kecepatan fase c, tetapi
+      <b>kelompoknya, dan energinya, bergerak dengan kecepatan grup c<sub>g</sub></b>. Di laut dalam c<sub>g</sub> = c/2: puncak muncul di belakang
+      kelompok, bergerak maju menembusnya, lalu hilang di depan. Lihat titik merah (satu puncak) dan titik biru (pusat kelompok):</p>
+    <div class="demo anim" id="aGroup">
+      <div class="dh">Animasi · kecepatan fase vs kecepatan grup</div>
+      <div class="ctl"><button class="btn primary" id="grPlay">⏸ Jeda</button>
+        <label>kh (kedalaman relatif) <input type="range" id="grKH" min="0.2" max="4" step="0.1" value="3"><output id="grKHo"></output></label></div>
+      <canvas></canvas>
+      <div class="readout" id="grOut"></div>
+    </div>
+    <details class="deep"><summary>Rumus lengkap: c, c<sub>g</sub>, n, batas dalam/dangkal</summary>
+      <div class="eq">$$c=\frac{\omega}{k}=\frac LT=\sqrt{\frac gk\tanh kh},\qquad c_g=\frac{\partial\omega}{\partial k}=n\,c,\qquad n=\frac12\Big(1+\frac{2kh}{\sinh 2kh}\Big)$$</div>
+      <div class="eq">$$\text{dalam }(kh\to\infty):\ L_0=\frac{gT^2}{2\pi}\approx1{,}56\,T^2,\ c_0=\frac{gT}{2\pi},\ n=\tfrac12\qquad\text{dangkal }(kh\to0):\ c=c_g=\sqrt{gh},\ n=1$$</div>
+      <p>Persamaan dispersi implisit (L ada di kedua sisi), jadi diselesaikan iteratif (Newton) atau dengan pendekatan eksplisit, misalnya Eckart (1952)
+        atau Fenton &amp; McKee (1990). Kalkulator di atas memakai iterasi Newton.</p>
+    </details>
+    <details class="quiz"><summary>Swell T = 16 s dan wind sea T = 6 s lahir di badai yang sama, 2000 km jauhnya. Mana tiba lebih dulu, dan berapa selisihnya?</summary>
+      <div>Energi berjalan dengan c<sub>g</sub> = gT/4π (laut dalam): 12,5 m/s untuk 16 s dan 4,7 m/s untuk 6 s. Waktu tempuh 2000 km: ±44 jam vs
+        ±118 jam. Swell tiba <b>±3 hari lebih dulu</b>. Ini dipakai untuk menebak jarak badai dari perubahan periode swell di pantai.</div></details>
+    <p class="srcs">Sumber: Airy (1841); Holthuijsen (2007) bab 5; Dean &amp; Dalrymple (1991) bab 4; Fenton &amp; McKee (1990).</p>
+    <label class="got"><input type="checkbox" data-got2="dispersi"><span>Saya paham dispersi &amp; kecepatan grup</span></label>
+  </article>
+
+  <!-- 4 ENERGI -->
+  <article class="card pad mstep" id="t-energi">
+    <div class="hd"><span class="no">4</span><h3>Energi, shoaling, dan gelombang pecah</h3></div>
+    <p class="ask">Kenapa gelombang meninggi saat mendekati pantai, lalu pecah?</p>
+    <p>Gelombang membawa energi \(E=\tfrac18\rho gH^2\) per m² permukaan, yang mengalir dengan kecepatan grup. Kalau tidak ada yang hilang,
+      <b>fluks energi E·c<sub>g</sub> tetap</b> sepanjang perjalanan. Saat masuk perairan dangkal c<sub>g</sub> turun, sehingga E (dan H) harus naik.
+      Inilah <b>shoaling</b>. Tapi gelombang tidak bisa lebih tinggi dari ±0,78 kali kedalaman: lewat dari situ puncaknya lebih cepat dari
+      lembahnya, lalu gelombang <b>pecah</b>.</p>
+    <div class="demo anim" id="aShoal">
+      <div class="dh">Animasi · gelombang naik ke pantai</div>
+      <div class="ctl"><button class="btn primary" id="shPlay">⏸ Jeda</button>
+        <label>Periode T <input type="range" id="shT" min="4" max="16" step="1" value="8"><output id="shTo"></output></label>
+        <label>H laut dalam <input type="range" id="shH" min="0.5" max="4" step="0.25" value="1.5"><output id="shHo"></output></label>
+        <label>Kemiringan pantai 1: <input type="range" id="shS" min="10" max="100" step="5" value="40"><output id="shSo"></output></label></div>
+      <canvas></canvas>
+      <div class="readout" id="shOut"></div>
+    </div>
+    <details class="deep"><summary>Rumus lengkap: fluks energi, koefisien shoaling, kriteria pecah</summary>
+      <div class="eq">$$E=\frac18\rho gH^2,\qquad P=E\,c_g,\qquad \frac{\partial P}{\partial x}=0\ \Rightarrow\ \frac{H}{H_0}=K_s=\sqrt{\frac{c_{g0}}{c_g}}$$</div>
+      <div class="eq">$$\text{pecah: }\ \frac{H_b}{h_b}\approx\gamma=0{,}78\ \ (\text{McCowan 1894}),\qquad \xi_0=\frac{\tan\beta}{\sqrt{H_0/L_0}}\ \ (\text{bilangan Iribarren})$$</div>
+      <table class="sym">
+        <tr><td>\(K_s\)</td><td>koefisien shoaling; sedikit &lt; 1 di zona transisi (gelombang sempat merendah ±9%), lalu naik tajam di air dangkal</td></tr>
+        <tr><td>\(\gamma\)</td><td>indeks pecah; untuk gelombang acak (Battjes–Janssen, dipakai SWAN) γ ≈ 0,73 diterapkan pada H<sub>max</sub></td></tr>
+        <tr><td>\(\xi_0\)</td><td>&lt; 0,5 <b>spilling</b> (pecah berbuih, pantai landai) · 0,5–3,3 <b>plunging</b> (menggulung) · &gt; 3,3 <b>surging/collapsing</b> (pantai curam)</td></tr>
+      </table>
+      <p>Setelah pecah, energi hilang menjadi turbulensi dan panas; tinggi gelombang mengikuti kurang lebih γ·h ke arah pantai. Gaya yang dilepas
+        saat pecah juga menaikkan muka air (<i>setup</i>) dan mendorong arus sejajar pantai. Itu topik bagian arus nanti.</p>
+    </details>
+    <details class="quiz"><summary>Kenapa di animasi gelombang sempat sedikit merendah sebelum meninggi?</summary>
+      <div>Di zona transisi c<sub>g</sub> justru sedikit <i>naik</i> dibanding laut dalam (n naik dari 0,5 lebih cepat daripada c turun), sehingga
+        K<sub>s</sub> turun ke ±0,91. Baru di air yang lebih dangkal c<sub>g</sub> turun dan H naik. Ini persis prediksi teori linear.</div></details>
+    <p class="srcs">Sumber: McCowan (1894); Battjes &amp; Janssen (1978); Battjes (1974) untuk bilangan Iribarren; CEM (USACE 2002) Part II-4.</p>
+    <label class="got"><input type="checkbox" data-got2="energi"><span>Saya paham shoaling &amp; pecah</span></label>
+  </article>
+
+  <!-- 5 REFRAKSI -->
+  <article class="card pad mstep" id="t-refraksi">
+    <div class="hd"><span class="no">5</span><h3>Refraksi (hukum Snell) &amp; difraksi</h3></div>
+    <p class="ask">Kenapa gelombang hampir selalu tiba sejajar pantai, dari mana pun datangnya?</p>
+    <p>Bayangkan barisan tentara berjalan miring masuk ke lumpur: yang masuk lumpur duluan melambat, sehingga barisannya berbelok. Begitu juga
+      gelombang. Bagian puncak di air dangkal bergerak lebih lambat, sehingga puncak <b>membelok sejajar kontur</b>. Persis seperti cahaya masuk
+      ke air, berlaku <b>hukum Snell</b>.</p>
+    <div class="demo anim" id="aSnell">
+      <div class="dh">Animasi · refraksi di pantai lurus</div>
+      <div class="ctl"><button class="btn primary" id="snPlay">⏸ Jeda</button>
+        <label>Sudut datang di laut dalam <input type="range" id="snA" min="0" max="70" step="5" value="45"><output id="snAo"></output></label>
+        <label>Periode T <input type="range" id="snT" min="4" max="16" step="1" value="10"><output id="snTo"></output></label></div>
+      <canvas></canvas>
+      <div class="readout" id="snOut"></div>
+    </div>
+    <details class="deep"><summary>Rumus lengkap: Snell, koefisien refraksi, difraksi</summary>
+      <div class="eq">$$\frac{\sin\theta}{c}=\text{konstan}\ \ \Longleftrightarrow\ \ k\sin\theta=k_0\sin\theta_0,\qquad K_r=\sqrt{\frac{\cos\theta_0}{\cos\theta}},\qquad H=H_0\,K_s\,K_r$$</div>
+      <p>K<sub>r</sub> berasal dari jarak antar "sinar" gelombang: saat sinar menyebar, energi tersebar di lebar yang lebih besar dan H turun; saat
+        memusat (di atas dangkalan atau tanjung), H naik. Itu sebabnya tanjung sering berombak besar dan teluk lebih tenang.</p>
+      <p><b>Difraksi</b> adalah merembesnya energi ke daerah bayangan (di belakang pemecah gelombang atau pulau), karena energi mengalir
+        menyamping sepanjang puncak. Diatasi persamaan <i>mild-slope</i> (Berkhoff 1972) dan model Boussinesq. SWAN hanya memakai pendekatan
+        (fase diabaikan), jadi di belakang struktur pelabuhan hasil SWAN perlu hati-hati.</p>
+    </details>
+    <details class="quiz"><summary>Di animasi, kenapa sudut di pantai lebih kecil untuk periode panjang?</summary>
+      <div>Periode panjang "merasakan" dasar lebih awal (h/L kecil di kedalaman yang lebih besar), sehingga mulai membelok jauh dari pantai dan
+        punya jarak lebih panjang untuk berbelok. Swell hampir selalu tiba nyaris sejajar pantai.</div></details>
+    <p class="srcs">Sumber: Snell/Huygens (optik); Munk &amp; Arthur (1952) untuk refraksi gelombang; Berkhoff (1972); Holthuijsen (2007) bab 7.</p>
+    <label class="got"><input type="checkbox" data-got2="refraksi"><span>Saya paham refraksi</span></label>
+  </article>
+
+  <!-- 6 NONLINEAR -->
+  <article class="card pad mstep" id="t-nonlinear">
+    <div class="hd"><span class="no">6</span><h3>Gelombang nonlinear: Stokes, cnoidal, soliter</h3></div>
+    <p class="ask">Gelombang nyata tidak berbentuk sinus. Kapan teori linear tidak cukup?</p>
+    <p>Teori Airy mengandaikan gelombang kecil. Gelombang yang curam atau di air dangkal punya <b>puncak lebih tajam dan lembah lebih datar</b>.
+      Stokes (1847) menambahkan koreksi orde lebih tinggi untuk air dalam–transisi. Di air dangkal, gelombang panjang lebih cocok dijelaskan
+      teori <b>cnoidal</b> dan <b>soliter</b> (Korteweg–de Vries 1895), gelombang yang pertama kali dilihat John Scott Russell di kanal tahun 1834.
+      Untuk memilih teori dipakai dua angka: <b>kecuraman H/L</b> dan <b>bilangan Ursell</b>.</p>
+    <div class="demo anim" id="aStokes">
+      <div class="dh">Animasi · Airy vs Stokes orde 2, dan peta pemilihan teori</div>
+      <div class="ctl"><button class="btn primary" id="stkPlay">⏸ Jeda</button>
+        <label>H <input type="range" id="stkH" min="0.2" max="6" step="0.1" value="2"><output id="stkHo"></output></label>
+        <label>T <input type="range" id="stkT" min="3" max="16" step="0.5" value="8"><output id="stkTo"></output></label>
+        <label>h <input type="range" id="stkD" min="1" max="100" step="0.5" value="15"><output id="stkDo"></output></label></div>
+      <canvas></canvas>
+      <div class="readout" id="stkOut"></div>
+    </div>
+    <details class="deep"><summary>Rumus lengkap: Stokes orde 2, Ursell, batas kecuraman</summary>
+      <div class="eq">$$\eta=\frac H2\cos\theta+\frac{\pi H^2}{8L}\frac{\cosh kh\,(2+\cosh 2kh)}{\sinh^3 kh}\cos2\theta,\qquad \theta=kx-\omega t$$</div>
+      <div class="eq">$$U_r=\frac{H L^2}{h^3},\qquad \Big(\frac HL\Big)_{maks}=0{,}142\tanh kh\ \ (\text{Michell 1893; Miche 1944})$$</div>
+      <p>Suku cos 2θ menambah tinggi di puncak dan mengurangi di lembah. U<sub>r</sub> mengukur rasio "nonlinear vs dispersi": U<sub>r</sub> ≲ 26 → teori Stokes
+        berlaku; U<sub>r</sub> ≫ 26 → cnoidal/Boussinesq. Batas ini perkiraan, mengikuti diagram Le Méhauté (1976) yang umum dipakai di CEM.</p>
+    </details>
+    <details class="quiz"><summary>Kenapa koreksi Stokes "meledak" di air sangat dangkal?</summary>
+      <div>Suku orde 2 memuat sinh³(kh) di penyebut; untuk kh → 0 nilainya mendekati nol sehingga koreksinya membesar tak terbatas, dan muncul
+        lembah palsu. Itu tanda teori Stokes tidak berlaku lagi (U<sub>r</sub> besar) dan harus pindah ke cnoidal/Boussinesq.</div></details>
+    <p class="srcs">Sumber: Stokes (1847); Russell (1844); Korteweg &amp; de Vries (1895); Michell (1893); Le Méhauté (1976); Ursell (1953).</p>
+    <label class="got"><input type="checkbox" data-got2="nonlinear"><span>Saya paham kapan teori linear tidak cukup</span></label>
+  </article>
+
+  <!-- 7 ACAK -->
+  <article class="card pad mstep" id="t-acak">
+    <div class="hd"><span class="no">7</span><h3>Laut yang acak: tinggi signifikan &amp; distribusi Rayleigh</h3></div>
+    <p class="ask">Laut sungguhan bukan satu sinus. Bagaimana mendefinisikan "tinggi gelombang" untuk laut yang acak?</p>
+    <p>Rekaman muka air di satu titik terlihat acak. Cara klasik membacanya: <b>analisis zero-crossing</b>. Setiap kali muka air memotong nol
+      dari bawah ke atas, satu gelombang dimulai. Tinggi gelombang = puncak tertinggi − lembah terendah di antara dua potongan.
+      Lalu <b>H<sub>1/3</sub></b> = rata-rata sepertiga gelombang tertinggi. Longuet-Higgins (1952) membuktikan bahwa untuk spektrum sempit
+      tinggi gelombang mengikuti <b>distribusi Rayleigh</b>, sehingga semua statistik bisa diturunkan dari satu angka, m₀.</p>
+    <div class="demo anim" id="aZero">
+      <div class="dh">Animasi · analisis zero-crossing</div>
+      <div class="ctl"><button class="btn primary" id="zcPlay">⏸ Jeda</button><button class="btn" id="zcReset">↻ Rekaman baru</button></div>
+      <canvas></canvas>
+      <div class="readout" id="zcOut"></div>
+    </div>
+    <details class="deep"><summary>Rumus lengkap: Rayleigh &amp; turunannya</summary>
+      <div class="eq">$$p(H)=\frac{4H}{H_s^2}\exp\!\Big(-\frac{2H^2}{H_s^2}\Big),\qquad P(H>h)=\exp\!\Big(-\frac{2h^2}{H_s^2}\Big)$$</div>
+      <div class="eq">$$H_s\approx H_{m0}=4\sqrt{m_0},\qquad H_{1/10}\approx1{,}27H_s,\qquad H_{maks}\approx H_s\sqrt{\tfrac12\ln N}\ \ (\approx1{,}86H_s\ \text{untuk } N=1000)$$</div>
+      <p>Di perairan dangkal (gelombang pecah) ekor distribusi terpotong; dipakai distribusi Battjes–Groenendijk (2000). SWAN memberi
+        H<sub>m0</sub> = 4√m₀, yang di laut dalam hampir sama dengan H<sub>1/3</sub>.</p>
+    </details>
+    <details class="quiz"><summary>Hs desain 3 m. Berapa kira-kira gelombang tunggal terbesar dalam badai 3 jam (T ≈ 8 s)?</summary>
+      <div>N ≈ 3·3600/8 ≈ 1350 gelombang → H<sub>maks</sub> ≈ 3·√(½ ln 1350) ≈ 3·1,9 ≈ <b>5,7 m</b>. Karena itu struktur didesain dengan H<sub>maks</sub>,
+        bukan Hs.</div></details>
+    <p class="srcs">Sumber: Longuet-Higgins (1952); Sverdrup &amp; Munk (1947); Battjes &amp; Groenendijk (2000); Holthuijsen (2007) bab 4.</p>
+    <label class="got"><input type="checkbox" data-got2="acak"><span>Saya paham statistik gelombang acak</span></label>
+  </article>
+
+  <!-- 8 ANGIN -->
+  <article class="card pad mstep" id="t-angin">
+    <div class="hd"><span class="no">8</span><h3>Pembangkitan oleh angin: fetch, durasi, spektrum</h3></div>
+    <p class="ask">Seberapa besar gelombang yang dibuat angin 15 m/s yang bertiup sejauh 100 km?</p>
+    <p>Angin memindahkan energi ke air lewat dua mekanisme: fluktuasi tekanan turbulen yang memicu riak (Phillips 1957) dan umpan balik
+      tekanan di atas gelombang yang sudah ada (Miles 1957). Interaksi nonlinear antar gelombang (Hasselmann 1962) lalu memindahkan energi ke
+      frekuensi lebih rendah, sehingga gelombang makin panjang dan periodenya naik. Hasilnya bergantung pada tiga hal:
+      <b>kecepatan angin</b>, <b>fetch</b> (jarak tiup), dan <b>durasi</b>. Bila fetch dan durasi cukup panjang, laut mencapai keadaan
+      <b>berkembang penuh</b> (Pierson–Moskowitz).</p>
+    <div class="demo anim" id="aFetch">
+      <div class="dh">Animasi · gelombang tumbuh sepanjang fetch</div>
+      <div class="ctl"><button class="btn primary" id="ftPlay">⏸ Jeda</button>
+        <label>Angin U₁₀ <input type="range" id="ftU" min="5" max="30" step="1" value="15"><output id="ftUo"></output></label>
+        <label>Fetch <input type="range" id="ftF" min="5" max="1000" step="5" value="100"><output id="ftFo"></output></label></div>
+      <canvas></canvas>
+      <div class="readout" id="ftOut"></div>
+    </div>
+    <details class="deep"><summary>Rumus lengkap: pertumbuhan fetch-limited (CEM)</summary>
+      <div class="eq">$$u_*=U_{10}\sqrt{C_D},\quad C_D=0{,}001\,(1{,}1+0{,}035\,U_{10}),\qquad \frac{gH_{m0}}{u_*^2}=4{,}13\times10^{-2}\Big(\frac{gF}{u_*^2}\Big)^{1/2},\qquad \frac{gT_p}{u_*}=0{,}651\Big(\frac{gF}{u_*^2}\Big)^{1/3}$$</div>
+      <div class="eq">$$\text{batas berkembang penuh: }\ \frac{gH_{m0}}{u_*^2}=211{,}5,\qquad \frac{gT_p}{u_*}=239{,}8$$</div>
+      <p>Rumus empiris ini disusun dari data JONSWAP dan pengukuran lain (CEM, USACE 2002, Part II-2). Model generasi ke-3 seperti SWAN tidak
+        memakai rumus ini; ia menghitung S<sub>in</sub>, S<sub>nl4</sub>, dan S<sub>wc</sub> langsung, tetapi hasilnya dikalibrasi agar cocok dengan kurva pertumbuhan semacam ini.</p>
+    </details>
+    <details class="quiz"><summary>Kenapa selat sempit (fetch pendek) jarang punya gelombang besar walau anginnya kencang?</summary>
+      <div>Pada fetch pendek gelombang tidak sempat tumbuh: H tumbuh ∝ √F. Fetch 20 km dengan angin 15 m/s memberi Hs ±1 m, sedangkan 500 km
+        memberi ±5,5 m (coba di demo). Gelombang besar di selat biasanya swell yang masuk dari laut lepas, bukan dibangkitkan di dalam selat.</div></details>
+    <p class="srcs">Sumber: Phillips (1957); Miles (1957); Hasselmann (1962); Pierson &amp; Moskowitz (1964); Hasselmann dkk. (1973); CEM (USACE 2002) Part II-2.</p>
+    <label class="got"><input type="checkbox" data-got2="angin"><span>Saya paham pembangkitan gelombang</span></label>
+  </article>
+
+  <!-- 9 MODEL -->
+  <article class="card pad mstep" id="t-model">
+    <div class="hd"><span class="no">9</span><h3>Dari teori ke model numerik</h3></div>
+    <p class="ask">Bagaimana komputer menyelesaikan persamaan-persamaan ini, dan model mana untuk masalah apa?</p>
+    <p>Komputer tidak bisa memegang fungsi kontinu; laut dipotong menjadi <b>sel</b> (Δx) dan waktu menjadi <b>langkah</b> (Δt). Turunan diganti
+      selisih: ∂η/∂x ≈ (η<sub>i+1</sub> − η<sub>i</sub>)/Δx. Ini disebut <b>beda hingga</b> (finite difference). Ada satu aturan emas untuk skema
+      eksplisit: dalam satu langkah waktu, gelombang tidak boleh melompati lebih dari satu sel. Itulah <b>syarat CFL</b> (Courant–Friedrichs–Lewy, 1928).
+      Coba langgar di demo:</p>
+    <div class="demo anim" id="aCFL">
+      <div class="dh">Animasi · persamaan air dangkal 1D dengan beda hingga</div>
+      <div class="ctl"><button class="btn primary" id="cfPlay">⏸ Jeda</button><button class="btn" id="cfReset">↻ Ulang</button>
+        <label>Bilangan Courant C = c·Δt/Δx <input type="range" id="cfC" min="0.2" max="1.3" step="0.05" value="0.8"><output id="cfCo"></output></label>
+        <label>Sel per panjang gundukan <input type="range" id="cfN" min="3" max="30" step="1" value="12"><output id="cfNo"></output></label></div>
+      <canvas></canvas>
+      <div class="readout" id="cfOut"></div>
+    </div>
+    <details class="deep"><summary>Rumus lengkap: persamaan air dangkal linear &amp; skemanya</summary>
+      <div class="eq">$$\frac{\partial\eta}{\partial t}+h\frac{\partial u}{\partial x}=0,\qquad \frac{\partial u}{\partial t}+g\frac{\partial\eta}{\partial x}=0\qquad(c=\sqrt{gh})$$</div>
+      <div class="eq">$$u_{i+\frac12}^{n+1}=u_{i+\frac12}^{n}-g\frac{\Delta t}{\Delta x}\big(\eta_{i+1}^{n}-\eta_i^{n}\big),\qquad \eta_i^{n+1}=\eta_i^{n}-h\frac{\Delta t}{\Delta x}\big(u_{i+\frac12}^{n+1}-u_{i-\frac12}^{n+1}\big)$$</div>
+      <p>Grid <b>berselang-seling</b> (staggered, grid Arakawa C): η di tengah sel, u di tepinya. Ini dipakai juga oleh Delft3D-FLOW dan D-Flow FM.
+        Stabil bila \(C=\sqrt{gh}\,\Delta t/\Delta x\le1\). Grid kasar (sedikit sel per gelombang) memberi galat <i>dispersi numerik</i>: gelombang palsu
+        tertinggal di belakang.</p>
+    </details>
+    <h4>Dua keluarga model gelombang</h4>
+    <div class="io">
+      <div><span class="k">Phase-resolving · menghitung setiap puncak</span>
+        <ul><li><b>Mild-slope</b> (Berkhoff 1972): refraksi + difraksi, pelabuhan</li>
+        <li><b>Boussinesq</b> (Peregrine 1967; Madsen &amp; Sørensen 1992; Nwogu 1993): nonlinear, dangkal, agitasi pelabuhan, run-up</li>
+        <li><b>Non-hidrostatik</b> SWASH (Zijlema dkk. 2011), XBeach-NH: zona pecah, overtopping</li>
+        <li>CFD (OpenFOAM, VOF): beban pada struktur</li></ul>
+        Akurat, tapi domain kecil (≤ beberapa km) dan durasi pendek (jam).</div>
+      <div><span class="k">Phase-averaged · menghitung energi (spektrum)</span>
+        <ul><li>Generasi ke-1/2 (1960–80an): pertumbuhan diatur rumus empiris</li>
+        <li>Generasi ke-3: <b>WAM</b> (WAMDI 1988), <b>WAVEWATCH III</b> (Tolman 1991), <b>SWAN</b> (Booij dkk. 1999), MIKE 21 SW</li>
+        <li>Memecahkan keseimbangan aksi N(x, y, σ, θ, t), lihat tahap 5 tab Metode</li></ul>
+        Domain samudra sampai pesisir, durasi tahunan, tetapi difraksi dan fase hanya didekati.</div>
+    </div>
+    <div class="demo">
+      <div class="dh">Pemilih model sederhana</div>
+      <div class="ctl">
+        <label>Pertanyaan <select id="pmQ"><option value="stat">Statistik Hs/Tp jangka panjang</option><option value="harbor">Agitasi/resonansi di dalam pelabuhan</option><option value="runup">Run-up, overtopping, zona pecah</option><option value="force">Gaya gelombang pada struktur</option><option value="forecast">Prakiraan samudra/regional</option></select></label>
+        <label>Ukuran domain <select id="pmS"><option value="s">&lt; 2 km</option><option value="m" selected>2–100 km</option><option value="l">&gt; 100 km</option></select></label>
+      </div>
+      <div class="dnote" id="pmOut"></div>
+    </div>
+    <details class="quiz"><summary>Kenapa Konfersi Wave memakai SWAN (phase-averaged) dan bukan Boussinesq?</summary>
+      <div>Pertanyaannya statistik 30 tahun di domain puluhan km. Boussinesq butuh ±10–20 titik grid per panjang gelombang dan langkah waktu
+        sepersekian detik, sehingga 30 tahun tidak terjangkau. SWAN plus metode hibrida menjawabnya dalam ±1 jam. Untuk agitasi di dalam
+        pelabuhan, hasil SWAN bisa menjadi syarat batas untuk model Boussinesq.</div></details>
+    <p class="srcs">Sumber: Courant, Friedrichs &amp; Lewy (1928); Peregrine (1967); Berkhoff (1972); WAMDI Group (1988); Booij, Ris &amp; Holthuijsen (1999); Zijlema dkk. (2011); Holthuijsen (2007) bab 9.</p>
+    <label class="got"><input type="checkbox" data-got2="model"><span>Saya paham dasar model numerik</span></label>
+  </article>
+
+  <!-- SUMBER -->
+  <article class="card pad mstep" id="t-sumber">
+    <div class="hd"><span class="no">§</span><h3>Sumber &amp; bacaan lanjut</h3></div>
+    <h4>Buku teks (mulai dari sini)</h4>
+    <p class="apa">Holthuijsen, L. H. (2007). <i>Waves in Oceanic and Coastal Waters</i>. Cambridge University Press. https://doi.org/10.1017/CBO9780511618536</p>
+    <p class="apa">Dean, R. G., &amp; Dalrymple, R. A. (1991). <i>Water Wave Mechanics for Engineers and Scientists</i>. World Scientific. https://doi.org/10.1142/1232</p>
+    <p class="apa">U.S. Army Corps of Engineers. (2002). <i>Coastal Engineering Manual</i> (EM 1110-2-1100), Part II: Coastal Hydrodynamics.</p>
+    <p class="apa">Le Méhauté, B. (1976). <i>An Introduction to Hydrodynamics and Water Waves</i>. Springer.</p>
+    <p class="apa">Craik, A. D. D. (2004). The origins of water wave theory. <i>Annual Review of Fluid Mechanics</i>, 36, 1–28. https://doi.org/10.1146/annurev.fluid.36.050802.122118</p>
+    <h4>Karya asli yang dirujuk</h4>
+    <div id="twRefs"></div>
+  </article>
+</section>
+
