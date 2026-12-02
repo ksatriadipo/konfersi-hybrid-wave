@@ -1,0 +1,76 @@
+# Log pengembangan Konfersi Hybrid Wave
+
+Catatan perubahan halaman dan metode, terbaru di atas. Setiap perubahan dicatat di sini **dan** di-commit,
+sehingga riwayat lengkapnya juga bisa dilihat dengan `git log` di Codespaces.
+
+Format tiap entri:
+
+```
+## [versi] — YYYY-MM-DD
+### Ditambahkan | Diubah | Diperbaiki | Dihapus | Metode
+- apa yang berubah, kenapa, dan berkas yang tersentuh
+```
+
+Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seperti itu juga wajib diterapkan di
+`backend/` dan di paket `swan_hybrid` (repo `hybrid-wave`), lalu dicatat di sini dengan nomor commit kedua repo.
+
+---
+
+## [0.4.0] — 2026-12-02
+
+### Ditambahkan
+- **Register asumsi & batasan** (36 butir): 10 dari daftar awal tim, 26 tambahan hasil telaah kode pipeline.
+  Satu sumber di `src/batasan.py` yang menghasilkan `BATASAN.md` dan tabel di tab Metode (bagian "Batasan").
+- **Rujukan kalibrasi** di tab Metode, tahap 2 ("Dari mana metode ini?"). Setiap komponen dipetakan ke sumbernya:
+  data IMOS (Ribal & Young 2019), kolokasi (Campos dkk. 2022; Lodise dkk. 2024), pemetaan kuantil linear
+  (Campos dkk. 2022; preseden Cavaleri & Sclavo 2006, Caires & Sterl 2005), koreksi bergantung arah (Mínguez dkk. 2011),
+  dan urutan kalibrasi sebelum downscaling (Camus dkk. 2013). Bagian yang merupakan pilihan desain Konfersi ditandai.
+  Semua DOI dicek di Crossref.
+- Log pengembangan ini (`CHANGELOG.md`).
+
+## [0.3.0] — 2026-12-02
+
+### Ditambahkan
+- Tab **Teori Gelombang** (10 bagian):
+  - sejarah 1687–2011 dan penurunan dasar hidrodinamika (Navier–Stokes → Laplace);
+  - teori linear Airy, dispersi, energi dan shoaling, refraksi, nonlinear (Stokes/Ursell);
+  - statistik gelombang acak, pembangkitan oleh angin, model numerik (CFL);
+  - animasi, kuis, dan 32 rujukan (24 DOI dicek di Crossref).
+- Animasi canvas di tab Metode: alur end-to-end, quantile mapping, PCA, refraksi dan shoaling di domain contoh, permukaan laut dari spektrum, statistik streaming, dan segmen satelit.
+- Animasi RBF (dibangun gundukan per gundukan; leave-one-out), MDA putar otomatis dengan jangkauan.
+- Repo publik `ksatriadipo/konfersi-hybrid-wave` dengan konfigurasi Codespaces (server statis port 8000).
+
+### Diubah
+- Grafik digambar ulang sesuai lebar layar sehingga terbaca di HP (diuji di lebar 390 px).
+- Judul halaman menjadi "Konfersi Hybrid Wave"; tab Teori Gelombang menjadi tab pertama.
+
+### Diperbaiki
+- Cepat rambat grup di soal stasioneritas: 22 km/jam (bukan 45 km/jam, yang merupakan cepat rambat fase).
+- Ukuran koefisien transfer: ±20 MB untuk 4 variabel.
+
+## [0.2.0] — 2026-12-02
+
+### Ditambahkan
+- Tab **Metode Konfersi Wave** sebagai modul belajar: 8 tahap dengan intuisi, demo interaktif (QM, PCA, MDA, JONSWAP, RBF, metrik),
+  rumus lengkap, kuis, dan pelacak progres.
+
+## [0.1.0] — 2026-12-02
+
+### Ditambahkan
+- Halaman silsilah riset metode hibrida Camus:
+  - 698 karya pengutip dari OpenAlex, 82 karya terkurasi dalam 11 cabang;
+  - bibliografi dengan ekspor APA/BibTeX;
+  - peneliti dan institusi;
+  - peta kata kunci gaya VOSviewer.
+
+---
+
+## Riwayat sebelum log ini (tanggal persis tidak tercatat)
+
+- Mesin downscaling hibrida dipisah dari dashboard menjadi paket mandiri `swan_hybrid` (repo `ksatriadipo/hybrid-wave`, commit `0043330`):
+  - terbukti identik bit demi bit dengan versi dashboard (14 tes lulus);
+  - dilengkapi `TECHSPEC.md`.
+- Dokumen PDF *Hybrid Wave Downscaling – Methodology and System Specification* (25 halaman) di folder Proposal konfersi-metocean-plugin-new.
+- White paper tim *Konfersi-Metode-Hybrid-Wave v0.1*.
+- Kalibrasi ERA5 dengan altimeter IMOS (QM linear per 4 sektor arah untuk Hs, global untuk U10) ditambahkan ke pipeline, sebelum seleksi kasus.
+- Angka acuan Selat Singapura 1995–2024 (200 kasus, terkalibrasi): validasi silang 2D RMSE 0,042 m; vs SWAN non-stasioner RMSE 0,072 m.

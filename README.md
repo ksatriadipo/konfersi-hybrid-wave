@@ -24,10 +24,13 @@ Rumus dirender dengan KaTeX dari cdnjs, jadi butuh internet. Tanpa internet, rum
 ## Membangun ulang
 
 ```bash
-# sisipkan bagian Teori, Metode, CSS, dan JS ke template, lalu tanam data
-python src/splice_metode.py src
-python src/build.py src index.html
+python src/batasan.py src .          # register batasan → BATASAN.md + tabel di tab Metode
+python src/splice_metode.py src      # sisipkan Teori, Metode, CSS, JS ke template
+python src/build.py src index.html   # tanam data → halaman jadi
 ```
+
+Setiap perubahan dicatat di [`CHANGELOG.md`](CHANGELOG.md) (log pengembangan) dan di-commit. Register asumsi dan batasan metode ada di
+[`BATASAN.md`](BATASAN.md); ubah lewat `src/batasan.py`, bukan langsung di berkas Markdown.
 
 Bila data riset diperbarui:
 
@@ -42,7 +45,10 @@ Bila data riset diperbarui:
 ## Struktur
 
 ```
-index.html                  halaman jadi (mandiri, ±530 KB)
+index.html                  halaman jadi (mandiri, ±550 KB)
+CHANGELOG.md                log pengembangan
+BATASAN.md                  register asumsi & batasan (dihasilkan src/batasan.py)
+src/batasan.py              sumber register batasan
 src/template.html           kerangka halaman + tab riset
 src/teori_section.html      tab Teori Gelombang
 src/teori.js                animasi dan interaksi Teori Gelombang

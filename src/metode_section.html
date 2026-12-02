@@ -23,6 +23,7 @@
       <a href="#m-map" data-k="map">7 · Peta 2D</a>
       <a href="#m-val" data-k="val">8 · Validasi</a>
       <a href="#m-walk">Ikuti satu jam</a>
+      <a href="#m-batasan">Batasan</a>
     </div>
   </div>
 
@@ -271,6 +272,15 @@
     <div class="why"><b>Batas yang perlu diingat.</b> QM membetulkan <i>distribusi</i> (rata-rata, ekor badai), tetapi tidak bisa membetulkan
       <i>waktu</i> kejadian. Kalau korelasi ERA5–satelit rendah (r ≤ 0,6, dan log akan memberi peringatan), deret per jamnya tetap meleset
       walau statistiknya benar. Coba di demo: turunkan korelasi ke 0,3.</div>
+    <h4>Dari mana metode ini?</h4>
+    <table class="sym">
+      <tr><td>Data altimeter</td><td>Arsip IMOS multi-misi 1985–kini yang sudah dikalibrasi terhadap buoy (Ribal &amp; Young, 2019). Dipakai kolom Hs Ku-band (Ka untuk SARAL) dan U10 terkalibrasi.</td></tr>
+      <tr><td>Kolokasi</td><td>Rata-rata per lintasan dalam radius tertentu dan ±30 menit dari jam model, praktik umum di Campos dkk. (2022), Lodise dkk. (2024), dan Ribal &amp; Young (2019). Angka persisnya (50 km untuk Hs, 25 km untuk angin, minimal 5 titik, bobot linear jarak, ≥ 20 km dari pantai) adalah pilihan desain Konfersi.</td></tr>
+      <tr><td>Pemetaan kuantil linear</td><td>Regresi linear antara kuantil model dan kuantil observasi P1–P99: Campos dkk. (2022) untuk angin ERA5. Konfersi menerapkannya juga ke Hs. Koreksi model gelombang dengan regresi terhadap altimeter sudah lama dipakai (Cavaleri &amp; Sclavo, 2006), begitu pula koreksi berbasis kuantil untuk reanalisis (Caires &amp; Sterl, 2005).</td></tr>
+      <tr><td>Bergantung arah</td><td>Mínguez dkk. (2011): koreksi reanalisis gelombang yang parameternya berubah menurut arah datang. Konfersi menyederhanakannya menjadi 4 sektor bertangga dengan cadangan global.</td></tr>
+      <tr><td>Kalibrasi sebelum downscaling</td><td>Urutan yang sama dipakai Camus dkk. (2013) untuk DOW: reanalisis dikalibrasi dulu, baru diturunkan ke pantai.</td></tr>
+      <tr><td>Uji genap/ganjil</td><td>Pilihan desain Konfersi untuk memeriksa bahwa perbaikan tidak hanya berlaku pada data latih.</td></tr>
+    </table>
     <details class="quiz"><summary>Setelah QM, apakah korelasi r ERA5 dengan satelit naik?</summary>
       <div>Tidak. QM adalah transformasi linear naik (a &gt; 0), sehingga urutan dan pola naik-turun deret tidak berubah dan korelasinya tetap.
         Yang berubah adalah bias dan skala. Lihat angka r di demo: sebelum dan sesudah sama persis.</div></details>
@@ -679,13 +689,27 @@
     </table>
   </div>
 
+  <h3 id="m-batasan" style="scroll-margin-top:130px">Register asumsi &amp; batasan</h3>
+  <div class="card pad">
+    <p class="count" style="margin-top:0">Daftar hidup: butir "awal" dari daftar 2 Des 2026, butir "tambahan" dari telaah kode. Sumbernya <code>src/batasan.py</code>; salinan Markdown ada di <code>BATASAN.md</code> di repo.</p>
+    <!--BATASAN-->
+  </div>
+
   <h3>Rujukan metode</h3>
   <div class="card pad" style="font-size:14px">
     <p class="apa">Battjes, J. A., &amp; Janssen, J. P. F. M. (1978). Energy loss and set-up due to breaking of random waves. <i>Coastal Engineering Proceedings</i>, 1(16), 569–587.</p>
+    <p class="apa">Caires, S., &amp; Sterl, A. (2005). 100-year return value estimates for ocean wind speed and significant wave height from the ERA-40 data. <i>Journal of Climate</i>, 18(7), 1032–1048. https://doi.org/10.1175/JCLI-3312.1</p>
     <p class="apa">Camus, P., Mendez, F. J., Medina, R., &amp; Cofiño, A. S. (2011). Analysis of clustering and selection algorithms for the study of multivariate wave climate. <i>Coastal Engineering</i>, 58(6), 453–462.</p>
     <p class="apa">Camus, P., Mendez, F. J., &amp; Medina, R. (2011). A hybrid efficient method to downscale wave climate to coastal areas. <i>Coastal Engineering</i>, 58(9), 851–862.</p>
+    <p class="apa">Camus, P., Mendez, F. J., Medina, R., Tomas, A., &amp; Izaguirre, C. (2013). High resolution downscaled ocean waves (DOW) reanalysis in coastal areas. <i>Coastal Engineering</i>, 72, 56–68.</p>
+    <p class="apa">Campos, R. M., Gramcianinov, C. B., de Camargo, R., &amp; da Silva Dias, P. L. (2022). Assessment and calibration of ERA5 severe winds in the Atlantic Ocean using satellite data. <i>Remote Sensing</i>, 14(19), 4918. https://doi.org/10.3390/rs14194918</p>
+    <p class="apa">Cavaleri, L., &amp; Sclavo, M. (2006). The calibration of wind and wave model data in the Mediterranean Sea. <i>Coastal Engineering</i>, 53(7), 613–627. https://doi.org/10.1016/j.coastaleng.2005.12.006</p>
     <p class="apa">Hasselmann, K., dkk. (1973). Measurements of wind-wave growth and swell decay during the Joint North Sea Wave Project (JONSWAP). <i>Deutsche Hydrographische Zeitschrift</i>, A8(12).</p>
+    <p class="apa">Hersbach, H., dkk. (2020). The ERA5 global reanalysis. <i>Quarterly Journal of the Royal Meteorological Society</i>, 146(730), 1999–2049. https://doi.org/10.1002/qj.3803</p>
     <p class="apa">Kennard, R. W., &amp; Stone, L. A. (1969). Computer aided design of experiments. <i>Technometrics</i>, 11(1), 137–148.</p>
+    <p class="apa">Lodise, J., Merrifield, S., Collins, C., &amp; Behrens, J. (2024). Performance of ERA5 wind speed and significant wave height within extratropical cyclones using collocated satellite radar altimeter measurements. <i>Coastal Engineering Journal</i>, 66(1), 89–114. https://doi.org/10.1080/21664250.2023.2301181</p>
+    <p class="apa">Mínguez, R., Espejo, A., Tomás, A., Méndez, F. J., &amp; Losada, I. J. (2011). Directional calibration of wave reanalysis databases using instrumental data. <i>Journal of Atmospheric and Oceanic Technology</i>, 28(11), 1466–1485. https://doi.org/10.1175/JTECH-D-11-00008.1</p>
+    <p class="apa">Ribal, A., &amp; Young, I. R. (2019). 33 years of globally calibrated wave height and wind speed data based on altimeter observations. <i>Scientific Data</i>, 6, 77. https://doi.org/10.1038/s41597-019-0083-9</p>
     <p class="apa">Rippa, S. (1999). An algorithm for selecting a good value for the parameter c in radial basis function interpolation. <i>Advances in Computational Mathematics</i>, 11, 193–210.</p>
     <p class="apa">van der Westhuysen, A. J., Zijlema, M., &amp; Battjes, J. A. (2007). Nonlinear saturation-based whitecapping dissipation in SWAN for deep and shallow water. <i>Coastal Engineering</i>, 54(2), 151–170.</p>
     <p class="apa">Willmott, C. J. (1981). On the validation of models. <i>Physical Geography</i>, 2(2), 184–194.</p>

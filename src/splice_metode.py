@@ -3,6 +3,8 @@ from pathlib import Path
 S = Path(sys.argv[1])
 t = (S / "template.html").read_text(encoding="utf-8")
 sec = (S / "metode_section.html").read_text(encoding="utf-8")
+if (S / "batasan_table.html").exists():
+    sec = sec.replace("<!--BATASAN-->", (S / "batasan_table.html").read_text(encoding="utf-8"))
 css = (S / "metode.css").read_text(encoding="utf-8")
 
 a = t.index("<!-- ================================================================ METODE KONFERSI WAVE -->")
