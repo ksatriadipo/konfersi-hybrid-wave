@@ -118,6 +118,146 @@ B = [
      "Bangun cache untuk wilayah baru sebelum run.", "tambahan"),
 ]
 
+# Peta solusi dari literatur, per nomor butir B (infrastruktur 34–36 tidak dipetakan).
+# (penelitian, apa yang mereka lakukan, implikasi untuk Konfersi, prioritas)
+# Isi "apa yang mereka lakukan" diambil dari abstrak yang dibaca saat kurasi (tab Bibliografi) atau naskah yang dicek;
+# "tidak ada rujukan spesifik" ditulis apa adanya bila tidak ditemukan.
+SOL = {
+    1: ("Reguero dkk. (2012); Bellotti dkk. (2021); Beyá dkk. (2017)",
+        "GOW: hindcast WAVEWATCH III global yang dikalibrasi altimeter dan buoy. Bellotti: downscaling dinamis penuh ERA5 dengan SWAN elemen hingga untuk layanan pesisir. Beyá: atlas gelombang Chile hasil model bersarang.",
+        "Ganti atau bandingkan batas ERA5 dengan hindcast regional (bersarang) sebelum masuk rantai hibrida. Biayanya satu run regional sekali per wilayah, lalu dipakai ulang untuk banyak proyek.", "Tinggi"),
+    2: ("Bellotti dkk. (2021); Cagigal dkk. (2024, BinWaves)",
+        "Downscaling dinamis regional memberi kondisi batas yang bervariasi sepanjang tepi; BinWaves memakai spektrum berarah offshore sebagai masukan.",
+        "Tidak ada rujukan hibrida yang khusus menguji jumlah titik per sisi. Pilihan praktis: 2–3 titik per sisi dari model regional, diinterpolasi sepanjang tepi; menambah dimensi PCA sedikit.", "Sedang"),
+    3: ("Mínguez dkk. (2011); Ribal & Young (2019); Lin dkk. (2026)",
+        "Mínguez memakai buoy dan satelit sekaligus; arsip Ribal & Young menggabungkan banyak misi sehingga jumlah lintasan bertambah; Lin menambah koreksi residual dari observasi pada surrogate.",
+        "Tambah sumber kalibrasi (buoy BMKG/klien) dan radius/periode kolokasi adaptif bila pasangan kurang dari 60.", "Sedang"),
+    4: ("Silva dkk. (2015); Juan dkk. (2023)",
+        "Validasi DOW di Brasil: kondisi rata-rata baik, tetapi Tp di bawah observasi. Juan: ANN memprediksi Tp lebih baik daripada SWAN (r 0,96 vs 0,72).",
+        "Bukti bahwa periode perlu diperiksa, bukan hanya Hs. Belum ada rujukan baku kalibrasi periode di kelompok ini; mulai dengan validasi Tm/Tp terhadap buoy, lalu kalibrasi bila biasnya konsisten.", "Tinggi"),
+    5: ("Campos dkk. (2022)",
+        "Kalibrasi kuantil angin ERA5 terhadap satelit, termasuk angin kencang.",
+        "Perbaikan teknis murah: kolokasi angin langsung di titik angin (atau medan angin terkalibrasi), bukan meminjam koefisien titik batas.", "Rendah"),
+    6: ("Mínguez dkk. (2011)",
+        "Koreksi nonlinear yang parameternya berubah kontinu terhadap arah (spline), dikalibrasi dengan buoy dan satelit.",
+        "Ganti 4 sektor bertangga dengan koreksi kontinu terhadap arah; tambahkan uji kestabilan koefisien per dekade untuk melihat apakah bias berubah.", "Sedang"),
+    7: ("Silva dkk. (2015); Camus dkk. (2013, DOW); García-Nava dkk. (2026)",
+        "Validasi hasil hibrida dengan buoy pesisir (DOW Spanyol, Santa Catarina) dan 23 titik dekat pantai (Manzanillo).",
+        "Standar yang dipakai kelompok ini adalah validasi in situ. Untuk laporan klien, validasi satelit perlu didampingi minimal satu buoy/ADCP independen.", "Tinggi"),
+    8: ("Hersbach dkk. (2020)",
+        "Dokumentasi ERA5: data terbaru (ERA5T) bersifat sementara dan dapat diganti.",
+        "Bukan masalah riset, tetapi tata kelola data: catat versi dan tanggal unduh, bekukan cache untuk run acuan.", "Rendah"),
+    9: ("Camus dkk. (2014); Zhong dkk. (2025); Crosby dkk. (2023)",
+        "Weather type memakai medan tekanan atmosfer (spasial) sebagai prediktor; Crosby memodelkan pembangkitan oleh angin lokal di estuari semi-tertutup terpisah dari swell (lookup table fetch-limited).",
+        "Masukkan medan angin (beberapa titik atau EOF) sebagai prediktor di PCA/MDA, atau pisahkan gelombang lokal (angin domain) dari swell yang masuk batas. Cocok untuk selat dan teluk.", "Tinggi"),
+    10: ("Rueda dkk. (2016); Lucio dkk. (2024); Anderson dkk. (2019); Wang dkk. (2024); Ortiz-Angulo dkk. (2026)",
+         "Emulator gabungan gelombang + storm surge/muka air; kejadian gabungan gelombang–muka air di lokasi struktur; kerangka hibrida banjir pesisir gabungan.",
+         "Tambahkan residu non-pasut sebagai variabel MDA (tambah satu dimensi). Konfersi sudah punya D-Flow FM untuk menghasilkan residu tersebut.", "Tinggi"),
+    11: ("Carvalho dkk. (2025, MIKE Metocean Simulator); van Vloten dkk. (2024, SHyTCWaves)",
+         "DHI memperluas hibrida dengan propagasi non-stasioner dan membandingkan mode stasioner, non-stasioner, dinamis penuh, dan pengukuran. SHyTCWaves memakai pendekatan stop-motion untuk siklon.",
+         "Ada preseden komersial bahwa batas stasioner bisa diatasi tanpa meninggalkan hibrida. Untuk domain besar, uji mode non-stasioner per segmen waktu.", "Sedang"),
+    12: ("Dietrich dkk. (2011); Zhang dkk. (2026); Díaz-Hernández dkk. (2021); Romano-Moreno dkk. (2022)",
+         "SWAN+ADCIRC terkopel untuk gelombang, arus, dan surge badai; hibrida dengan model mild-slope (refraksi–difraksi, mesh tak terstruktur) untuk agitasi pelabuhan, divalidasi in situ.",
+         "Arus: kopling D-Flow FM → SWAN per kasus (arus pasut sebagai masukan). Pelabuhan: hasil Konfersi Wave menjadi batas model mild-slope/Boussinesq, seperti Díaz-Hernández.", "Sedang"),
+    13: ("Ricondo dkk. (2023, HyWaves); Cagigal dkk. (2024, BinWaves); Vallarino dkk. (2026)",
+         "Batas spektral (per partisi atau per bin) sehingga Tp tidak perlu diturunkan dari rasio. Vallarino memakai ERA5 dengan metamodel terpisah untuk swell dan wind sea lokal.",
+         "Menghapus asumsi rasio 0,90 sepenuhnya. ERA5 sudah menyediakan partisi swell/wind sea, jadi data tidak perlu diganti.", "Tinggi"),
+    14: ("Ricondo dkk. (2023, 2024); Cagigal dkk. (2024); Hegermiller dkk. (2016, 2017); Gao dkk. (2024)",
+         "HyWaves: MDA per partisi + RBF, lalu diagregasi. BinWaves: superposisi propagasi monokromatik per bin. Ricondo 2024: keadaan laut bimodal di model hibrida. Hegermiller: kondisi multimodal di pantai kompleks berpulau. Gao: spektrum berarah dengan deep learning.",
+         "Jalur peningkatan terbesar. BinWaves paling cocok bila ingin spektrum penuh; HyWaves paling dekat dengan arsitektur sekarang (tetap MDA + SWAN + RBF, per partisi).", "Tinggi"),
+    15: ("Zijlema dkk. (2012); Salmon dkk. (2015)",
+         "Zijlema: koefisien gesekan JONSWAP 0,038 m²/s³ untuk swell maupun wind sea (dasar nilai bawaan kita). Salmon: indeks pecah yang diskalakan dengan kemiringan dasar dan kh, lebih baik daripada γ tetap.",
+         "Gesekan bawaan kita sudah sesuai rujukan. Yang bisa ditingkatkan adalah indeks pecah: uji formulasi Salmon (tersedia di SWAN) pada domain berdangkalan luas.", "Sedang"),
+    16: ("Aguado dkk. (2024); Ricondo dkk. (2023, HySwash); Pérez-Díaz dkk. (2025, HyBeat); Gainza dkk. (2018); Echevarría dkk. (2025)",
+         "Metamodel berbasis model phase-resolving (SWASH, XBeach) untuk set-up, gelombang infragravity, run-up, dan muka air total.",
+         "Bukan untuk mesin inti, tetapi produk lanjutan: keluaran Konfersi Wave di kaki pantai menjadi masukan metamodel run-up/muka air total.", "Rendah"),
+    17: ("Zijlema & van der Westhuysen (2005)",
+         "Perilaku konvergensi dan akurasi numerik SWAN stasioner di perairan dekat pantai; kriteria berhenti yang terlalu longgar memberi hasil belum konvergen.",
+         "Perbaikan murah: baca status iterasi di PRINT, perketat kriteria berhenti bila perlu, tandai kasus yang tidak konvergen.", "Sedang"),
+    18: ("Aguado dkk. (2025, HyWaThy)",
+         "Model hibrida gelombang dekat pantai untuk beberapa keadaan batimetri.",
+         "Diterima untuk tahap ini. Bila nanti batimetri berubah (alur dikeruk, pantai bergeser), pendekatan HyWaThy memungkinkan satu metamodel untuk beberapa batimetri.", "Diterima"),
+    19: ("Díaz-Hernández dkk. (2021); Bellotti dkk. (2021); García-Nava dkk. (2026)",
+         "Mesh tak terstruktur dan SWAN elemen hingga untuk pantai dan pelabuhan berbentuk rumit; studi hibrida di pantai kompleks (tanjung, teluk, pelabuhan).",
+         "SWAN mendukung grid tak terstruktur; rantai hibrida tidak berubah, hanya grid. Peta per kasus dan koefisien transfer perlu disesuaikan dengan sel tak terstruktur.", "Sedang"),
+    20: ("Ricondo dkk. (2023, HySwash); Echevarría dkk. (2025); Aguado dkk. (2024)",
+         "Downscaling hibrida zona selancar dengan XBeach/SWASH; membandingkan RBF, regresi linear, dan DNN.",
+         "Isi zona sangat dangkal dengan metamodel profil pantai yang dipaksa keluaran Konfersi Wave; tandai area kosong di peta.", "Rendah"),
+    21: ("Carvalho dkk. (2025)",
+         "Membandingkan hasil stasioner, non-stasioner, dan dinamis penuh terhadap pengukuran.",
+         "Perbaikan murah: peringatan otomatis bila waktu tempuh grup melintasi domain melebihi ±1–2 jam. Benchmark kita (RMSE 0,072 m) bisa jadi titik kalibrasi ambang.", "Sedang"),
+    22: ("Malde (2016, 2018); Camus dkk. (2011a); Castro dkk. (2025)",
+         "Gaussian Process emulator memberi rata-rata dan varians prediksi sehingga daerah ekstrapolasi terlihat; MDA menutup tepi ruang data; MDA juga dipakai memilih data latih ANN.",
+         "Tambahkan indikator jarak ke kasus terdekat (murah), atau GP sebagai pengganti RBF bila butuh pita ketidakpastian.", "Sedang"),
+    23: ("Camus dkk. (2011a); Camus dkk. (2014)",
+         "Membandingkan K-means, SOM, dan MDA pada data ternormalisasi; PCA medan atmosfer sebelum klasifikasi.",
+         "Tidak ada rujukan yang menetapkan bobot terbaik. Lakukan uji sensitivitas (bobot sama vs bobot varians) dan laporkan dampaknya ke galat validasi silang.", "Rendah"),
+    24: ("Camus dkk. (2011b); Engelstad dkk. (2024)",
+         "Camus: galat hampir dapat diabaikan pada M ≈ 100, diuji M = 25–1000 terhadap SWAN penuh 8.784 jam. USGS Alaska memakai 2.500 keadaan laut untuk pantai yang sangat panjang.",
+         "M = 200 sudah dua kali angka Camus, tetapi domain kita berbeda. Buat kurva galat vs M untuk tiap jenis domain (selat, teluk, pantai terbuka).", "Sedang"),
+    25: ("Castro dkk. (2026); Malde (2018)",
+         "Autoencoder + MLP memprediksi seluruh medan gelombang spasial sekaligus; GP emulator sebagai metamodel SWAN.",
+         "Alternatif bila satu c bersama terbukti membatasi: emulator medan penuh. Untuk sekarang cukup cek galat per sel (P95 sel sudah dihitung).", "Rendah"),
+    26: ("Ricondo dkk. (2023, HyWaves); Ricondo dkk. (2024); Santos dkk. (2025)",
+         "Interpolasi per partisi spektral; keadaan laut bimodal; metode pemasangan (cross-assignment) sistem gelombang berarah.",
+         "Terselesaikan bersamaan dengan batas spektral (butir 13–14). Sementara itu, laporkan Tm01/Tm−1,0 di samping Tp karena lebih stabil.", "Sedang"),
+    27: ("Camus dkk. (2011b); Echevarría dkk. (2025)",
+         "Validasi terhadap propagasi SWAN penuh 8.784 jam; perbandingan sistematis beberapa metamodel.",
+         "Tambah kasus uji di ekor atas atau satu bulan SWAN penuh saat badai sebagai benchmark tetap.", "Rendah"),
+    28: ("Gouldby dkk. (2014); van Vloten dkk. (2022, 2024); Zhang dkk. (2026); Lucio dkk. (2020)",
+         "Ribuan tahun kejadian ekstrem sintetik (Heffernan–Tawn) lewat MDA + SWAN + RBF; metamodel gelombang siklon tropis dari lintasan sintetik; bahaya topan angin–gelombang–arus untuk desain offshore.",
+         "RBF yang sudah ada bisa langsung dipakai untuk kejadian sintetik (pendekatan Gouldby). Untuk Indonesia timur dan selatan, modul siklon perlu bila proyeknya struktur.", "Tinggi"),
+    29: ("Jain & Chlamtac (1985)",
+         "Algoritma P² menghitung kuantil secara dinamis tanpa menyimpan data dan tanpa batas atas histogram.",
+         "Perbaikan murah: ganti histogram berbatas dengan P² atau histogram dengan rentang dinamis. Hasil kuantil berubah sedikit, jadi catat versinya.", "Rendah"),
+    30: ("Silva dkk. (2015); García-Nava dkk. (2026); Lin dkk. (2026)",
+         "Validasi buoy pesisir; validasi di 23 titik dekat pantai; koreksi residual dari observasi buoy pada surrogate (R² > 0,90).",
+         "Prioritas kredibilitas: satu kampanye atau data buoy per wilayah utama. Bila ada, koreksi residual ala Lin bisa memperbaiki hasil di titik itu.", "Tinggi"),
+    31: ("Malde (2016, 2018); Lin dkk. (2026)",
+         "GP emulator memberi varians prediksi; koreksi residual memakai statistik galat terhadap observasi.",
+         "Gabungkan galat LOO (sudah dihitung), galat kalibrasi, dan galat validasi menjadi pita ketidakpastian di laporan.", "Sedang"),
+    32: ("Camus dkk. (2019); Romano-Moreno dkk. (2023); Martini dkk. (2016); Guanche dkk. (2012); Martinez-Perurena dkk. (2026)",
+         "Downtime operasi pelabuhan probabilistik; operabilitas berbasis respons kapal tambat; aksesibilitas O&M ladang angin lepas pantai; beban desain turbin angin; reduksi design load case.",
+         "Deret per jam Konfersi Wave sudah cukup untuk produk ini; yang perlu dibangun adalah lapisan analisis (tabel gabungan, persistensi, jendela kerja). Nilai jual langsung ke klien pelabuhan dan offshore.", "Tinggi"),
+    33: ("Camus dkk. (2014); Prieto dkk. (2026); Lucio dkk. (2024); Camus dkk. (2019); Antolínez dkk. (2018)",
+         "Weather type untuk rekonstruksi dan proyeksi iklim gelombang; proyeksi spektrum resolusi tinggi dari CMIP6 dengan BinWaves; proyeksi kejadian gabungan di lokasi struktur.",
+         "Koefisien transfer yang sudah ada bisa dipakai ulang untuk forcing proyeksi tanpa SWAN tambahan, asalkan kondisi masa depan masih di dalam awan kasus.", "Sedang"),
+}
+
+# Rujukan untuk tabel solusi (DOI diperiksa di Crossref atau berasal dari kurasi OpenAlex).
+REFS = [
+    ("Aguado dkk. (2024)", "10.1016/j.ecss.2024.108705"), ("Aguado dkk. (2025, HyWaThy)", "10.1016/j.coastaleng.2025.104837"),
+    ("Anderson dkk. (2019)", "10.1029/2019jc015312"), ("Antolínez dkk. (2018)", "10.1002/2017jf004367"),
+    ("Bellotti dkk. (2021)", "10.3390/w13060859"), ("Beyá dkk. (2017)", "10.1016/j.ocemod.2017.06.004"),
+    ("Cagigal dkk. (2024, BinWaves)", "10.1016/j.ocemod.2024.102346"), ("Camus dkk. (2011a)", "10.1016/j.coastaleng.2011.02.003"),
+    ("Camus dkk. (2011b)", "10.1016/j.coastaleng.2011.05.007"), ("Camus dkk. (2013, DOW)", "10.1016/j.coastaleng.2012.09.002"),
+    ("Camus dkk. (2014)", "10.1002/2014jc010141"), ("Camus dkk. (2019)", "10.1016/j.coastaleng.2019.01.007"),
+    ("Campos dkk. (2022)", "10.3390/rs14194918"), ("Carvalho dkk. (2025)", "10.9753/icce.v38.papers.61"),
+    ("Castro dkk. (2025)", "10.1007/s40722-025-00426-5"), ("Castro dkk. (2026)", "10.1016/j.oceaneng.2026.126118"),
+    ("Crosby dkk. (2023)", "10.1016/j.ocemod.2023.102231"), ("Díaz-Hernández dkk. (2021)", "10.1016/j.coastaleng.2021.104011"),
+    ("Dietrich dkk. (2011)", "10.1016/j.coastaleng.2010.08.001"), ("Echevarría dkk. (2025)", "10.1029/2024jh000523"),
+    ("Engelstad dkk. (2024)", "10.3133/ofr20231094"), ("Gainza dkk. (2018)", "10.2112/jcoastres-d-16-00198.1"),
+    ("Gao dkk. (2024)", "10.1016/j.coastaleng.2024.104557"), ("García-Nava dkk. (2026)", "10.3390/jmse14060544"),
+    ("Gouldby dkk. (2014)", "10.1016/j.coastaleng.2014.01.012"), ("Guanche dkk. (2012)", "10.1002/we.1542"),
+    ("Hegermiller dkk. (2016)", "10.1175/jpo-d-16-0191.1"), ("Hegermiller dkk. (2017)", "10.1002/2017gl075272"),
+    ("Hersbach dkk. (2020)", "10.1002/qj.3803"), ("Jain & Chlamtac (1985)", "10.1145/4372.4378"),
+    ("Juan dkk. (2023)", "10.1016/j.oceaneng.2023.115380"), ("Lin dkk. (2026)", "10.1038/s43247-026-04004-x"),
+    ("Lucio dkk. (2020)", "10.1016/j.coastaleng.2020.103771"), ("Lucio dkk. (2024)", "10.1016/j.coastaleng.2024.104490"),
+    ("Malde (2016)", "10.1051/e3sconf/20160704002"), ("Malde (2018)", ""), ("Martini dkk. (2016)", "10.1002/we.2028"),
+    ("Martinez-Perurena dkk. (2026)", "10.1016/j.apor.2026.105010"), ("Mínguez dkk. (2011)", "10.1175/JTECH-D-11-00008.1"),
+    ("Ortiz-Angulo dkk. (2026)", "10.1016/j.ecss.2026.110271"), ("Pérez-Díaz dkk. (2025, HyBeat)", "10.9753/icce.v38.currents.26"),
+    ("Prieto dkk. (2026)", "10.1007/978-3-032-15473-6_72"), ("Reguero dkk. (2012)", "10.1016/j.coastaleng.2012.03.003"),
+    ("Ribal & Young (2019)", "10.1038/s41597-019-0083-9"), ("Ricondo dkk. (2023, HySwash)", "10.1016/j.oceaneng.2023.116419"),
+    ("Ricondo dkk. (2023, HyWaves)", "10.1016/j.ocemod.2023.102210"), ("Ricondo dkk. (2024)", "10.1016/j.coastaleng.2024.104556"),
+    ("Romano-Moreno dkk. (2022)", "10.1016/j.coastaleng.2022.104140"), ("Romano-Moreno dkk. (2023)", "10.1016/j.oceaneng.2023.115053"),
+    ("Rueda dkk. (2016)", "10.1016/j.ocemod.2016.06.008"), ("Salmon dkk. (2015)", "10.1016/j.ocemod.2014.12.011"),
+    ("Santos dkk. (2025)", "10.1016/j.ocemod.2025.102584"), ("Silva dkk. (2015)", "10.1590/0001-3765201520140329"),
+    ("Vallarino dkk. (2026)", "10.1029/2026jc024543"), ("van Vloten dkk. (2022, HyTCWaves)", "10.1016/j.ocemod.2022.102100"),
+    ("van Vloten dkk. (2024, SHyTCWaves)", "10.1016/j.ocemod.2024.102341"), ("Wang dkk. (2024)", "10.1088/1748-9326/ad96ce"),
+    ("Zhang dkk. (2026)", "10.1016/j.wace.2026.100899"), ("Zhong dkk. (2025)", "10.1007/s10236-025-01682-7"),
+    ("Zijlema & van der Westhuysen (2005)", "10.1016/j.coastaleng.2004.12.006"), ("Zijlema dkk. (2012)", "10.1016/j.coastaleng.2012.03.002"),
+]
+
 
 def md() -> str:
     out = ["# Register asumsi & batasan Konfersi Wave", "",
@@ -133,7 +273,21 @@ def md() -> str:
         nxt = B[i][0] if i < len(B) else None
         if nxt != k:
             out.append("")
+    out += ["# Peta solusi dari literatur", "",
+            "Untuk tiap batasan (kecuali infrastruktur): penelitian yang sudah mengatasinya, apa yang mereka lakukan, dan implikasinya untuk Konfersi.", "",
+            "| No | Batasan | Penelitian | Apa yang dilakukan | Implikasi untuk Konfersi | Prioritas |", "|---|---|---|---|---|---|"]
+    for i, (r, w, im, pr) in SOL.items():
+        out.append(f"| {i} | {B[i - 1][1]} | {r} | {w} | {im} | {pr} |")
+    out += ["", "## Rujukan tabel solusi", ""]
+    out += [f"- {n}{' — https://doi.org/' + d if d else ' — tesis, tanpa DOI'}" for n, d in REFS]
     return "\n".join(out) + "\n"
+
+
+def link(d: str) -> str:
+    if not d:
+        return " — tesis, tanpa DOI"
+    u = "https://doi.org/" + html.escape(d)
+    return f' — <a href="{u}" target="_blank" rel="noopener">{u}</a>'
 
 
 def table() -> str:
@@ -146,8 +300,20 @@ def table() -> str:
         badge = '<span class="badge v1">awal</span>' if a.startswith("awal") else '<span class="badge">tambahan</span>'
         note = ' <span class="badge">diterima pada tahap ini</span>' if "diterima" in a else ""
         rows.append(f'<tr><td class="n">{i}</td><td><b>{e(t)}</b><br>{badge}{note}</td><td>{e(d)}</td><td>{e(f)}</td></tr>')
-    return ('<div class="tscroll"><table class="t bt"><tr><th>No</th><th>Batasan</th><th>Keterangan &amp; dampak</th><th>Arah perbaikan</th></tr>'
-            + "".join(rows) + "</table></div>")
+    reg = ('<div class="tscroll"><table class="t bt"><tr><th>No</th><th>Batasan</th><th>Keterangan &amp; dampak</th><th>Arah perbaikan</th></tr>'
+           + "".join(rows) + "</table></div>")
+    pc = {"Tinggi": "pr-hi", "Sedang": "pr-md", "Rendah": "pr-lo", "Diterima": "pr-ok"}
+    srows = [f'<tr><td class="n">{i}</td><td><b>{e(B[i - 1][1])}</b><br><span class="badge {pc[pr]}">{e(pr)}</span></td><td>{e(r)}</td><td>{e(w)}</td><td>{e(im)}</td></tr>'
+             for i, (r, w, im, pr) in SOL.items()]
+    sol = ('<h4 id="m-solusi" style="scroll-margin-top:130px">Peta solusi dari literatur</h4>'
+           '<p class="count">Untuk tiap batasan non-infrastruktur: penelitian yang sudah mengatasinya, apa yang mereka lakukan, dan implikasinya untuk Konfersi. '
+           'Ringkasan "apa yang dilakukan" diambil dari abstrak yang dibaca saat kurasi; detail metode tetap perlu dicek di naskah sebelum diadopsi.</p>'
+           '<div class="tscroll"><table class="t bt sol"><tr><th>No</th><th>Batasan · prioritas</th><th>Penelitian</th><th>Apa yang dilakukan</th><th>Implikasi untuk Konfersi</th></tr>'
+           + "".join(srows) + "</table></div>"
+           '<details class="deep"><summary>Rujukan tabel solusi (DOI)</summary>'
+           + "".join(f'<p class="apa">{e(n)}{link(d)}</p>' for n, d in REFS)
+           + "</details>")
+    return reg + sol
 
 
 if __name__ == "__main__":

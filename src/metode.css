@@ -141,3 +141,9 @@ table.bt td{font-size:13.5px}
 table.bt td.n{width:1%;text-align:right;color:var(--faint)}
 table.bt tr.bt-cat td{background:var(--soft);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 @media (max-width:640px){table.bt{min-width:640px}}
+table.bt.sol td{font-size:13px}
+.badge.pr-hi{background:var(--c-ekstrem);color:#fff}
+.badge.pr-md{background:var(--warn);color:#fff}
+.badge.pr-lo{background:var(--soft);color:var(--muted)}
+.badge.pr-ok{background:var(--soft);color:var(--ok)}
+@media (max-width:640px){table.bt.sol{min-width:820px}}

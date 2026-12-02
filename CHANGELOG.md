@@ -16,6 +16,16 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.5.0] — 2026-12-02
+
+### Ditambahkan
+- **Peta solusi dari literatur** untuk 33 batasan non-infrastruktur. Setiap batasan dipetakan ke penelitian yang sudah
+  mengatasinya, apa yang dilakukan, implikasi untuk Konfersi, dan prioritas (Tinggi/Sedang/Rendah).
+  - Muncul di tab Metode (bagian "Solusi dari literatur") dan di `BATASAN.md`.
+  - Sumbernya `SOL` dan `REFS` di `src/batasan.py`; 61 rujukan berDOI dan 1 tesis.
+  - Karya di luar kurasi diperiksa di Crossref: Zijlema dkk. 2012, Salmon dkk. 2015, Zijlema & van der Westhuysen 2005, Dietrich dkk. 2011, Jain & Chlamtac 1985.
+  - Butir tanpa rujukan spesifik ditandai apa adanya (2, 4, 23).
+
 ## [0.4.0] — 2026-12-02
 
 ### Ditambahkan
