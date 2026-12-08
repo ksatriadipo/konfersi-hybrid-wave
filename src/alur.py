@@ -64,7 +64,7 @@ INTERVENSI = [
                 "musim dingin kuat dan topan. Desain uji: buoy lepas pantai menguji forcing ERA5, buoy di dalam domain menguji hasil downscaling.",
          uji="Domain dipilih bersama dari peta S1-01 (kandidat A Teluk Gyeonggi atau C barat daya) dengan syarat: ≥ 2 buoy aktif di dalam domain, "
              "≥ 1 buoy lepas pantai dekat batas, ukuran ≤ ±100 km (asumsi stasioner), dan lintasan altimeter memadai (S1-03).",
-         hasil="Lokasi ditetapkan 2026-12-08; peta, inventaris buoy, dan lintasan altimeter dibuat (tab Penelitian). Domain belum diputuskan.", commit=""),
+         hasil="Lokasi ditetapkan 2026-12-08; peta, inventaris buoy, dan lintasan altimeter dibuat (tab Penelitian). Domain disetujui PI 2026-12-08: A Teluk Gyeonggi (pengembangan) dan C barat daya (uji independen, tanpa disetel ulang).", commit=""),
     dict(id="F0a", tanggal="2026-12-08", fase="0", judul="Run acuan ulang + arsip data beku", tipe="tambah", target="P9",
          batasan="8, 35", status="rencana",
          masalah="Run acuan hilang, jadi tidak ada patokan untuk menilai perbaikan apa pun.",

@@ -1,14 +1,49 @@
 {
   "nama": "Laut Kuning — pantai barat Korea",
-  "status": "lokasi ditetapkan 2026-12-08; domain SWAN belum diputuskan",
-  "wilayah_peta": [123.4, 34.0, 127.4, 38.4],
+  "status": "lokasi ditetapkan 2026-12-08; domain A (pengembangan) dan C (uji independen) disetujui PI 2026-12-08",
+  "wilayah_peta": [
+    123.4,
+    34.0,
+    127.4,
+    38.4
+  ],
   "kandidat_domain": [
-    {"id": "A", "nama": "Teluk Gyeonggi (Incheon)", "bbox": [125.9, 36.85, 126.75, 37.55],
-     "catatan": "2 buoy KMA di dalam domain (2200101, 2200303); buoy lepas pantai 2200185 dan 2200307 untuk menguji forcing ERA5. Pasut sangat besar dan dataran pasang surut luas."},
-    {"id": "C", "nama": "Pesisir barat daya (Mokpo–Jindo)", "bbox": [125.55, 34.3, 126.45, 35.05],
-     "catatan": "Kepulauan rapat; buoy 2200102 di dalam domain, 2200298 dan 2200297 di tepi barat. Pasut besar."}
+    {
+      "id": "A",
+      "nama": "Teluk Gyeonggi (Incheon)",
+      "bbox": [
+        125.9,
+        36.85,
+        126.75,
+        37.55
+      ],
+      "catatan": "2 buoy KMA di dalam domain (2200101, 2200303); buoy lepas pantai 2200185 dan 2200307 untuk menguji forcing ERA5. Pasut sangat besar dan dataran pasang surut luas.",
+      "peran": "domain pengembangan: kalibrasi, validasi, dan penyetelan"
+    },
+    {
+      "id": "C",
+      "nama": "Pesisir barat daya (Mokpo–Jindo)",
+      "bbox": [
+        125.55,
+        34.3,
+        126.45,
+        35.05
+      ],
+      "catatan": "Kepulauan rapat; buoy 2200102 di dalam domain, 2200298 dan 2200297 di tepi barat. Pasut besar.",
+      "peran": "domain uji independen: rantai dari A tanpa disetel ulang"
+    }
   ],
   "tahun_altimeter": 2024,
-  "misi_altimeter": ["JASON-3", "SENTINEL-6A", "SENTINEL-3A", "SENTINEL-3B", "CRYOSAT-2", "SARAL", "CFOSAT", "HY-2B", "SWOT"],
+  "misi_altimeter": [
+    "JASON-3",
+    "SENTINEL-6A",
+    "SENTINEL-3A",
+    "SENTINEL-3B",
+    "CRYOSAT-2",
+    "SARAL",
+    "CFOSAT",
+    "HY-2B",
+    "SWOT"
+  ],
   "radius_kolokasi_km": 50
 }

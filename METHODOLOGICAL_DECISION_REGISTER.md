@@ -9,7 +9,7 @@ Kategori asal: **C13** = Metode asli Camus et al. (2013) · **LIT** = Diadopsi d
 ## Ringkasan
 
 47 keputusan. Metode asli Camus et al. (2013): 11, Keputusan eksplisit PI: 6, Keputusan independen AI: 37, Belum memiliki justifikasi ilmiah memadai: 15, Diadopsi dari literatur lain: 6.
-Status: PENDING REVIEW 45, REQUIRES EXPERIMENT 2.
+Status: APPROVED 2, PENDING REVIEW 43, REQUIRES EXPERIMENT 2.
 
 ## Antrian tinjauan PI
 
@@ -112,7 +112,7 @@ Status: PENDING REVIEW 45, REQUIRES EXPERIMENT 2.
 | ID | Keputusan | Nilai | Asal | Bukti klasifikasi | Kode | Status | Catatan PI | Usulan AI | Eksperimen |
 |---|---|---|---|---|---|---|---|---|---|
 | DR-44 | Lokasi studi: Laut Kuning, pantai barat Korea | buoy KMA | PI | PI: “penelitian kita sekarang pindah aja ke Laut Kuning” (8 Des 2026). | — | **PENDING REVIEW** | — | APPROVED oleh PI bila setuju | — |
-| DR-45 | Kandidat domain A (Teluk Gyeonggi) dan C (barat daya) | riset/lokasi.json | AI | Usulan AI dari peta S1-01. | — | **PENDING REVIEW** | — | PENDING REVIEW — PI memilih | cek ukuran domain vs asumsi stasioner |
-| DR-46 | Kriteria pemilihan domain (≥ 2 buoy di dalam, ≥ 1 di luar, ≤ ±100 km) | kartu S1 | AI, UNJ | Usulan AI. | — | **PENDING REVIEW** | — | PENDING REVIEW | — |
+| DR-45 | Kandidat domain A (Teluk Gyeonggi) dan C (barat daya) | riset/lokasi.json | AI | Usulan AI dari peta S1-01. | — | **APPROVED** | PI 2026-12-08: "A dan C oke, gue setuju, karena itu memperkuat penelitiannya untuk melihat independensi nya" → A = domain pengembangan, C = domain uji independen (rantai dari A dipakai tanpa disetel ulang). | PENDING REVIEW — PI memilih | cek ukuran domain vs asumsi stasioner |
+| DR-46 | Kriteria pemilihan domain (≥ 2 buoy di dalam, ≥ 1 di luar, ≤ ±100 km) | kartu S1 | AI, UNJ | Usulan AI. | — | **APPROVED** | PI 2026-12-08 menyetujui kriteria yang direvisi: ≥ 2 buoy di dalam domain berlaku untuk A (domain pengembangan); C sebagai domain uji cukup 1 buoy di dalam (2200102) + 2 di tepi barat (2200298, 2200297); ≤ ±100 km untuk keduanya. | PENDING REVIEW | — |
 | DR-47 | Lokasi uji awal Selat Singapura | 1995–2024 | PI | PI mengusulkan kasus Selat Singapura (27 Okt 2026). | — | **PENDING REVIEW** | — | (riwayat) | — |
 

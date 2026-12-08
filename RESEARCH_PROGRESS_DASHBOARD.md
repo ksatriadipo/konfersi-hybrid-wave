@@ -12,7 +12,7 @@ Versi teks dashboard; versi interaktif ada di tab **Dashboard Riset** halaman. D
 | K6 Rekonstruksi RBF titik | belum dikonfirmasi | W09 ✓, W10 ✓ (Rippa eksak), W11 ✓ | 4 | 4 | 2 | 0 | 1 |
 | K7 RBF 2D, koefisien transfer & statistik | belum dikonfirmasi | W12 ✗ (kuantil atas terpotong — perilaku kode) | 2 | 2 | 2 | 1 | 1 |
 | K8 Validasi | belum dikonfirmasi | W13 ✓, W14 ✗ (dua definisi SI), W15 ✓ | 4 | 3 | 4 | 1 | 1 |
-| K9 Lokasi & desain studi | belum dikonfirmasi | peta S1-01–S1-03 (tab Penelitian) | 4 | 4 | 2 | 1 | 1 |
+| K9 Lokasi & desain studi | belum dikonfirmasi | peta S1-01–S1-03 (tab Penelitian) | 4 | 2 | 2 | 1 | 1 |
 
 Pemahaman PI diisi oleh PI di `audit/register.py` (KOMPONEN → paham_pi).
 

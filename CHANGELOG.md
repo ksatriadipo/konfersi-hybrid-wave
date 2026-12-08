@@ -16,6 +16,14 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.9.2] — 2026-12-08
+
+### Metode
+- **Domain studi disetujui PI** (DR-45, DR-46 → APPROVED): dua domain dengan peran berbeda.
+  - **A, Teluk Gyeonggi:** domain pengembangan. Kalibrasi, validasi, dan penyetelan dilakukan di sini.
+  - **C, barat daya (Mokpo–Jindo):** domain uji independen. Rantai dari A dipakai tanpa disetel ulang, untuk melihat apakah metode tetap bekerja di lokasi yang tidak ikut dipakai saat pengembangan.
+  - `riset/lokasi.json` mencatat peran tiap domain; kartu S1 diperbarui.
+
 ## [0.9.1] — 2026-12-08
 
 ### Ditambahkan

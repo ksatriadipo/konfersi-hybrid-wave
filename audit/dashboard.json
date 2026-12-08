@@ -202,8 +202,8 @@
    ],
    "paham_pi": "belum dikonfirmasi",
    "n_keputusan": 4,
-   "pending": 4,
-   "approved": 0,
+   "pending": 2,
+   "approved": 2,
    "eksperimen": 1,
    "unj": 1,
    "ai": 2
@@ -942,7 +942,7 @@
    "antrian": null
   },
   {
-   "status": "PENDING REVIEW",
+   "status": "APPROVED",
    "id": "DR-45",
    "komp": "K9",
    "judul": "Kandidat domain A (Teluk Gyeonggi) dan C (barat daya)",
@@ -954,11 +954,11 @@
    "kode": "",
    "usulan_ai": "PENDING REVIEW — PI memilih",
    "eksperimen": "cek ukuran domain vs asumsi stasioner",
-   "catatan_pi": "",
+   "catatan_pi": "PI 2026-12-08: \"A dan C oke, gue setuju, karena itu memperkuat penelitiannya untuk melihat independensi nya\" → A = domain pengembangan, C = domain uji independen (rantai dari A dipakai tanpa disetel ulang).",
    "antrian": null
   },
   {
-   "status": "PENDING REVIEW",
+   "status": "APPROVED",
    "id": "DR-46",
    "komp": "K9",
    "judul": "Kriteria pemilihan domain (≥ 2 buoy di dalam, ≥ 1 di luar, ≤ ±100 km)",
@@ -971,7 +971,7 @@
    "kode": "",
    "usulan_ai": "PENDING REVIEW",
    "eksperimen": "",
-   "catatan_pi": "",
+   "catatan_pi": "PI 2026-12-08 menyetujui kriteria yang direvisi: ≥ 2 buoy di dalam domain berlaku untuk A (domain pengembangan); C sebagai domain uji cukup 1 buoy di dalam (2200102) + 2 di tepi barat (2200298, 2200297); ≤ ±100 km untuk keduanya.",
    "antrian": null
   },
   {

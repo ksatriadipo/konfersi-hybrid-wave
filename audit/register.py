@@ -193,6 +193,11 @@ REVIEW_PI = {
     "DR-27": dict(antrian=4, catatan=_TQ + "."),
     "DR-29": dict(antrian=4, catatan=_TQ + "."),
     "DR-24": dict(antrian=5, catatan=_TQ + "."),
+    "DR-45": dict(status="APPROVED", catatan='PI 2026-12-08: "A dan C oke, gue setuju, karena itu memperkuat penelitiannya untuk melihat '
+                  'independensi nya" → A = domain pengembangan, C = domain uji independen (rantai dari A dipakai tanpa disetel ulang).'),
+    "DR-46": dict(status="APPROVED", catatan="PI 2026-12-08 menyetujui kriteria yang direvisi: ≥ 2 buoy di dalam domain berlaku untuk A "
+                  "(domain pengembangan); C sebagai domain uji cukup 1 buoy di dalam (2200102) + 2 di tepi barat (2200298, 2200297); "
+                  "≤ ±100 km untuk keduanya."),
 }
 for _d in KEPUTUSAN:
     _r = REVIEW_PI.get(_d["id"], {})
