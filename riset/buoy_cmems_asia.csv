@@ -1,0 +1,43 @@
+# Platform gelombang tetap (Hs) di 25S-35N, 60-160E dari katalog in situ CMEMS INSITU_GLO_PHYBGCWAV_DISCRETE_MYNRT_013_030 (index_history.txt, 2026-12-07).
+# Tidak ada platform di perairan Indonesia, Selat Malaka, atau Laut Cina Selatan. Platform bergerak tidak dimasukkan.
+code,inst,lat,lon,start,end,params,file
+Ningaloo,Department of Transport - Western Australian Government,-22.562,113.65,1987-08-12,1988-10-01,VHM0 VTPK,GL_TS_MO_Ningaloo.nc
+CoralBay02,Australian Ocean Data Network,-22.733,113.907,2026-01-14,2026-11-25,VHM0 VMDR VTPK,GL_TS_MO_CoralBay02.nc
+Tantabiddi01,University of Western Australia,-21.895,113.927,2020-11-04,2021-04-27,VHM0 VMDR VTPK,GL_TS_MO_Tantabiddi01.nc
+Exmouth,Department of Transport - Western Australian Government,-21.699,114.099,2006-10-03,2011-12-31,VHM0 VTPK,GL_TS_MO_Exmouth.nc
+ExmouthGulfSouth,Australian Ocean Data Network,-21.983,114.385,2025-11-13,2026-11-25,VHM0 VMDR VTPK,GL_TS_MO_ExmouthGulfSouth.nc
+ExmouthGulfEast,Australian Ocean Data Network,-21.688,114.587,2026-07-18,2026-11-25,VHM0 VMDR VTPK,GL_TS_MO_ExmouthGulfEast.nc
+Ashburton,Pilbara Ports Authority,-21.515,115.032,2023-05-07,2023-11-23,VAVH,GL_TS_MO_Ashburton.nc
+Dampier,Pilbara Ports Authority,-20.436,116.731,2023-05-07,2024-07-10,VAVH VMDR VTPK,GL_TS_MO_Dampier.nc
+PortHedland,Pilbara Ports Authority,-20.174,118.508,2023-05-07,2023-07-26,VAVH,GL_TS_MO_PortHedland.nc
+CableBeach,Australian Ocean Data Network,-17.934,122.178,2025-11-13,2026-11-30,VHM0 VMDR VTPK,GL_TS_MO_CableBeach.nc
+CygnetBay,Australian Ocean Data Network,-16.478,123.023,2025-11-13,2026-11-25,VHM0 VMDR VTPK,GL_TS_MO_CygnetBay.nc
+GoodrichBank02,University of Western Australia,-10.315,129.949,2024-07-26,2024-09-05,VHM0 VMDR VTPK,GL_TS_MO_GoodrichBank02.nc
+GoodrichBanks,Integrated Marine Observing System,-10.32,129.95,2023-05-08,2023-06-08,VAVH VZMX,GL_TS_MO_GoodrichBanks.nc
+GoodrichBank01,University of Western Australia,-10.416,130.0,2020-11-19,2021-03-28,VHM0 VMDR VTPK,GL_TS_MO_GoodrichBank01.nc
+FentonPatches,Australian Ocean Data Network,-12.166,130.776,2025-11-13,2026-11-30,VHM0 VMDR VTPK,GL_TS_MO_FentonPatches.nc
+Maningrida,Australian Ocean Data Network,-11.955,134.309,2025-11-13,2026-11-25,VHM0 VMDR VTPK,GL_TS_MO_Maningrida.nc
+52212,Scripps Institution of Oceanography,7.63,134.669,2015-10-15,2026-11-30,VHM0 VMDR VTM02 VTPK,GL_TS_MO_52212.nc
+52214,School of Ocean and Earth Science and Technology - University of Hawai'i at Manoa,9.678,138.177,2024-04-18,2026-10-24,VHM0 VMDR VTM02 VTPK,GL_TS_MO_52214.nc
+Karumba,Australian Ocean Data Network,-17.366,140.713,2026-01-14,2026-11-25,VHM0 VMDR VTPK,GL_TS_MO_Karumba.nc
+SkardonRiverOffshore,Department of Environment and Science - Queensland Government,-11.72,141.72,2023-05-07,2025-08-11,VAVH VTPK VZMX,GL_TS_MO_SkardonRiverOffshore.nc
+55054,Department of Environment and Science - Queensland Government,-11.75,141.83,2022-03-23,2026-11-25,VAVH VTPK VZMX,GL_TS_MO_55054.nc
+SkardonRiverOuter,Department of Environment and Science - Queensland Government,-11.75,141.83,2023-05-07,2023-08-03,VAVH VZMX,GL_TS_MO_SkardonRiverOuter.nc
+52121,Department of Environment and Science - Queensland Government,-12.905,141.905,2008-11-25,2026-11-25,VAVH VTPK VZMX,GL_TS_MO_52121.nc
+52200,School of Ocean and Earth Science and Technology - University of Hawai'i at Manoa,13.447,144.789,2004-09-08,2026-06-28,VHM0 VMDR VTM02 VTPK,GL_TS_MO_52200.nc
+52202,School of Ocean and Earth Science and Technology - University of Hawai'i at Manoa,13.683,144.811,2012-10-25,2026-06-12,VHM0 VMDR VTM02 VTPK,GL_TS_MO_52202.nc
+52211,School of Ocean and Earth Science and Technology - University of Hawai'i at Manoa,15.268,145.663,2012-10-25,2026-08-10,VHM0 VMDR VTM02 VTPK,GL_TS_MO_52211.nc
+52162,Unknown institution,15.15,145.694,2026-04-03,2026-07-06,VHM0 VMDR VTM02 VTPK,GL_TS_MO_52162.nc
+55028,Department of Environment and Science - Queensland Government,-16.975,145.943,1975-05-03,2024-05-06,VAVH VTPK VZMX,GL_TS_MO_55028.nc
+MissionBeach,Australian Ocean Data Network,-17.973,146.192,2025-11-13,2026-11-25,VHM0 VMDR VTPK,GL_TS_MO_MissionBeach.nc
+55059,Department of Environment and Science - Queensland Government,-17.23,146.68,2022-08-14,2023-03-28,VAVH VTPK VZMX,GL_TS_MO_55059.nc
+55029,Department of Environment and Science - Queensland Government,-19.22,147.09,1975-11-20,2026-11-25,VAVH VTPK VZMX,GL_TS_MO_55029.nc
+55051,Department of Environment and Science - Queensland Government,-21.101,149.254,2018-01-08,2022-08-31,VAVH VTPK VZMX,GL_TS_MO_55051.nc
+HayPoint,Department of Environment and Science - Queensland Government,-21.27,149.32,2023-05-07,2023-07-30,VAVH VZMX,GL_TS_MO_HayPoint.nc
+55032,Department of Environment and Science - Queensland Government,-21.36,149.415,1977-03-23,2023-05-29,VAVH VTPK VZMX,GL_TS_MO_55032.nc
+55031,Department of Environment and Science - Queensland Government,-21.034,149.538,1975-09-18,2023-12-10,VAVH VTPK VZMX,GL_TS_MO_55031.nc
+EmuPark,Department of Environment and Science - Queensland Government,-23.3,151.07,2023-05-07,2023-08-03,VAVH VZMX,GL_TS_MO_EmuPark.nc
+55033,Department of Environment and Science - Queensland Government,-23.4,151.095,1996-07-24,2026-11-25,VAVH VTPK VZMX,GL_TS_MO_55033.nc
+55038,Department of Environment and Science - Queensland Government,-24.188,151.665,1979-12-19,2026-11-25,VAVH VTPK VZMX,GL_TS_MO_55038.nc
+55046,Department of Environment and Science - Queensland Government,-24.885,152.66,2015-09-09,2026-11-25,VAVH VTPK VZMX,GL_TS_MO_55046.nc
+52213,School of Ocean and Earth Science and Technology - University of Hawai'i at Manoa,7.081,158.244,2023-12-14,2026-11-30,VHM0 VMDR VTM02 VTPK,GL_TS_MO_52213.nc

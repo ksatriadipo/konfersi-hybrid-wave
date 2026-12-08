@@ -24,12 +24,13 @@ Rumus dirender dengan KaTeX dari cdnjs, jadi butuh internet. Tanpa internet, rum
 ## Membangun ulang
 
 ```bash
+python src/alur.py src .             # flowchart + intervensi → ALUR.md + diagram di tab Metode
 python src/batasan.py src .          # register batasan → BATASAN.md + tabel di tab Metode
 python src/splice_metode.py src      # sisipkan Teori, Metode, CSS, JS ke template
 python src/build.py src index.html   # tanam data → halaman jadi
 ```
 
-Setiap perubahan dicatat di [`CHANGELOG.md`](CHANGELOG.md) (log pengembangan) dan di-commit. Register asumsi dan batasan metode ada di
+**Alur kerja setiap perubahan metode:** (1) tulis intervensi + kartu belajarnya (masalah, konsep, ukuran berhasil) di `src/alur.py` dengan status *rencana* dan sepakati dulu; (2) kerjakan → *berjalan*; (3) uji → *berhasil*, *gagal*, atau *batal*. Yang gagal/batal tidak dihapus, melainkan dicoret di [`ALUR.md`](ALUR.md). (4) Catat di [`CHANGELOG.md`](CHANGELOG.md) dan commit. Register asumsi dan batasan metode ada di
 [`BATASAN.md`](BATASAN.md); ubah lewat `src/batasan.py`, bukan langsung di berkas Markdown.
 
 Bila data riset diperbarui:
@@ -46,7 +47,9 @@ Bila data riset diperbarui:
 
 ```
 index.html                  halaman jadi (mandiri, ±550 KB)
+ALUR.md                     flowchart metode + riwayat intervensi (dihasilkan src/alur.py)
 CHANGELOG.md                log pengembangan
+riset/buoy_cmems_asia.csv   kandidat buoy gelombang CMEMS di Asia–Australia utara
 BATASAN.md                  register asumsi & batasan (dihasilkan src/batasan.py)
 src/batasan.py              sumber register batasan
 src/template.html           kerangka halaman + tab riset

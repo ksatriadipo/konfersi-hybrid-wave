@@ -1,0 +1,134 @@
+<p class="count" style="margin-top:0">Simbol: kapsul biru tua = mulai/selesai · jajaran genjang = data masuk/keluar · persegi = proses · belah ketupat = keputusan (diambil dari kode) · oranye putus = jalur pengecualian · merah = berhenti dengan galat. Kotak bundar = intervensi, ditempel ke langkah yang diubah/ditambah: abu-abu putus = rencana · biru = berjalan · hijau ✓ = berhasil · merah ✗ dicoret = gagal · abu-abu ✗ dicoret = dibatalkan. Yang gagal tidak dihapus. Sumber: <code>src/alur.py</code>; salinan di <code>ALUR.md</code>.</p>
+    <div class="mm-wrap"><pre class="mermaid" id="alurMm">flowchart TD
+  S0([&quot;Mulai: konfigurasi run&lt;br&gt;bbox · periode · titik tujuan&quot;])
+  D1[/&quot;ERA5 per jam per sisi laut&lt;br&gt;Hs · Tm−1,0 · arah · angin&lt;br&gt;FES2022 · batimetri · garis pantai&quot;/]
+  P1[&quot;1 · Grid SWAN &amp; sisi laut&lt;br&gt;batimetri gabungan · grid 1 km&quot;]
+  Q1{&quot;Ada sisi laut&lt;br&gt;terbuka?&quot;}
+  Q2{&quot;Kalibrasi otomatis aktif dan&lt;br&gt;pasangan altimeter ≥ 60?&quot;}
+  P2[&quot;2 · Kalibrasi ERA5–IMOS&lt;br&gt;QM linear Hs per 4 sektor · U10 global&quot;]
+  P2x[&quot;Kalibrasi dilewati&lt;br&gt;bias ERA5 terbawa&quot;]
+  P3[&quot;3 · Fitur &amp; PCA&lt;br&gt;19 variabel → z-score → PC 99% → 0–1&quot;]
+  P4[&quot;4 · MDA&lt;br&gt;200 kasus max-min + 50 kasus uji&quot;]
+  P5[&quot;5a · Syarat batas per kasus&lt;br&gt;JONSWAP γ 3,3 · Tp = Tm−1,0/0,90&lt;br&gt;angin &amp; muka air seragam&quot;]
+  P6[&quot;5b · SWAN stasioner&lt;br&gt;paralel di Docker&quot;]
+  Q3{&quot;Kasus valid ≥&lt;br&gt;max(20; 0,8·M)?&quot;}
+  P7[&quot;6 · RBF titik&lt;br&gt;Gaussian + linear · c Rippa LOO&quot;]
+  Q4{&quot;Peta 2D&lt;br&gt;diminta?&quot;}
+  P8[&quot;7 · RBF 2D &amp; statistik&lt;br&gt;koefisien transfer · histogram&quot;]
+  P9[&quot;8 · Validasi&lt;br&gt;silang 50 kasus · segmen satelit&quot;]
+  D2[/&quot;Produk&lt;br&gt;deret per jam · peta · laporan&quot;/]
+  E0([&quot;Selesai&quot;])
+  X1[&quot;Berhenti: tidak ada&lt;br&gt;sisi laut&quot;]
+  X2[&quot;Berhenti: terlalu banyak&lt;br&gt;kasus SWAN gagal&quot;]
+  S0 --&gt; D1
+  D1 --&gt; P1
+  P1 --&gt; Q1
+  Q1 --&gt;|ya| Q2
+  Q1 --&gt;|tidak| X1
+  Q2 --&gt;|ya| P2
+  Q2 --&gt;|tidak| P2x
+  P2 --&gt; P3
+  P2x --&gt; P3
+  P3 --&gt; P4
+  P4 --&gt; P5
+  P5 --&gt; P6
+  P6 --&gt; Q3
+  Q3 --&gt;|ya| P7
+  Q3 --&gt;|tidak| X2
+  P7 --&gt; Q4
+  Q4 --&gt;|ya| P8
+  Q4 --&gt;|tidak| D2
+  P8 --&gt; P9
+  P9 --&gt; D2
+  D2 --&gt; E0
+  classDef n_terminal fill:#1c2d6b,stroke:#1c2d6b,color:#ffffff
+  classDef n_data fill:#e0f2fe,stroke:#0e7c86,stroke-width:2px,color:#0f172a
+  classDef n_proses fill:#eef2ff,stroke:#1c2d6b,stroke-width:2px,color:#111827
+  classDef n_keputusan fill:#fef3c7,stroke:#a16207,stroke-width:2px,color:#111827
+  classDef n_lewat fill:#fff7ed,stroke:#c2410c,stroke-dasharray:4 3,color:#7c2d12
+  classDef n_gagal fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+  class S0,E0 n_terminal
+  class D1,D2 n_data
+  class P1,P2,P3,P4,P5,P6,P7,P8,P9 n_proses
+  class Q1,Q2,Q3,Q4 n_keputusan
+  class P2x n_lewat
+  class X1,X2 n_gagal
+  classDef rencana fill:#f3f4f6,stroke:#9ca3af,stroke-dasharray:5 4,color:#374151
+  classDef berjalan fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+  classDef berhasil fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
+  classDef gagal fill:#fee2e2,stroke:#dc2626,stroke-dasharray:3 3,color:#7f1d1d
+  classDef batal fill:#f3f4f6,stroke:#6b7280,stroke-dasharray:2 4,color:#6b7280
+  H1(&quot;✓ H1 · Kalibrasi ERA5 dengan altimeter IMOS&lt;br&gt;berhasil · batasan no. 1&quot;)
+  H1 -. menambah .-&gt; P2
+  class H1 berhasil
+  F0a(&quot;F0a · Run acuan ulang + arsip data beku&lt;br&gt;rencana · batasan no. 8, 35&quot;)
+  F0a -. menambah .-&gt; P9
+  class F0a rencana
+  F0b(&quot;F0b · Catat versi &amp; tanggal unduh ERA5/IMOS&lt;br&gt;rencana · batasan no. 8&quot;)
+  F0b -. mengubah .-&gt; D1
+  class F0b rencana
+  F0c(&quot;F0c · Cek konvergensi SWAN per kasus&lt;br&gt;rencana · batasan no. 17&quot;)
+  F0c -. mengubah .-&gt; P6
+  class F0c rencana
+  F0d(&quot;F0d · Peringatan ukuran domain vs stasioner&lt;br&gt;rencana · batasan no. 21&quot;)
+  F0d -. menambah .-&gt; P1
+  class F0d rencana
+  F0e(&quot;F0e · Kuantil peta tanpa batas atas (P²)&lt;br&gt;rencana · batasan no. 29&quot;)
+  F0e -. mengubah .-&gt; P8
+  class F0e rencana
+  F0f(&quot;F0f · Kolokasi angin di titik angin&lt;br&gt;rencana · batasan no. 5&quot;)
+  F0f -. mengubah .-&gt; P2
+  class F0f rencana
+  F0g(&quot;F0g · Benchmark badai tetap + kurva galat vs M&lt;br&gt;rencana · batasan no. 24, 27&quot;)
+  F0g -. menambah .-&gt; P9
+  class F0g rencana
+  F1a(&quot;✗ F1a · V̶a̶l̶i̶d̶a̶s̶i̶ i̶n̶ s̶i̶t̶u̶ (̶b̶u̶o̶y̶/̶A̶D̶C̶P̶)̶:̶ H̶s̶,̶ T̶p̶,̶ a̶r̶a̶h̶&lt;br&gt;dibatalkan · batasan no. 4, 7, 30&quot;)
+  F1a -. menambah .-&gt; P9
+  class F1a batal
+  F1b(&quot;F1b · Validasi di lokasi analog: buoy CMEMS Australia utara&lt;br&gt;rencana · batasan no. 7, 30&quot;)
+  F1b -. menambah .-&gt; P9
+  class F1b rencana
+  F1c(&quot;F1c · Validasi Tp &amp; arah dengan spektrum satelit (CMEMS 014_006)&lt;br&gt;rencana · batasan no. 4, 7, 13&quot;)
+  F1c -. menambah .-&gt; P9
+  class F1c rencana
+  F2a(&quot;F2a · Batas spektral per partisi (HyWaves)&lt;br&gt;rencana · batasan no. 13, 14, 26&quot;)
+  F2a -. mengubah .-&gt; P5
+  class F2a rencana
+  F3a(&quot;F3a · Residu muka air non-pasut (D-Flow FM)&lt;br&gt;rencana · batasan no. 10&quot;)
+  F3a -. menambah .-&gt; P3
+  class F3a rencana
+  F3b(&quot;F3b · Medan angin sebagai prediktor&lt;br&gt;rencana · batasan no. 9&quot;)
+  F3b -. menambah .-&gt; P3
+  class F3b rencana
+  F4a(&quot;F4a · Produk downtime / jendela kerja&lt;br&gt;rencana · batasan no. 32&quot;)
+  F4a -. menambah .-&gt; D2
+  class F4a rencana
+  F4b(&quot;F4b · Ekstrem: kejadian sintetik lewat RBF (Gouldby)&lt;br&gt;rencana · batasan no. 28&quot;)
+  F4b -. menambah .-&gt; P7
+  class F4b rencana</pre></div>
+    <div class="tscroll"><table class="t bt alur"><tr><th>ID</th><th>Intervensi</th><th>Masuk di</th><th>Batasan</th><th>Status</th><th>Hasil</th></tr><tr class="st-berhasil"><td>H1</td><td>Kalibrasi ERA5 dengan altimeter IMOS<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> ERA5 meremehkan Hs di selat karena gridnya terlalu kasar.</p><p><b>Konsep:</b> Quantile mapping, kolokasi satelit–model (tab Metode tahap 2).</p><p><b>Ukuran berhasil:</b> Bias satelit mengecil di tahun uji (ganjil) yang tidak dipakai melatih.</p></details></td><td>menambah · 2 · Kalibrasi ERA5–IMOS</td><td>#1</td><td><span class="badge st-berhasil">berhasil</span></td><td>Masuk alur utama. Bias −0,10 → −0,04 m; Hs ≥ 1 m −0,28 → −0,16 m (Selat Singapura 30 tahun).</td></tr><tr class="st-rencana"><td>F0a</td><td>Run acuan ulang + arsip data beku<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> Run acuan hilang, jadi tidak ada patokan untuk menilai perbaikan apa pun.</p><p><b>Konsep:</b> Reproduktibilitas: hasil = kode + konfigurasi + data. Ketiganya harus dibekukan.</p><p><b>Ukuran berhasil:</b> Run ulang dengan data beku memberi angka identik; angka dibanding acuan lama (RMSE 2D 0,042 m) dalam toleransi.</p></details></td><td>menambah · 8 · Validasi</td><td>#8, 35</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr><tr class="st-rencana"><td>F0b</td><td>Catat versi &amp; tanggal unduh ERA5/IMOS<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> ERA5T dan IMOS berubah dari waktu ke waktu; tanpa catatan, beda hasil tidak bisa dijelaskan.</p><p><b>Konsep:</b> Provenance data.</p><p><b>Ukuran berhasil:</b> summary.json memuat versi dan tanggal unduh setiap sumber.</p></details></td><td>mengubah · ERA5 per jam per sisi laut</td><td>#8</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr><tr class="st-rencana"><td>F0c</td><td>Cek konvergensi SWAN per kasus<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> Kasus dianggap selesai bila berkas ada, walau iterasinya belum konvergen.</p><p><b>Konsep:</b> Iterasi SWAN stasioner dan kriteria berhenti (Zijlema &amp; van der Westhuysen 2005).</p><p><b>Ukuran berhasil:</b> Setiap kasus punya status konvergensi; kasus tidak konvergen ditandai di log dan dihitung jumlahnya.</p></details></td><td>mengubah · 5b · SWAN stasioner</td><td>#17</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr><tr class="st-rencana"><td>F0d</td><td>Peringatan ukuran domain vs stasioner<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> Tidak ada peringatan bila domain terlalu besar untuk asumsi stasioner.</p><p><b>Konsep:</b> Cepat rambat grup c_g dan waktu tempuh (tab Teori bagian 3).</p><p><b>Ukuran berhasil:</b> Log memberi peringatan bila waktu tempuh grup melintasi domain melebihi ambang.</p></details></td><td>menambah · 1 · Grid SWAN &amp; sisi laut</td><td>#21</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr><tr class="st-rencana"><td>F0e</td><td>Kuantil peta tanpa batas atas (P²)<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> Histogram berhenti di 4,98 m sehingga P99 di laut besar terpotong.</p><p><b>Konsep:</b> Kuantil streaming tanpa menyimpan data (Jain &amp; Chlamtac 1985).</p><p><b>Ukuran berhasil:</b> P50/P90/P99 sama dengan kuantil eksak dari deret penuh di beberapa sel uji (selisih &lt; 0,01 m).</p></details></td><td>mengubah · 7 · RBF 2D &amp; statistik</td><td>#29</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr><tr class="st-rencana"><td>F0f</td><td>Kolokasi angin di titik angin<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> Koefisien angin dihitung di titik batas tapi diterapkan di titik angin.</p><p><b>Konsep:</b> Kolokasi satelit di titik yang benar-benar dikoreksi.</p><p><b>Ukuran berhasil:</b> Bias angin terhadap satelit di titik angin mengecil pada tahun uji.</p></details></td><td>mengubah · 2 · Kalibrasi ERA5–IMOS</td><td>#5</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr><tr class="st-rencana"><td>F0g</td><td>Benchmark badai tetap + kurva galat vs M<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> Jumlah kasus 200 belum diuji untuk domain lain; kasus uji ekstrem hanya 10.</p><p><b>Konsep:</b> Konvergensi metamodel terhadap jumlah sampel (Camus dkk. 2011b).</p><p><b>Ukuran berhasil:</b> Kurva RMSE vs M (50–500) dan galat pada satu bulan badai SWAN penuh.</p></details></td><td>menambah · 8 · Validasi</td><td>#24, 27</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr><tr class="st-batal"><td>F1a</td><td><s>Validasi in situ (buoy/ADCP): Hs, Tp, arah</s><details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> Validasi hanya satelit (≥ 5 km dari pantai) yang juga dipakai kalibrasi; Tp dan arah tidak tervalidasi.</p><p><b>Konsep:</b> Validasi independen; statistik zero-crossing vs spektral (tab Teori bagian 7).</p><p><b>Ukuran berhasil:</b> Bias, RMSE, SI Hs/Tp/arah terhadap buoy; dibanding target yang disepakati sebelum dilihat.</p></details></td><td>menambah · 8 · Validasi</td><td>#4, 7, 30</td><td><span class="badge st-batal">dibatalkan</span></td><td>Dibatalkan 2026-12-08: Konfersi tidak punya data in situ, dan katalog in situ CMEMS (013_030, 7 Des 2026) tidak memuat buoy gelombang di perairan Indonesia, Selat Malaka, maupun Laut Cina Selatan. Diganti F1b dan F1c.</td></tr><tr class="st-rencana"><td>F1b</td><td>Validasi di lokasi analog: buoy CMEMS Australia utara<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> Tidak ada buoy di Indonesia, tetapi metode perlu diuji terhadap pengukuran in situ di perairan tropis yang mirip.</p><p><b>Konsep:</b> Validasi di lokasi analog: rantai yang sama dijalankan di domain dengan buoy, lalu kesimpulannya dipindahkan dengan hati-hati. Kandidat: Weipa 52121 (Teluk Carpentaria, laut dangkal semi-tertutup bermonsun, 2008–2026), Goodrich Bank (Laut Timor), Darwin/Fenton Patches dan Maningrida (Arafura), Cygnet Bay (Kimberley, pasut besar).</p><p><b>Ukuran berhasil:</b> Bias, RMSE, SI Hs dan Tp di buoy; target disepakati sebelum hasil dilihat. Daftar kandidat: riset/buoy_cmems_asia.csv.</p></details></td><td>menambah · 8 · Validasi</td><td>#7, 30</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr><tr class="st-rencana"><td>F1c</td><td>Validasi Tp &amp; arah dengan spektrum satelit (CMEMS 014_006)<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> Periode dan arah ERA5 di batas belum pernah diuji; data ini juga independen dari altimeter IMOS yang dipakai kalibrasi.</p><p><b>Konsep:</b> Spektrum gelombang dari SAR Sentinel-1 dan CFOSAT SWIM (produk L3 multi-tahun WAVE_GLO_PHY_SPC_L3_MY_014_006); partisi swell. Isi dan cakupan produk perlu dicek dulu (umumnya laut terbuka, swell panjang).</p><p><b>Ukuran berhasil:</b> Bias Tp dan arah ERA5 di titik batas terhadap spektrum satelit; menentukan perlu tidaknya kalibrasi periode (#4).</p></details></td><td>menambah · 8 · Validasi</td><td>#4, 7, 13</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr><tr class="st-rencana"><td>F2a</td><td>Batas spektral per partisi (HyWaves)<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> Satu puncak JONSWAP dan Tp = Tm−1,0/0,90 untuk semua kondisi; laut bimodal dipaksa satu puncak.</p><p><b>Konsep:</b> Spektrum, partisi swell/wind sea, superposisi linear (tab Teori bagian 7–8).</p><p><b>Ukuran berhasil:</b> Galat Tp dan arah terhadap SWAN spektral penuh dan buoy turun dibanding alur sekarang; Hs tidak memburuk.</p></details></td><td>mengubah · 5a · Syarat batas per kasus</td><td>#13, 14, 26</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr><tr class="st-rencana"><td>F3a</td><td>Residu muka air non-pasut (D-Flow FM)<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> Muka air hanya pasut; saat badai kedalaman diremehkan.</p><p><b>Konsep:</b> Komponen muka air: pasut, surge, musiman.</p><p><b>Ukuran berhasil:</b> Hs dekat pantai saat badai berubah sesuai muka air; validasi silang tidak memburuk.</p></details></td><td>menambah · 3 · Fitur &amp; PCA</td><td>#10</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr><tr class="st-rencana"><td>F3b</td><td>Medan angin sebagai prediktor<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> Satu angin untuk seluruh domain.</p><p><b>Konsep:</b> Pembangkitan lokal oleh angin, fetch (tab Teori bagian 8); EOF medan angin.</p><p><b>Ukuran berhasil:</b> Galat terhadap benchmark non-stasioner (0,072 m) turun.</p></details></td><td>menambah · 3 · Fitur &amp; PCA</td><td>#9</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr><tr class="st-rencana"><td>F4a</td><td>Produk downtime / jendela kerja<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> Belum ada produk persistensi dan jendela kerja yang diminta proyek.</p><p><b>Konsep:</b> Analisis persistensi dan kriteria operasi.</p><p><b>Ukuran berhasil:</b> Hasil cocok dengan perhitungan manual dari deret per jam di satu titik.</p></details></td><td>menambah · Produk</td><td>#32</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr><tr class="st-rencana"><td>F4b</td><td>Ekstrem: kejadian sintetik lewat RBF (Gouldby)<details class="kartu"><summary>kartu belajar</summary><p><b>Masalah:</b> 30 tahun belum cukup untuk periode ulang panjang.</p><p><b>Konsep:</b> Nilai ekstrem multivariat; RBF sebagai fungsi transfer kejadian sintetik.</p><p><b>Ukuran berhasil:</b> Periode ulang dekat pantai stabil terhadap jumlah kejadian sintetik; kejadian di luar awan kasus ditandai.</p></details></td><td>menambah · 6 · RBF titik</td><td>#28</td><td><span class="badge st-rencana">rencana</span></td><td>—</td></tr></table></div>
+    <script>
+    (function () {
+      const el = document.getElementById('alurMm'); let done = false;
+      function go() {
+        if (done || !el.offsetParent) return; done = true;
+        const draw = () => {
+          const t = document.documentElement.dataset.theme, dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', securityLevel: 'strict', flowchart: { htmlLabels: true, useMaxWidth: false } });
+          mermaid.run({ nodes: [el] }).catch(err => { el.insertAdjacentText('beforebegin', 'Diagram gagal dirender: ' + err.message); });
+        };
+        if (window.mermaid) return draw();
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
+        s.onload = draw;
+        document.head.appendChild(s);
+      }
+      // render saat diagram terlihat; tab yang tersembunyi tidak memicu IntersectionObserver secara andal, jadi cek berkala juga
+      new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) go(); }).observe(el.parentNode);
+      const tm = setInterval(() => {
+        if (done) return clearInterval(tm);
+        const r = el.parentNode.getBoundingClientRect();
+        if (el.offsetParent && r.top < innerHeight && r.bottom > 0) go();
+      }, 700);
+    })();
+    </script>

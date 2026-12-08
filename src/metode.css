@@ -147,3 +147,18 @@ table.bt.sol td{font-size:13px}
 .badge.pr-lo{background:var(--soft);color:var(--muted)}
 .badge.pr-ok{background:var(--soft);color:var(--ok)}
 @media (max-width:640px){table.bt.sol{min-width:820px}}
+
+/* alur & intervensi */
+.mm-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px;margin:8px 0 14px}
+.mm-wrap pre.mermaid{margin:0;background:none;color:var(--muted);font-size:12px;white-space:pre}
+.mm-wrap svg{max-width:none!important;height:auto}
+.badge.st-rencana{background:var(--soft);color:var(--muted)}
+.badge.st-berjalan{background:#2563eb;color:#fff}
+.badge.st-berhasil{background:var(--ok);color:#fff}
+.badge.st-gagal{background:#dc2626;color:#fff}
+.badge.st-batal{background:var(--soft);color:var(--faint)}
+table.alur tr.st-gagal td,table.alur tr.st-batal td{color:var(--faint)}
+
+.kartu{margin-top:4px;font-size:12.5px}
+.kartu summary{cursor:pointer;color:var(--link)}
+.kartu p{margin:4px 0}

@@ -1,0 +1,296 @@
+"""Flowchart metode Konfersi Wave + riwayat intervensi → ALUR.md (Mermaid) dan alur_section.html (tab Metode).
+
+Cara memakai (setiap kali ada pekerjaan baru pada metode):
+1. SEBELUM mengerjakan: tambah butir di INTERVENSI dengan status "rencana", lengkap dengan kartu belajarnya
+   (masalah, konsep, uji). Kartu ini dibahas dulu bersama sampai jelas intervensi masuk ke langkah mana dan
+   apa ukuran berhasilnya.
+2. Saat dikerjakan: status "berjalan". Setelah diuji: "berhasil", "gagal", atau "batal", lalu isi hasil + commit.
+   JANGAN hapus butir yang gagal/batal: butir itu tampil dicoret di diagram dan tabel, beserta alasannya.
+3. Bila intervensi berhasil dan menjadi bagian alur utama, ubah juga label simpul di NODES.
+4. Jalankan:  python src/alur.py src .   lalu build halaman seperti biasa, dan catat di CHANGELOG.md.
+"""
+import html
+import sys
+from pathlib import Path
+
+# ---------------------------------------------------------------- flowchart alur utama (keadaan sekarang)
+# bentuk: mulai/selesai = terminal, data = jajaran genjang, proses = persegi, keputusan = belah ketupat, gagal = proses merah
+# (id, bentuk, label) — keputusan diambil dari swan_hybrid/pipeline.py
+NODES = [
+    ("S0", "terminal", "Mulai: konfigurasi run<br>bbox · periode · titik tujuan"),
+    ("D1", "data", "ERA5 per jam per sisi laut<br>Hs · Tm−1,0 · arah · angin<br>FES2022 · batimetri · garis pantai"),
+    ("P1", "proses", "1 · Grid SWAN & sisi laut<br>batimetri gabungan · grid 1 km"),
+    ("Q1", "keputusan", "Ada sisi laut<br>terbuka?"),
+    ("Q2", "keputusan", "Kalibrasi otomatis aktif dan<br>pasangan altimeter ≥ 60?"),
+    ("P2", "proses", "2 · Kalibrasi ERA5–IMOS<br>QM linear Hs per 4 sektor · U10 global"),
+    ("P2x", "lewat", "Kalibrasi dilewati<br>bias ERA5 terbawa"),
+    ("P3", "proses", "3 · Fitur & PCA<br>19 variabel → z-score → PC 99% → 0–1"),
+    ("P4", "proses", "4 · MDA<br>200 kasus max-min + 50 kasus uji"),
+    ("P5", "proses", "5a · Syarat batas per kasus<br>JONSWAP γ 3,3 · Tp = Tm−1,0/0,90<br>angin & muka air seragam"),
+    ("P6", "proses", "5b · SWAN stasioner<br>paralel di Docker"),
+    ("Q3", "keputusan", "Kasus valid ≥<br>max(20; 0,8·M)?"),
+    ("P7", "proses", "6 · RBF titik<br>Gaussian + linear · c Rippa LOO"),
+    ("Q4", "keputusan", "Peta 2D<br>diminta?"),
+    ("P8", "proses", "7 · RBF 2D & statistik<br>koefisien transfer · histogram"),
+    ("P9", "proses", "8 · Validasi<br>silang 50 kasus · segmen satelit"),
+    ("D2", "data", "Produk<br>deret per jam · peta · laporan"),
+    ("E0", "terminal", "Selesai"),
+    ("X1", "gagal", "Berhenti: tidak ada<br>sisi laut"),
+    ("X2", "gagal", "Berhenti: terlalu banyak<br>kasus SWAN gagal"),
+]
+EDGES = [
+    ("S0", "D1", ""), ("D1", "P1", ""), ("P1", "Q1", ""), ("Q1", "Q2", "ya"), ("Q1", "X1", "tidak"),
+    ("Q2", "P2", "ya"), ("Q2", "P2x", "tidak"), ("P2", "P3", ""), ("P2x", "P3", ""), ("P3", "P4", ""), ("P4", "P5", ""),
+    ("P5", "P6", ""), ("P6", "Q3", ""), ("Q3", "P7", "ya"), ("Q3", "X2", "tidak"), ("P7", "Q4", ""),
+    ("Q4", "P8", "ya"), ("Q4", "D2", "tidak"), ("P8", "P9", ""), ("P9", "D2", ""), ("D2", "E0", ""),
+]
+SHAPE = {"terminal": ('(["', '"])'), "data": ('[/"', '"/]'), "proses": ('["', '"]'), "keputusan": ('{"', '"}'),
+         "lewat": ('["', '"]'), "gagal": ('["', '"]')}
+
+# ---------------------------------------------------------------- intervensi + kartu belajar
+# status: rencana | berjalan | berhasil | gagal | batal ; tipe: ubah | tambah ; target: id simpul di NODES
+INTERVENSI = [
+    dict(id="H1", tanggal="< 2026-12-02", fase="Riwayat", judul="Kalibrasi ERA5 dengan altimeter IMOS", tipe="tambah", target="P2",
+         batasan="1", status="berhasil",
+         masalah="ERA5 meremehkan Hs di selat karena gridnya terlalu kasar.",
+         konsep="Quantile mapping, kolokasi satelit–model (tab Metode tahap 2).",
+         uji="Bias satelit mengecil di tahun uji (ganjil) yang tidak dipakai melatih.",
+         hasil="Masuk alur utama. Bias −0,10 → −0,04 m; Hs ≥ 1 m −0,28 → −0,16 m (Selat Singapura 30 tahun).", commit="sebelum repo ini"),
+    dict(id="F0a", tanggal="2026-12-08", fase="0", judul="Run acuan ulang + arsip data beku", tipe="tambah", target="P9",
+         batasan="8, 35", status="rencana",
+         masalah="Run acuan hilang, jadi tidak ada patokan untuk menilai perbaikan apa pun.",
+         konsep="Reproduktibilitas: hasil = kode + konfigurasi + data. Ketiganya harus dibekukan.",
+         uji="Run ulang dengan data beku memberi angka identik; angka dibanding acuan lama (RMSE 2D 0,042 m) dalam toleransi.",
+         hasil="", commit=""),
+    dict(id="F0b", tanggal="2026-12-08", fase="0", judul="Catat versi & tanggal unduh ERA5/IMOS", tipe="ubah", target="D1",
+         batasan="8", status="rencana",
+         masalah="ERA5T dan IMOS berubah dari waktu ke waktu; tanpa catatan, beda hasil tidak bisa dijelaskan.",
+         konsep="Provenance data.",
+         uji="summary.json memuat versi dan tanggal unduh setiap sumber.",
+         hasil="", commit=""),
+    dict(id="F0c", tanggal="2026-12-08", fase="0", judul="Cek konvergensi SWAN per kasus", tipe="ubah", target="P6",
+         batasan="17", status="rencana",
+         masalah="Kasus dianggap selesai bila berkas ada, walau iterasinya belum konvergen.",
+         konsep="Iterasi SWAN stasioner dan kriteria berhenti (Zijlema & van der Westhuysen 2005).",
+         uji="Setiap kasus punya status konvergensi; kasus tidak konvergen ditandai di log dan dihitung jumlahnya.",
+         hasil="", commit=""),
+    dict(id="F0d", tanggal="2026-12-08", fase="0", judul="Peringatan ukuran domain vs stasioner", tipe="tambah", target="P1",
+         batasan="21", status="rencana",
+         masalah="Tidak ada peringatan bila domain terlalu besar untuk asumsi stasioner.",
+         konsep="Cepat rambat grup c_g dan waktu tempuh (tab Teori bagian 3).",
+         uji="Log memberi peringatan bila waktu tempuh grup melintasi domain melebihi ambang.",
+         hasil="", commit=""),
+    dict(id="F0e", tanggal="2026-12-08", fase="0", judul="Kuantil peta tanpa batas atas (P²)", tipe="ubah", target="P8",
+         batasan="29", status="rencana",
+         masalah="Histogram berhenti di 4,98 m sehingga P99 di laut besar terpotong.",
+         konsep="Kuantil streaming tanpa menyimpan data (Jain & Chlamtac 1985).",
+         uji="P50/P90/P99 sama dengan kuantil eksak dari deret penuh di beberapa sel uji (selisih < 0,01 m).",
+         hasil="", commit=""),
+    dict(id="F0f", tanggal="2026-12-08", fase="0", judul="Kolokasi angin di titik angin", tipe="ubah", target="P2",
+         batasan="5", status="rencana",
+         masalah="Koefisien angin dihitung di titik batas tapi diterapkan di titik angin.",
+         konsep="Kolokasi satelit di titik yang benar-benar dikoreksi.",
+         uji="Bias angin terhadap satelit di titik angin mengecil pada tahun uji.",
+         hasil="", commit=""),
+    dict(id="F0g", tanggal="2026-12-08", fase="0", judul="Benchmark badai tetap + kurva galat vs M", tipe="tambah", target="P9",
+         batasan="24, 27", status="rencana",
+         masalah="Jumlah kasus 200 belum diuji untuk domain lain; kasus uji ekstrem hanya 10.",
+         konsep="Konvergensi metamodel terhadap jumlah sampel (Camus dkk. 2011b).",
+         uji="Kurva RMSE vs M (50–500) dan galat pada satu bulan badai SWAN penuh.",
+         hasil="", commit=""),
+    dict(id="F1a", tanggal="2026-12-08", fase="1", judul="Validasi in situ (buoy/ADCP): Hs, Tp, arah", tipe="tambah", target="P9",
+         batasan="4, 7, 30", status="batal",
+         masalah="Validasi hanya satelit (≥ 5 km dari pantai) yang juga dipakai kalibrasi; Tp dan arah tidak tervalidasi.",
+         konsep="Validasi independen; statistik zero-crossing vs spektral (tab Teori bagian 7).",
+         uji="Bias, RMSE, SI Hs/Tp/arah terhadap buoy; dibanding target yang disepakati sebelum dilihat.",
+         hasil="Dibatalkan 2026-12-08: Konfersi tidak punya data in situ, dan katalog in situ CMEMS (013_030, 7 Des 2026) tidak memuat "
+               "buoy gelombang di perairan Indonesia, Selat Malaka, maupun Laut Cina Selatan. Diganti F1b dan F1c.", commit=""),
+    dict(id="F1b", tanggal="2026-12-08", fase="1", judul="Validasi di lokasi analog: buoy CMEMS Australia utara", tipe="tambah", target="P9",
+         batasan="7, 30", status="rencana",
+         masalah="Tidak ada buoy di Indonesia, tetapi metode perlu diuji terhadap pengukuran in situ di perairan tropis yang mirip.",
+         konsep="Validasi di lokasi analog: rantai yang sama dijalankan di domain dengan buoy, lalu kesimpulannya dipindahkan dengan hati-hati. "
+                "Kandidat: Weipa 52121 (Teluk Carpentaria, laut dangkal semi-tertutup bermonsun, 2008–2026), Goodrich Bank (Laut Timor), "
+                "Darwin/Fenton Patches dan Maningrida (Arafura), Cygnet Bay (Kimberley, pasut besar).",
+         uji="Bias, RMSE, SI Hs dan Tp di buoy; target disepakati sebelum hasil dilihat. Daftar kandidat: riset/buoy_cmems_asia.csv.",
+         hasil="", commit=""),
+    dict(id="F1c", tanggal="2026-12-08", fase="1", judul="Validasi Tp & arah dengan spektrum satelit (CMEMS 014_006)", tipe="tambah", target="P9",
+         batasan="4, 7, 13", status="rencana",
+         masalah="Periode dan arah ERA5 di batas belum pernah diuji; data ini juga independen dari altimeter IMOS yang dipakai kalibrasi.",
+         konsep="Spektrum gelombang dari SAR Sentinel-1 dan CFOSAT SWIM (produk L3 multi-tahun WAVE_GLO_PHY_SPC_L3_MY_014_006); "
+                "partisi swell. Isi dan cakupan produk perlu dicek dulu (umumnya laut terbuka, swell panjang).",
+         uji="Bias Tp dan arah ERA5 di titik batas terhadap spektrum satelit; menentukan perlu tidaknya kalibrasi periode (#4).",
+         hasil="", commit=""),
+    dict(id="F2a", tanggal="2026-12-08", fase="2", judul="Batas spektral per partisi (HyWaves)", tipe="ubah", target="P5",
+         batasan="13, 14, 26", status="rencana",
+         masalah="Satu puncak JONSWAP dan Tp = Tm−1,0/0,90 untuk semua kondisi; laut bimodal dipaksa satu puncak.",
+         konsep="Spektrum, partisi swell/wind sea, superposisi linear (tab Teori bagian 7–8).",
+         uji="Galat Tp dan arah terhadap SWAN spektral penuh dan buoy turun dibanding alur sekarang; Hs tidak memburuk.",
+         hasil="", commit=""),
+    dict(id="F3a", tanggal="2026-12-08", fase="3", judul="Residu muka air non-pasut (D-Flow FM)", tipe="tambah", target="P3",
+         batasan="10", status="rencana",
+         masalah="Muka air hanya pasut; saat badai kedalaman diremehkan.",
+         konsep="Komponen muka air: pasut, surge, musiman.",
+         uji="Hs dekat pantai saat badai berubah sesuai muka air; validasi silang tidak memburuk.",
+         hasil="", commit=""),
+    dict(id="F3b", tanggal="2026-12-08", fase="3", judul="Medan angin sebagai prediktor", tipe="tambah", target="P3",
+         batasan="9", status="rencana",
+         masalah="Satu angin untuk seluruh domain.",
+         konsep="Pembangkitan lokal oleh angin, fetch (tab Teori bagian 8); EOF medan angin.",
+         uji="Galat terhadap benchmark non-stasioner (0,072 m) turun.",
+         hasil="", commit=""),
+    dict(id="F4a", tanggal="2026-12-08", fase="4", judul="Produk downtime / jendela kerja", tipe="tambah", target="D2",
+         batasan="32", status="rencana",
+         masalah="Belum ada produk persistensi dan jendela kerja yang diminta proyek.",
+         konsep="Analisis persistensi dan kriteria operasi.",
+         uji="Hasil cocok dengan perhitungan manual dari deret per jam di satu titik.",
+         hasil="", commit=""),
+    dict(id="F4b", tanggal="2026-12-08", fase="4", judul="Ekstrem: kejadian sintetik lewat RBF (Gouldby)", tipe="tambah", target="P7",
+         batasan="28", status="rencana",
+         masalah="30 tahun belum cukup untuk periode ulang panjang.",
+         konsep="Nilai ekstrem multivariat; RBF sebagai fungsi transfer kejadian sintetik.",
+         uji="Periode ulang dekat pantai stabil terhadap jumlah kejadian sintetik; kejadian di luar awan kasus ditandai.",
+         hasil="", commit=""),
+]
+
+STATUS = {  # label, gaya mermaid
+    "rencana": ("rencana", "fill:#f3f4f6,stroke:#9ca3af,stroke-dasharray:5 4,color:#374151"),
+    "berjalan": ("berjalan", "fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a"),
+    "berhasil": ("berhasil", "fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d"),
+    "gagal": ("gagal", "fill:#fee2e2,stroke:#dc2626,stroke-dasharray:3 3,color:#7f1d1d"),
+    "batal": ("dibatalkan", "fill:#f3f4f6,stroke:#6b7280,stroke-dasharray:2 4,color:#6b7280"),
+}
+CORET = {"gagal", "batal"}
+NODE_STYLE = {
+    "terminal": "fill:#1c2d6b,stroke:#1c2d6b,color:#ffffff",
+    "data": "fill:#e0f2fe,stroke:#0e7c86,stroke-width:2px,color:#0f172a",
+    "proses": "fill:#eef2ff,stroke:#1c2d6b,stroke-width:2px,color:#111827",
+    "keputusan": "fill:#fef3c7,stroke:#a16207,stroke-width:2px,color:#111827",
+    "lewat": "fill:#fff7ed,stroke:#c2410c,stroke-dasharray:4 3,color:#7c2d12",
+    "gagal": "fill:#fee2e2,stroke:#dc2626,color:#7f1d1d",
+}
+
+
+def strike(s: str) -> str:
+    """Coret teks dengan karakter gabung U+0336 (terbaca di Mermaid GitHub dan di halaman)."""
+    return "".join(ch + "̶" if ch != " " else ch for ch in s)
+
+
+def q(s: str) -> str:
+    return s.replace('"', "'")
+
+
+def mermaid() -> str:
+    L = ["flowchart TD"]
+    for i, shape, lab in NODES:
+        a, b = SHAPE[shape]
+        L.append(f"  {i}{a}{q(lab)}{b}")
+    for a, b, lab in EDGES:
+        L.append(f"  {a} -->|{lab}| {b}" if lab else f"  {a} --> {b}")
+    for k, st in NODE_STYLE.items():
+        L.append(f"  classDef n_{k} {st}")
+    for k in NODE_STYLE:
+        ids = [i for i, s, _ in NODES if s == k]
+        if ids:
+            L.append(f"  class {','.join(ids)} n_{k}")
+    for k, (_, st) in STATUS.items():
+        L.append(f"  classDef {k} {st}")
+    for v in INTERVENSI:
+        j = v["judul"] if v["status"] not in CORET else strike(v["judul"])
+        tanda = {"berhasil": "✓ ", "gagal": "✗ ", "batal": "✗ ", "berjalan": "▶ "}.get(v["status"], "")
+        L.append(f'  {v["id"]}("{tanda}{v["id"]} · {q(j)}<br>{STATUS[v["status"]][0]} · batasan no. {v["batasan"]}")')
+        verb = "mengubah" if v["tipe"] == "ubah" else "menambah"
+        L.append(f'  {v["id"]} -. {verb} .-> {v["target"]}')
+        L.append(f'  class {v["id"]} {v["status"]}')
+    return "\n".join(L)
+
+
+LEGENDA = ("Simbol: kapsul biru tua = mulai/selesai · jajaran genjang = data masuk/keluar · persegi = proses · "
+           "belah ketupat = keputusan (diambil dari kode) · oranye putus = jalur pengecualian · merah = berhenti dengan galat. "
+           "Kotak bundar = intervensi, ditempel ke langkah yang diubah/ditambah: abu-abu putus = rencana · biru = berjalan · "
+           "hijau ✓ = berhasil · merah ✗ dicoret = gagal · abu-abu ✗ dicoret = dibatalkan. Yang gagal tidak dihapus.")
+
+
+def md() -> str:
+    lab = {i: l.split("<br>")[0] for i, _, l in NODES}
+    out = ["# Alur metode & riwayat intervensi", "",
+           "Dihasilkan dari `src/alur.py`; ubah di sana, bukan di berkas ini.", "", LEGENDA, "",
+           "```mermaid", mermaid(), "```", "",
+           "## Daftar intervensi", "",
+           "| ID | Tanggal | Fase | Intervensi | Tipe | Langkah | Batasan | Status | Hasil / catatan | Commit |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    for v in INTERVENSI:
+        j = f"~~{v['judul']}~~" if v["status"] in CORET else v["judul"]
+        out.append(f'| {v["id"]} | {v["tanggal"]} | {v["fase"]} | {j} | {v["tipe"]} | {lab[v["target"]]} | #{v["batasan"]} | '
+                   f'{STATUS[v["status"]][0]} | {v["hasil"] or "—"} | {v["commit"] or "—"} |')
+    out += ["", "## Kartu belajar per intervensi", "",
+            "Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang perlu dipahami, dan ukuran berhasilnya.", ""]
+    for v in INTERVENSI:
+        j = f"~~{v['judul']}~~" if v["status"] in CORET else v["judul"]
+        out += [f"### {v['id']} · {j}", "",
+                f"- **Status:** {STATUS[v['status']][0]} · **masuk di:** {lab[v['target']]} ({'mengubah' if v['tipe'] == 'ubah' else 'menambah'}) · **batasan:** #{v['batasan']}",
+                f"- **Masalah:** {v['masalah']}",
+                f"- **Konsep yang perlu dipahami:** {v['konsep']}",
+                f"- **Ukuran berhasil:** {v['uji']}",
+                f"- **Hasil:** {v['hasil'] or 'belum'}", ""]
+    out += ["Nomor batasan merujuk ke [BATASAN.md](BATASAN.md). Riwayat perubahan ada di [CHANGELOG.md](CHANGELOG.md)."]
+    return "\n".join(out) + "\n"
+
+
+def section() -> str:
+    e = html.escape
+    lab = {i: l.split("<br>")[0] for i, _, l in NODES}
+    rows = []
+    for v in INTERVENSI:
+        j = f"<s>{e(v['judul'])}</s>" if v["status"] in CORET else e(v["judul"])
+        rows.append(
+            f'<tr class="st-{v["status"]}"><td>{e(v["id"])}</td><td>{j}<details class="kartu"><summary>kartu belajar</summary>'
+            f'<p><b>Masalah:</b> {e(v["masalah"])}</p><p><b>Konsep:</b> {e(v["konsep"])}</p><p><b>Ukuran berhasil:</b> {e(v["uji"])}</p></details></td>'
+            f'<td>{"mengubah" if v["tipe"] == "ubah" else "menambah"} · {e(lab[v["target"]])}</td>'
+            f'<td>#{e(v["batasan"])}</td><td><span class="badge st-{v["status"]}">{e(STATUS[v["status"]][0])}</span></td><td>{e(v["hasil"] or "—")}</td></tr>')
+    return f'''<p class="count" style="margin-top:0">{e(LEGENDA)} Sumber: <code>src/alur.py</code>; salinan di <code>ALUR.md</code>.</p>
+    <div class="mm-wrap"><pre class="mermaid" id="alurMm">{e(mermaid())}</pre></div>
+    <div class="tscroll"><table class="t bt alur"><tr><th>ID</th><th>Intervensi</th><th>Masuk di</th><th>Batasan</th><th>Status</th><th>Hasil</th></tr>{"".join(rows)}</table></div>
+    <script>
+    (function () {{
+      const el = document.getElementById('alurMm'); let done = false;
+      function go() {{
+        if (done || !el.offsetParent) return; done = true;
+        const draw = () => {{
+          const t = document.documentElement.dataset.theme, dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          mermaid.initialize({{ startOnLoad: false, theme: dark ? 'dark' : 'default', securityLevel: 'strict', flowchart: {{ htmlLabels: true, useMaxWidth: false }} }});
+          mermaid.run({{ nodes: [el] }}).catch(err => {{ el.insertAdjacentText('beforebegin', 'Diagram gagal dirender: ' + err.message); }});
+        }};
+        if (window.mermaid) return draw();
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
+        s.onload = draw;
+        document.head.appendChild(s);
+      }}
+      // render saat diagram terlihat; tab yang tersembunyi tidak memicu IntersectionObserver secara andal, jadi cek berkala juga
+      new IntersectionObserver(es => {{ if (es.some(x => x.isIntersecting)) go(); }}).observe(el.parentNode);
+      const tm = setInterval(() => {{
+        if (done) return clearInterval(tm);
+        const r = el.parentNode.getBoundingClientRect();
+        if (el.offsetParent && r.top < innerHeight && r.bottom > 0) go();
+      }}, 700);
+    }})();
+    </script>'''
+
+
+if __name__ == "__main__":
+    src = Path(sys.argv[1])
+    ids = {i for i, _, _ in NODES}
+    for a, b, _ in EDGES:
+        assert a in ids and b in ids, (a, b)
+    seen = set()
+    for v in INTERVENSI:
+        assert v["target"] in ids, f"target tidak dikenal: {v['id']}"
+        assert v["status"] in STATUS and v["tipe"] in ("ubah", "tambah"), v["id"]
+        assert v["id"] not in seen, f"id ganda: {v['id']}"
+        for k in ("masalah", "konsep", "uji"):
+            assert v.get(k), f"{v['id']}: kartu belajar '{k}' kosong"
+        seen.add(v["id"])
+    (src / "alur_section.html").write_text(section(), encoding="utf-8", newline="\n")
+    if len(sys.argv) > 2:
+        (Path(sys.argv[2]) / "ALUR.md").write_text(md(), encoding="utf-8", newline="\n")
+    print(len(NODES), "simpul,", len(INTERVENSI), "intervensi")

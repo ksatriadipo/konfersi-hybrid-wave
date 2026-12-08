@@ -14,8 +14,14 @@
   "customizations": {
     "codespaces": {
       "openFiles": [
+        "ALUR.md",
         "CHANGELOG.md",
         "BATASAN.md"
+      ]
+    },
+    "vscode": {
+      "extensions": [
+        "bierner.markdown-mermaid"
       ]
     }
   }

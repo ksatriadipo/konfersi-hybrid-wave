@@ -16,6 +16,22 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.6.0] — 2026-12-08
+
+### Ditambahkan
+- **Flowchart metode + riwayat intervensi** (`ALUR.md`, diagram di tab Metode; sumber `src/alur.py`).
+  - Alur utama memakai simbol standar: terminal, data, proses, dan keputusan. Keputusannya diambil dari `pipeline.py`: sisi laut terbuka, pasangan altimeter ≥ 60, kasus valid ≥ max(20; 0,8·M), peta 2D diminta.
+  - Tiap intervensi menempel ke langkah yang diubah atau ditambah, dengan status rencana, berjalan, berhasil, gagal, atau batal. Yang gagal/batal dicoret, tidak dihapus.
+  - Tiap intervensi punya kartu belajar (masalah, konsep, ukuran berhasil) yang disepakati sebelum dikerjakan.
+  - Codespaces membuka `ALUR.md` lebih dulu dan memasang ekstensi Mermaid.
+- `riset/buoy_cmems_asia.csv`: 40 platform gelombang tetap di 25°S–35°N, 60–160°E dari katalog in situ CMEMS (013_030, 7 Des 2026).
+
+### Metode (rencana)
+- **F1a dibatalkan.** Validasi in situ di Indonesia tidak mungkin: Konfersi tidak punya data, dan CMEMS tidak memuat buoy gelombang di perairan Indonesia, Selat Malaka, atau Laut Cina Selatan.
+- Penggantinya:
+  - **F1b:** validasi di lokasi analog tropis Australia utara (Weipa 52121, Goodrich Bank, Darwin/Arafura, Kimberley).
+  - **F1c:** validasi Tp dan arah ERA5 di batas dengan spektrum satelit CMEMS `WAVE_GLO_PHY_SPC_L3_MY_014_006` (SAR/SWIM). Isi produknya masih perlu dicek.
+
 ## [0.5.0] — 2026-12-02
 
 ### Ditambahkan
