@@ -11,11 +11,11 @@ Perkiraan band hanya indikasi dari teks pendek, bukan skor resmi.
 
 | Pola | Contoh salah → benar | Muncul di |
 |---|---|---|
-| Subject–verb agreement (orang ketiga tunggal) | the method *tell* → the method **tells** · it *give* → it **gives** | E-01 |
+| Subject–verb agreement (orang ketiga tunggal) | the method *tell* → the method **tells** · it *give* → it **gives** · computation *duplicate* → **duplicates** | E-01, E-02 |
 | Kata kerja "to be" hilang | something wrong with → something **is** wrong with | E-01 |
-| Pasif tidak lengkap | processes that applied → processes that **were** applied | E-01 |
+| Pasif tidak lengkap | processes that applied → processes that **were** applied · what already calculated → what **was** already calculated | E-01, E-02 |
 | Ejaan | missleading → **misleading** | E-01 |
-| Klaim terlalu pasti (kurang *hedging*) | the method tells us that something is wrong → this **may indicate** that … | E-01 |
+| Klaim terlalu pasti (kurang *hedging*) | the method tells us that something is wrong → this **may indicate** that … | E-01 (✓ sudah dipakai di E-02) |
 | Gaya lisan di teks akademik | `..`, *And of course* → titik tunggal; **Moreover,** / **Clearly,** | E-01 |
 
 ---
@@ -61,3 +61,30 @@ Perkiraan band hanya indikasi dari teks pendek, bukan skor resmi.
 - *would suggest / may have been / not necessarily*: hedging, ciri penting band 7.
 - *Before drawing conclusions*, *Crucially*, *given that*: penghubung yang lebih bervariasi.
 - *transfer well to*, *implicitly tuned*, *independent test*: kolokasi akademik.
+
+---
+
+## E-02 · 2026-12-09 · Tulis ulang satu kalimat dengan *hedging*
+
+**Tugas:** tulis ulang kalimat pertama E-01; perbaiki *tell* dan *overestimated*; pakai satu *hedging*.
+
+**Jawaban PI:**
+> This may indicate that the physical computation in domain C duplicate what already calculated in domain A
+
+### Sains
+- ↻ Gagasannya mengarah ke hal yang benar: masalahnya bisa berasal dari apa yang **dibawa dari A**.
+- Namun memakai ulang rantai dari A di C **memang disengaja**; itulah ujiannya, dan perhitungan SWAN di C tetap dihitung baru untuk batimetri C.
+- Yang mungkin bermasalah adalah **pengaturan yang disetel di A** (kalibrasi, jumlah kasus, parameter) yang ternyata tidak cocok untuk C.
+- Istilah ilmiahnya: model tidak *generalise* (tidak bisa digeneralisasi), atau *overfitting* terhadap A.
+
+### Bahasa
+- ✓ *This may indicate that*: hedging dipakai dengan tepat. Ini kemajuan dari E-01.
+- ✗ *computation … duplicate* → **duplicates** (pola yang sama dengan E-01: subjek tunggal, kata kerja +s).
+- ✗ *what already calculated* → *what **was** already calculated* (pola yang sama dengan E-01: pasif butuh *was/were*).
+- ✗ Kalimat tanpa titik di akhir.
+
+**Versi band 7+:**
+> This may indicate that the settings tuned in domain A do not generalise to domain C, rather than that the physics itself is wrong.
+
+**Catatan pola:** dua kesalahan di E-02 sama persis dengan dua kesalahan di E-01. Itulah dua target utama minggu ini:
+(1) subjek tunggal → kata kerja **+s**; (2) pasif → **was/were + V3**.
