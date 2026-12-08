@@ -1,3 +1,24 @@
+<h3>[0.12.0] — 2026-12-09</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+<b>F1b langkah 2: cek representativitas</b> (<code>riset/representatif.py</code>, <code>riset/representatif.json</code>, gambar F1b-02).
+<ul><li>
+Sebaran Hs ERA5 di titik tiap buoy dibandingkan antara iklim 1995–2024 dan jam-jam yang benar-benar punya data buoy valid.
+</li><li>
+Domain A: periode data buoy <b>lebih tenang</b> dari iklim.
+<ul><li>
+2200185: badai/tahun 8,9 → 6,7; Hs tertinggi hanya peringkat 28 dari 30 maksimum tahunan.
+</li><li>
+2200303: badai/tahun 9,9 → 4,6; Hs tertinggi di bawah semua 30 maksimum tahunan.
+</li></ul>
+</li><li>
+Domain C: 2200102 (17 tahun efektif) mewakili iklim dengan baik. 2200298/2200297 belum mencakup kejadian topan besar: Hs tertinggi ERA5 di sana 9,5 dan 11,3 m, sedangkan periode buoy maksimum ±5 m.
+</li><li>
+Catatan T-14: dataset ERA5 timeseries mengembalikan Hs di titik grid <b>0,5°</b> (mis. 125,5°BT 37,0°LU), bukan 0,25°. 2200185 dan 2200307 berbagi satu titik ERA5.
+</li></ul>
+</li><li>
+<code>SUMBER_DATA_KOREA.md</code> (tab Dokumen): data buoy KMA tersedia <b>1996–kini</b> di KMA Open MET Data Portal (gratis, wajib login, unduhan jam maks. 1 tahun per permintaan) dan lewat Open API data.go.kr (dataset 15139440, butuh kunci API). Dilengkapi pemetaan kode CMEMS → nomor stasiun KMA.
+</li></ul>
 <h3>[0.11.0] — 2026-12-09</h3>
 <h4>Ditambahkan</h4>
 <ul><li>

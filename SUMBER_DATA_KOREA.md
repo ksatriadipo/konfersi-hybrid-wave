@@ -1,0 +1,43 @@
+# Sumber data buoy gelombang Korea (dicek 2026-12-09)
+
+Pertanyaan PI: apakah data buoy Korea tersedia terbuka di sumber Korea sendiri, karena di CMEMS sebagian besar buoy baru punya data sejak Sep 2023 (lihat gambar F1b-01)?
+
+## Ringkasan
+
+| Sumber | Isi | Periode | Akses | Status untuk kita |
+|---|---|---|---|---|
+| **KMA Open MET Data Portal** — [data.kma.go.kr](https://data.kma.go.kr/data/sea/selectBuoyRltmList.do?pgmNo=52) (해양기상부이) | 21 buoy meteorologi laut: suhu udara, angin, tekanan, kelembapan, **tinggi, periode, dan arah gelombang**; data menit, jam, harian; CSV/Excel | **1996–kini**, berbeda per stasiun; data menit sejak Mar 2016 (interval 30 menit) | Gratis, tetapi **wajib login** (akun portal). Unduhan jam dibatasi **1 tahun per permintaan**, harian 10 tahun | Paling menjanjikan untuk mengisi 2007–2023 |
+| **Portal Data Publik Korea** — [data.go.kr, dataset 15139440](https://data.go.kr/catalog/15139440/openapi.json) (해양기상부이·파고부이) | Open API buoy meteorologi laut + **buoy gelombang (파고부이)** | buoy meteorologi sejak Jul 1996, buoy gelombang sejak Jan 2009 (berbeda per stasiun) | Gratis, butuh **kunci API** (daftar akun) | Alternatif otomatis lewat API |
+| **CMEMS in situ** (yang sudah kita pakai) | Salinan sebagian data KMA, QC CMEMS | sebagian besar sejak Sep 2023; 2200102 sejak 2007 | Terbuka tanpa login | Sudah diunduh (riset/buoy.py) |
+
+Catatan dari halaman KMA:
+- Tinggi dan periode gelombang dihitung dari **percepatan gerak badan buoy** di permukaan laut. Jenisnya buoy kapal (선박형) dan buoy cakram (원반형).
+- Nomor stasiun Gageodo dan Hongdo **berganti pada 24 Feb 2020**. Data sebelum tanggal itu tersimpan dengan nomor lama, jadi saat menggabungkan data harus dicek dua nomor.
+- Metode hitung Hs (spektral atau zero-crossing) dijelaskan di 해양기상관측지침 (pedoman observasi meteorologi laut KMA). Dokumen ini belum dibaca.
+
+## Pemetaan kode CMEMS → nomor stasiun KMA
+
+Diambil dari atribut `coriolis_platform_code` di berkas CMEMS.
+
+| CMEMS | Nama | Nomor KMA | Domain |
+|---|---|---|---|
+| 2200101 | Deokjeokdo (덕적도) | 22101 | A, di dalam |
+| 2200303 | Pungdo (풍도) | stasiun baru (2025) | A, di dalam |
+| 2200185 | Incheon (인천) | 22185 | A, lepas pantai |
+| 2200307 | KOB163 | stasiun baru (2025) | A, lepas pantai |
+| 2200102 | Chilbaldo (칠발도) | 22102 | C, di dalam |
+| 2200298 | Hongdo (홍도) | 22298 (nomor sejak 24 Feb 2020) | C, tepi barat |
+| 2200297 | Gageodo (가거도) | 22297 (nomor sejak 24 Feb 2020) | C, tepi barat daya |
+
+## Yang perlu dilakukan PI
+
+Langkah ini butuh akun atas nama PI. AI tidak membuat akun dan tidak menyimpan kredensial di repo.
+
+1. Daftar akun di data.kma.go.kr. Opsional: data.go.kr, untuk kunci API.
+2. Unduh data jam 해양기상부이 untuk stasiun 22101, 22185, 22102, 22298, 22297, per tahun (batas 1 tahun per permintaan), atau beri AI kunci API data.go.kr lewat berkas lokal yang tidak di-commit.
+3. Simpan CSV di `riset/cache/kma/`. Folder ini tidak di-commit.
+
+## Pertanyaan terbuka
+
+- Apakah data KMA sebelum 2023 sudah melewati QC yang setara dengan QC CMEMS? Perlu dibandingkan pada periode yang tumpang-tindih (2023–2026).
+- Hs KMA itu Hm0 (spektral) atau H1/3 (zero-crossing)? Jawabannya menentukan cara membandingkan dengan Hs ERA5 dan SWAN, yang keduanya spektral (Hm0).

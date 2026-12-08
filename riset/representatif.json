@@ -1,0 +1,184 @@
+[
+ {
+  "kode": "2200101",
+  "nama": "Deokjeokdo",
+  "domain": "A",
+  "titik_era5": [
+   126.0,
+   37.0
+  ],
+  "jendela": "2011-01-06 – 2026-11-30 (hanya jam berdata)",
+  "tahun_jendela": 2.7,
+  "iklim": {
+   "p50": 0.37,
+   "p90": 1.07,
+   "p99": 1.75,
+   "maks": 3.0,
+   "badai_per_tahun": 9.4
+  },
+  "jendela_buoy": {
+   "p50": 0.37,
+   "p90": 1.03,
+   "p99": 1.69,
+   "maks": 2.45,
+   "badai_per_tahun": 8.4
+  },
+  "maks_jendela_peringkat": "9 dari 30 maksimum tahunan 1995–2024"
+ },
+ {
+  "kode": "2200303",
+  "nama": "Pungdo",
+  "domain": "A",
+  "titik_era5": [
+   126.5,
+   37.0
+  ],
+  "jendela": "2025-04-03 – 2026-11-30 (hanya jam berdata)",
+  "tahun_jendela": 1.5,
+  "iklim": {
+   "p50": 0.24,
+   "p90": 0.72,
+   "p99": 1.23,
+   "maks": 2.12,
+   "badai_per_tahun": 9.9
+  },
+  "jendela_buoy": {
+   "p50": 0.23,
+   "p90": 0.61,
+   "p99": 1.08,
+   "maks": 1.36,
+   "badai_per_tahun": 4.6
+  },
+  "maks_jendela_peringkat": "di bawah semua 30 maksimum tahunan 1995–2024"
+ },
+ {
+  "kode": "2200185",
+  "nama": "Incheon",
+  "domain": "A",
+  "titik_era5": [
+   125.5,
+   37.0
+  ],
+  "jendela": "2023-09-04 – 2026-11-30 (hanya jam berdata)",
+  "tahun_jendela": 2.8,
+  "iklim": {
+   "p50": 0.49,
+   "p90": 1.29,
+   "p99": 2.07,
+   "maks": 3.16,
+   "badai_per_tahun": 8.9
+  },
+  "jendela_buoy": {
+   "p50": 0.49,
+   "p90": 1.24,
+   "p99": 2.01,
+   "maks": 2.38,
+   "badai_per_tahun": 6.7
+  },
+  "maks_jendela_peringkat": "28 dari 30 maksimum tahunan 1995–2024"
+ },
+ {
+  "kode": "2200307",
+  "nama": "KOB163",
+  "domain": "A",
+  "titik_era5": [
+   125.5,
+   37.0
+  ],
+  "jendela": "2025-10-31 – 2026-11-30 (hanya jam berdata)",
+  "tahun_jendela": 0.8,
+  "iklim": {
+   "p50": 0.49,
+   "p90": 1.29,
+   "p99": 2.07,
+   "maks": 3.16,
+   "badai_per_tahun": 8.9
+  },
+  "jendela_buoy": {
+   "p50": 0.47,
+   "p90": 1.29,
+   "p99": 1.96,
+   "maks": 2.36,
+   "badai_per_tahun": 6.5
+  },
+  "maks_jendela_peringkat": "30 dari 30 maksimum tahunan 1995–2024"
+ },
+ {
+  "kode": "2200102",
+  "nama": "Chilbaldo",
+  "domain": "C",
+  "titik_era5": [
+   126.0,
+   35.0
+  ],
+  "jendela": "2007-02-18 – 2026-11-30 (hanya jam berdata)",
+  "tahun_jendela": 17.0,
+  "iklim": {
+   "p50": 0.41,
+   "p90": 1.14,
+   "p99": 1.79,
+   "maks": 2.67,
+   "badai_per_tahun": 7.9
+  },
+  "jendela_buoy": {
+   "p50": 0.4,
+   "p90": 1.1,
+   "p99": 1.77,
+   "maks": 2.67,
+   "badai_per_tahun": 8.3
+  },
+  "maks_jendela_peringkat": "1 dari 30 maksimum tahunan 1995–2024"
+ },
+ {
+  "kode": "2200298",
+  "nama": "Hongdo",
+  "domain": "C",
+  "titik_era5": [
+   125.0,
+   34.5
+  ],
+  "jendela": "2023-09-04 – 2026-11-30 (hanya jam berdata)",
+  "tahun_jendela": 2.7,
+  "iklim": {
+   "p50": 0.88,
+   "p90": 2.09,
+   "p99": 3.81,
+   "maks": 9.46,
+   "badai_per_tahun": 6.2
+  },
+  "jendela_buoy": {
+   "p50": 0.86,
+   "p90": 2.01,
+   "p99": 3.61,
+   "maks": 5.37,
+   "badai_per_tahun": 5.3
+  },
+  "maks_jendela_peringkat": "19 dari 30 maksimum tahunan 1995–2024"
+ },
+ {
+  "kode": "2200297",
+  "nama": "Gageodo",
+  "domain": "C",
+  "titik_era5": [
+   125.0,
+   34.0
+  ],
+  "jendela": "2023-09-04 – 2026-11-30 (hanya jam berdata)",
+  "tahun_jendela": 2.9,
+  "iklim": {
+   "p50": 0.98,
+   "p90": 2.18,
+   "p99": 3.79,
+   "maks": 11.3,
+   "badai_per_tahun": 6.3
+  },
+  "jendela_buoy": {
+   "p50": 0.98,
+   "p90": 2.17,
+   "p99": 3.68,
+   "maks": 5.17,
+   "badai_per_tahun": 6.9
+  },
+  "maks_jendela_peringkat": "21 dari 30 maksimum tahunan 1995–2024"
+ }
+]

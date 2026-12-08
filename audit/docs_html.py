@@ -25,6 +25,7 @@ GRUP = [
         ("ALUR", "Alur & intervensi"),
         ("BATASAN", "Batasan"),
         ("PENELITIAN", "Gambar penelitian"),
+        ("SUMBER_DATA_KOREA", "Sumber data buoy Korea"),
         ("CHANGELOG", "Log perubahan"),
         ("README", "README"),
     ]),

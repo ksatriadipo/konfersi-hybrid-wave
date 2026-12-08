@@ -14,6 +14,14 @@ Kelengkapan bulanan Hs (QC 1–2) dari berkas riwayat CMEMS untuk tujuh buoy yan
 
 _Dibuat 2026-12-09._
 
+### F1b-02 · Representativitas periode buoy terhadap iklim 30 tahun
+
+![Representativitas periode buoy terhadap iklim 30 tahun](riset/gambar/f1b_02_representativitas.png)
+
+Sebaran Hs ERA5 di titik tiap buoy: iklim 1995–2024 dibanding periode buoy punya data valid. Menilai apakah tahun-tahun validasi termasuk tahun biasa, tenang, atau berbadai.
+
+_Dibuat 2026-12-09._
+
 ## S1 · Lokasi studi Laut Kuning
 
 ### S1-01 · Peta regional lokasi studi

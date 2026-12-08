@@ -16,6 +16,18 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.12.0] — 2026-12-09
+
+### Ditambahkan
+- **F1b langkah 2: cek representativitas** (`riset/representatif.py`, `riset/representatif.json`, gambar F1b-02).
+  - Sebaran Hs ERA5 di titik tiap buoy dibandingkan antara iklim 1995–2024 dan jam-jam yang benar-benar punya data buoy valid.
+  - Domain A: periode data buoy **lebih tenang** dari iklim.
+    - 2200185: badai/tahun 8,9 → 6,7; Hs tertinggi hanya peringkat 28 dari 30 maksimum tahunan.
+    - 2200303: badai/tahun 9,9 → 4,6; Hs tertinggi di bawah semua 30 maksimum tahunan.
+  - Domain C: 2200102 (17 tahun efektif) mewakili iklim dengan baik. 2200298/2200297 belum mencakup kejadian topan besar: Hs tertinggi ERA5 di sana 9,5 dan 11,3 m, sedangkan periode buoy maksimum ±5 m.
+  - Catatan T-14: dataset ERA5 timeseries mengembalikan Hs di titik grid **0,5°** (mis. 125,5°BT 37,0°LU), bukan 0,25°. 2200185 dan 2200307 berbagi satu titik ERA5.
+- `SUMBER_DATA_KOREA.md` (tab Dokumen): data buoy KMA tersedia **1996–kini** di KMA Open MET Data Portal (gratis, wajib login, unduhan jam maks. 1 tahun per permintaan) dan lewat Open API data.go.kr (dataset 15139440, butuh kunci API). Dilengkapi pemetaan kode CMEMS → nomor stasiun KMA.
+
 ## [0.11.0] — 2026-12-09
 
 ### Ditambahkan

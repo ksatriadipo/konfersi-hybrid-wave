@@ -17,6 +17,23 @@
   }
  },
  {
+  "id": "F1b-02",
+  "tahap": "F1b · Validasi dengan buoy KMA",
+  "judul": "Representativitas periode buoy terhadap iklim 30 tahun",
+  "keterangan": "Sebaran Hs ERA5 di titik tiap buoy: iklim 1995–2024 dibanding periode buoy punya data valid. Menilai apakah tahun-tahun validasi termasuk tahun biasa, tenang, atau berbadai.",
+  "file": "riset/gambar/f1b_02_representativitas.png",
+  "dibuat": "2026-12-09",
+  "ringkasan": {
+   "2200101": "P99 1.75→1.69 m; maks jendela peringkat 9 dari 30 maksimum tahunan 1995–2024",
+   "2200303": "P99 1.23→1.08 m; maks jendela peringkat di bawah semua 30 maksimum tahunan 1995–2024",
+   "2200185": "P99 2.07→2.01 m; maks jendela peringkat 28 dari 30 maksimum tahunan 1995–2024",
+   "2200307": "P99 2.07→1.96 m; maks jendela peringkat 30 dari 30 maksimum tahunan 1995–2024",
+   "2200102": "P99 1.79→1.77 m; maks jendela peringkat 1 dari 30 maksimum tahunan 1995–2024",
+   "2200298": "P99 3.81→3.61 m; maks jendela peringkat 19 dari 30 maksimum tahunan 1995–2024",
+   "2200297": "P99 3.79→3.68 m; maks jendela peringkat 21 dari 30 maksimum tahunan 1995–2024"
+  }
+ },
+ {
   "id": "S1-01",
   "tahap": "S1 · Lokasi studi Laut Kuning",
   "judul": "Peta regional lokasi studi",
