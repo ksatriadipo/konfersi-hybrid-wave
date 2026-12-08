@@ -104,13 +104,17 @@ INTERVENSI = [
          konsep="Validasi independen; statistik zero-crossing vs spektral (tab Teori bagian 7).",
          uji="Bias, RMSE, SI Hs/Tp/arah terhadap buoy; dibanding target yang disepakati sebelum dilihat.",
          hasil="Dibatalkan 2026-12-08: Konfersi tidak punya data in situ, dan katalog in situ CMEMS (013_030, 7 Des 2026) tidak memuat "
-               "buoy gelombang di perairan Indonesia, Selat Malaka, maupun Laut Cina Selatan. Diganti F1b dan F1c.", commit=""),
-    dict(id="F1b", tanggal="2026-12-08", fase="1", judul="Validasi di lokasi analog: buoy CMEMS Australia utara", tipe="tambah", target="P9",
+               "buoy gelombang TETAP di perairan Indonesia, Selat Malaka, maupun Laut Cina Selatan bagian selatan (dicek dengan VHM0, VAVH, dan VGHS). "
+               "Hanya ada beberapa drifter yang melintas singkat (Laut Sawu Jan–Mar 2024, barat Sumatra 2024–25, Laut Sulu 2022–23). Diganti F1b dan F1c.", commit=""),
+    dict(id="F1b", tanggal="2026-12-08", fase="1", judul="Validasi di lokasi analog: buoy CMEMS Australia utara & Korea", tipe="tambah", target="P9",
          batasan="7, 30", status="rencana",
-         masalah="Tidak ada buoy di Indonesia, tetapi metode perlu diuji terhadap pengukuran in situ di perairan tropis yang mirip.",
+         masalah="Tidak ada buoy tetap di Indonesia, tetapi metode perlu diuji terhadap pengukuran in situ di perairan yang karakternya mirip.",
          konsep="Validasi di lokasi analog: rantai yang sama dijalankan di domain dengan buoy, lalu kesimpulannya dipindahkan dengan hati-hati. "
-                "Kandidat: Weipa 52121 (Teluk Carpentaria, laut dangkal semi-tertutup bermonsun, 2008–2026), Goodrich Bank (Laut Timor), "
-                "Darwin/Fenton Patches dan Maningrida (Arafura), Cygnet Bay (Kimberley, pasut besar).",
+                "Kandidat tropis: Weipa 52121 (Teluk Carpentaria, laut dangkal semi-tertutup bermonsun, 2008–2026), Goodrich Bank (Laut Timor), "
+                "Darwin/Fenton Patches dan Maningrida (Arafura), Cygnet Bay (Kimberley, pasut besar). "
+                "Kandidat Korea: 36 buoy tetap KMA (2007–2026, Hs/Tp/arah) di Laut Kuning yang dangkal dan berpasut besar (analog Laut Jawa, "
+                "tetapi beriklim sedang dengan musim dingin kuat dan topan), Selat Korea, dan Laut Timur. Drifter yang melintas Indonesia "
+                "hanya pelengkap: singkat dan mutunya belum dicek.",
          uji="Bias, RMSE, SI Hs dan Tp di buoy; target disepakati sebelum hasil dilihat. Daftar kandidat: riset/buoy_cmems_asia.csv.",
          hasil="", commit=""),
     dict(id="F1c", tanggal="2026-12-08", fase="1", judul="Validasi Tp & arah dengan spektrum satelit (CMEMS 014_006)", tipe="tambah", target="P9",

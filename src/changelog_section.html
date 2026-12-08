@@ -17,6 +17,19 @@ kalibrasi dan validasi memakai kelompok misi altimeter yang berbeda (leave-one-m
 perbandingan IMOS vs produk CMEMS (CCI 014_005, CNES 014_008, NRT 014_001 termasuk versi 1 km) sebagai ukuran ketidakpastian observasi.
 </li></ul>
 </li></ul>
+<h4>Diperbaiki</h4>
+<ul><li>
+Pencarian buoy CMEMS sebelumnya hanya memakai kode <code>VHM0</code>/<code>VAVH</code>, sehingga buoy berkode <code>VGHS</code> (dipakai KMA Korea, Taiwan, dan banyak drifter) terlewat.
+<ul><li>
+Diulang dengan ketiga kode. Kesimpulan tetap: tidak ada buoy tetap di perairan Indonesia, Selat Malaka, maupun Laut Cina Selatan bagian selatan.
+</li><li>
+Ada beberapa drifter yang melintas singkat di Laut Sawu, barat Sumatra, dan Laut Sulu.
+</li><li>
+<code>riset/buoy_cmems_asia.csv</code> diperluas ke 25°S–45°N, 90–160°E dan dikelompokkan per wilayah serta jenis (tetap/drifter).
+</li></ul>
+</li><li>
+F1b menambah kandidat Korea: 36 buoy tetap KMA, 2007–2026.
+</li></ul>
 <h3>[0.6.0] — 2026-12-08</h3>
 <h4>Ditambahkan</h4>
 <ul><li>
