@@ -180,6 +180,26 @@ KEPUTUSAN = [
       bukti="PI mengusulkan kasus Selat Singapura (27 Okt 2026).", kode="", usulan_ai="(riwayat)", eksperimen=""),
 ]
 
+# ---------------------------------------------------------------- tinjauan PI
+# Diisi HANYA dari keputusan PI yang tertulis (kutip pesannya). antrian = urutan pengerjaan yang ditetapkan PI.
+_T1 = 'PI 2026-12-08: "ini akan kita uji dengan pendekatan baru kita yaitu pakai buoy dan validasi silang satellite"'
+_TQ = "PI 2026-12-08: menunggu antrian 1 selesai, lalu dikerjakan berurutan (antrian 2 → 3 → 4 → 5)"
+REVIEW_PI = {
+    "DR-11": dict(status="REQUIRES EXPERIMENT", antrian=1, catatan=_T1 + " → F1b (buoy KMA) + F1d (validasi silang antar misi)."),
+    "DR-41": dict(status="REQUIRES EXPERIMENT", antrian=1, catatan=_T1 + " → F1b (buoy KMA) + F1d (validasi silang antar misi)."),
+    "DR-33": dict(antrian=2, catatan=_TQ + "."),
+    "DR-13": dict(antrian=3, catatan=_TQ + "."),
+    "DR-14": dict(antrian=3, catatan=_TQ + "."),
+    "DR-27": dict(antrian=4, catatan=_TQ + "."),
+    "DR-29": dict(antrian=4, catatan=_TQ + "."),
+    "DR-24": dict(antrian=5, catatan=_TQ + "."),
+}
+for _d in KEPUTUSAN:
+    _r = REVIEW_PI.get(_d["id"], {})
+    _d["catatan_pi"], _d["antrian"] = _r.get("catatan", ""), _r.get("antrian")
+    if "status" in _r:
+        _d["status"] = _r["status"]
+
 # ---------------------------------------------------------------- matriks literatur
 # tingkat: "penuh" = naskah lengkap dibaca; "abstrak" = abstrak/metadata; "dikutip" = hanya lewat kutipan di naskah lain; "metadata" = Crossref saja
 LIT = [
@@ -250,14 +270,18 @@ def md_register():
         for a in d["asal"]:
             cnt[a] = cnt.get(a, 0) + 1
     L += ["## Ringkasan", "", f"{len(KEPUTUSAN)} keputusan. " + ", ".join(f"{ASAL[k]}: {v}" for k, v in cnt.items()) + ".",
-          f"Status: {sum(d['status'] == 'PENDING REVIEW' for d in KEPUTUSAN)} PENDING REVIEW.", ""]
+          "Status: " + ", ".join(f"{s} {n}" for s in sorted(STATUS_SAH) if (n := sum(d['status'] == s for d in KEPUTUSAN))) + ".", ""]
+    q = sorted((d for d in KEPUTUSAN if d["antrian"]), key=lambda d: (d["antrian"], d["id"]))
+    if q:
+        L += ["## Antrian tinjauan PI", "", "| Antrian | ID | Keputusan | Status | Catatan PI |", "|---|---|---|---|---|"]
+        L += [f"| {d['antrian']} | {d['id']} | {d['judul']} | **{d['status']}** | {d['catatan_pi']} |" for d in q] + [""]
     for c in KOMPONEN:
-        L += [f"## {c['id']} · {c['nama']}", "", "| ID | Keputusan | Nilai | Asal | Bukti klasifikasi | Kode | Status | Usulan AI | Eksperimen |",
-              "|---|---|---|---|---|---|---|---|---|"]
+        L += [f"## {c['id']} · {c['nama']}", "", "| ID | Keputusan | Nilai | Asal | Bukti klasifikasi | Kode | Status | Catatan PI | Usulan AI | Eksperimen |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
         for d in KEPUTUSAN:
             if d["komp"] == c["id"]:
                 L.append(f"| {d['id']} | {d['judul']} | {d['nilai']} | {', '.join(d['asal'])} | {d['bukti']} | {link(d['kode'])} | "
-                         f"**{d['status']}** | {d['usulan_ai']} | {d['eksperimen'] or '—'} |")
+                         f"**{d['status']}** | {d['catatan_pi'] or '—'} | {d['usulan_ai']} | {d['eksperimen'] or '—'} |")
         L.append("")
     return "\n".join(L) + "\n"
 

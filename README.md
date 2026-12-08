@@ -8,6 +8,7 @@ HTML mandiri, [`index.html`](index.html).
 | **Teori Gelombang** | Sejarah 1687–2011, dasar hidrodinamika (Navier–Stokes → Laplace), teori linear Airy, dispersi, energi, shoaling dan pecah, refraksi, gelombang nonlinear, statistik gelombang acak, pembangkitan oleh angin, dan model numerik (CFL). Setiap bagian punya animasi atau kalkulator, soal cek pemahaman, dan sumber. |
 | **Metode Konfersi Wave** | Rantai ERA5 → kalibrasi QM → PCA → MDA → SWAN stasioner → RBF → peta dan statistik → validasi. Setiap tahap dijelaskan dengan intuisi, animasi, demo interaktif, dan rumus lengkap. |
 | **Dashboard Riset** | Research Phase 0: status komponen, pemahaman PI, verifikasi, dan register 47 keputusan metodologis (semua PENDING REVIEW). |
+| **Dokumen** | Semua dokumen Markdown repo (brief dan deliverable Phase 0, alur, batasan, log) dibaca langsung di halaman; tautan `#doc=NAMA`. |
 | **Ringkasan riset, Silsilah, Peta kata kunci, Bibliografi, Peneliti** | Riset yang menurunkan metode hibrida Camus dkk. (2011) sampai 2026, dihimpun dari OpenAlex dan dikurasi. |
 
 Semua demo memakai data sintetis untuk ilustrasi. Angka acuan Selat Singapura berasal dari run Konfersi Wave 1995–2024.
@@ -28,6 +29,7 @@ Rumus dirender dengan KaTeX dari cdnjs, jadi butuh internet. Tanpa internet, rum
 python audit/worked.py               # kalkulasi manual vs kode → WORKED_CALCULATIONS.md
 python audit/register.py             # register keputusan → *_REGISTER.md, LITERATURE_MATRIX.md, dashboard.json
 python audit/dashboard_html.py       # tab Dashboard Riset
+python audit/docs_html.py            # tab Dokumen (jalankan setelah semua .md diperbarui)
 python riset/peta.py                 # gambar penelitian → riset/gambar/ + PENELITIAN.md (unduh data ke riset/cache)
 python src/galeri.py src .           # galeri tab Penelitian dari manifest gambar
 python src/alur.py src .             # flowchart + intervensi → ALUR.md + diagram di tab Alur & Log
@@ -53,7 +55,7 @@ Bila data riset diperbarui:
 
 Audit metodologi model v0.1 (tag `v0.1-exploratory-prototype`). Mulai dari [`METHODOLOGY_AUDIT.md`](METHODOLOGY_AUDIT.md), lalu
 [`METHODOLOGICAL_DECISION_REGISTER.md`](METHODOLOGICAL_DECISION_REGISTER.md) untuk keputusan yang perlu ditinjau PI.
-Status APPROVED hanya diberikan oleh PI; ubah di `audit/register.py`.
+Status APPROVED hanya diberikan oleh PI; keputusan PI dicatat di `REVIEW_PI` dalam `audit/register.py` beserta kutipan pesannya.
 
 ## Struktur
 

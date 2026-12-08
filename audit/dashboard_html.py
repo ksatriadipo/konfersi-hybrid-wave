@@ -20,6 +20,8 @@ def link(s):
 n = len(ks)
 kpi = [("Keputusan", n), ("PENDING REVIEW", sum(k["status"] == "PENDING REVIEW" for k in ks)),
        ("APPROVED (oleh PI)", sum(k["status"] == "APPROVED" for k in ks)),
+       ("REQUIRES EXPERIMENT", sum(k["status"] == "REQUIRES EXPERIMENT" for k in ks)),
+       ("Dalam antrian PI", sum(bool(k.get("antrian")) for k in ks)),
        ("Melibatkan AI", sum("AI" in k["asal"] for k in ks)),
        ("Belum berjustifikasi", sum("UNJ" in k["asal"] for k in ks)),
        ("Butuh eksperimen", sum(bool(k["eksperimen"]) for k in ks))]
@@ -29,7 +31,7 @@ H = ['<div class="card pad mhero"><div class="eyebrow">Research Phase 0 · audit
      '<p class="lead" style="margin-bottom:0">Status setiap komponen model dan setiap keputusan metodologis. '
      'Semua keputusan berstatus <b>PENDING REVIEW</b> sampai PI menetapkan APPROVED / REVISE / REJECTED / REQUIRES EXPERIMENT. '
      f'Objek audit: tag <code>{e(d["tag"])}</code>. Dokumen lengkap: '
-     + " · ".join(f'<a href="{GH}{f}.md" target="_blank" rel="noopener">{f}</a>' for f in
+     + " · ".join(f'<a href="#doc={f}">{f}</a>' for f in
                   ["METHODOLOGY_AUDIT", "METHODOLOGICAL_DECISION_REGISTER", "MATHEMATICAL_FOUNDATION",
                    "WORKED_CALCULATIONS", "LITERATURE_MATRIX", "RESEARCH_GAP_CANDIDATES", "AI_CONTRIBUTION_LOG"])
      + '.</p></div>',
@@ -46,15 +48,17 @@ H.append('</tbody></table></div>')
 H.append('<h3>Keputusan metodologis</h3><div class="chips" id="dbf">'
          '<button class="chip" data-f="" aria-pressed="true">Semua</button>'
          + "".join(f'<button class="chip" data-f="{a}" aria-pressed="false" title="{e(t)}">{a} · {e(t)}</button>' for a, t in asal.items())
-         + '<button class="chip" data-f="EXP" aria-pressed="false">butuh eksperimen</button></div>'
+         + '<button class="chip" data-f="EXP" aria-pressed="false">butuh eksperimen</button><button class="chip" data-f="Q" aria-pressed="false">antrian PI</button></div>'
          '<div class="card pad" style="overflow-x:auto"><table class="dbt" id="dbk"><thead><tr>'
-         '<th>ID</th><th>Komp.</th><th>Keputusan</th><th>Asal</th><th>Status</th><th>Kode</th><th>Eksperimen</th></tr></thead><tbody>')
+         '<th>ID</th><th>Komp.</th><th>Keputusan</th><th>Asal</th><th>Status</th><th>Catatan PI</th><th>Kode</th><th>Eksperimen</th></tr></thead><tbody>')
 for k in ks:
-    tags = " ".join(k["asal"] + (["EXP"] if k["eksperimen"] else []))
+    tags = " ".join(k["asal"] + (["EXP"] if k["eksperimen"] else []) + (["Q"] if k.get("antrian") else []))
+    st = "berjalan" if k["status"] == "REQUIRES EXPERIMENT" else "berhasil" if k["status"] == "APPROVED" else "rencana"
+    cat = (f'<b>antrian {k["antrian"]}</b> · ' if k.get("antrian") else "") + e(k.get("catatan_pi") or "")
     H.append(f'<tr data-a="{tags}"><td><b>{e(k["id"])}</b></td><td>{e(k["komp"])}</td>'
              f'<td>{e(k["judul"])}<div class="dbn">{e(k["nilai"])}</div></td>'
              f'<td>{" ".join(f"<span class=dba>{e(a)}</span>" for a in k["asal"])}</td>'
-             f'<td><span class="badge st-rencana">{e(k["status"])}</span></td><td>{link(k["kode"]) if k["kode"] else "—"}</td>'
+             f'<td><span class="badge st-{st}">{e(k["status"])}</span></td><td>{cat or "—"}</td><td>{link(k["kode"]) if k["kode"] else "—"}</td>'
              f'<td>{e(k["eksperimen"]) or "—"}</td></tr>')
 H.append('</tbody></table></div>')
 H.append("""<style>

@@ -323,7 +323,8 @@ def changelog_html(path: Path) -> str:
             out.append("<p>" + inline(" ".join(para)) + "</p>")
             para.clear()
 
-    lines = path.read_text(encoding="utf-8").splitlines()
+    # blok kode (contoh format entri) tidak dirender di halaman
+    lines = __import__("re").sub(r"```.*?```\n?", "", path.read_text(encoding="utf-8"), flags=__import__("re").S).splitlines()
     start = next((i for i, l in enumerate(lines) if l.startswith("## [")), 0)   # lewati pendahuluan
     for l in lines[start:]:
         s = l.strip()

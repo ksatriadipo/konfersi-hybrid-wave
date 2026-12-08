@@ -1,10 +1,25 @@
-<h3>[versi] — YYYY-MM-DD</h3>
-<h4>Ditambahkan | Diubah | Diperbaiki | Dihapus | Metode</h4>
+<h3>[0.9.1] — 2026-12-08</h3>
+<h4>Ditambahkan</h4>
 <ul><li>
-apa yang berubah, kenapa, dan berkas yang tersentuh
- ```
+Tab <b>Dokumen</b>: semua dokumen Markdown repo dibaca langsung di halaman (rumus, tabel, dan diagram ikut dirender).
+ Isinya brief Phase 0 (<code>BRIEF_PHASE0.md</code>, teks asli dari PI), sembilan deliverable Phase 0, serta ALUR, BATASAN, PENELITIAN, CHANGELOG, dan README.
+ Tautan langsung: <code>index.html#doc=NAMA</code>. Sumber: <code>audit/docs_html.py</code>.
+</li><li>
+<b>Tinjauan PI pertama</b> dicatat di <code>audit/register.py</code> (<code>REVIEW_PI</code>) dan tampil di register serta tab Dashboard Riset (kolom *Catatan PI*, saringan *antrian PI*):
+<ul><li>
+antrian 1: DR-11 dan DR-41 → <b>REQUIRES EXPERIMENT</b>, diuji dengan buoy KMA (F1b) dan validasi silang antar misi satelit (F1d);
+</li><li>
+antrian 2: DR-33 (cek kasus SWAN gagal/konvergensi), setelah antrian 1 selesai;
+</li><li>
+antrian 3: DR-13, DR-14 (bentuk kalibrasi); antrian 4: DR-27, DR-29 (syarat batas spektral); antrian 5: DR-24 (jumlah kasus M).
+</li><li>
+Antrian 2–5 tetap PENDING REVIEW sampai giliran.
 </li></ul>
-<p>Bagian <b>Metode</b> dipakai untuk perubahan algoritma downscaling. Perubahan seperti itu juga wajib diterapkan di <code>backend/</code> dan di paket <code>swan_hybrid</code> (repo <code>hybrid-wave</code>), lalu dicatat di sini dengan nomor commit kedua repo.</p>
+</li></ul>
+<h4>Diperbaiki</h4>
+<ul><li>
+Log pengembangan di tab Alur &amp; Log menampilkan sisa blok kode contoh format; blok kode kini dilewati.
+</li></ul>
 <h3>[0.9.0] — 2026-12-08</h3>
 <h4>Ditambahkan</h4>
 <ul><li>

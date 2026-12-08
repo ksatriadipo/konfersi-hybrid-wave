@@ -49,7 +49,7 @@
    ],
    "paham_pi": "belum dikonfirmasi",
    "n_keputusan": 9,
-   "pending": 9,
+   "pending": 8,
    "approved": 0,
    "eksperimen": 5,
    "unj": 5,
@@ -183,7 +183,7 @@
    ],
    "paham_pi": "belum dikonfirmasi",
    "n_keputusan": 4,
-   "pending": 4,
+   "pending": 3,
    "approved": 0,
    "eksperimen": 1,
    "unj": 1,
@@ -223,7 +223,9 @@
    "bukti": "PI: “pakai yang metode MDA… buatkan casenya 30 tahun” (27 Okt 2026); Camus 2013 dibaca penuh.",
    "kode": "pipeline.py L1–11|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L1-L11",
    "usulan_ai": "APPROVED oleh PI bila setuju (sudah keputusan PI)",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -237,7 +239,9 @@
    "bukti": "Camus 2013 memakai reanalisis GOW (WW3) terkalibrasi + spektrum berarah di batas. Pilihan ERA5 dari AI karena tersedia global.",
    "kode": "pipeline.py L38–39|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L38-L39",
    "usulan_ai": "REVISE: catat versi; uji alternatif (WAVERYS/regional)",
-   "eksperimen": "banding ERA5 vs hindcast regional di Laut Kuning"
+   "eksperimen": "banding ERA5 vs hindcast regional di Laut Kuning",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -252,7 +256,9 @@
    "bukti": "Camus 2013 memakai node tiap 0,5° sepanjang batas (n1 = 9) sehingga variasi spasial batas terwakili. Penyederhanaan oleh AI.",
    "kode": "pipeline.py L110–128|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L110-L128",
    "usulan_ai": "REQUIRES EXPERIMENT",
-   "eksperimen": "banding 1 vs 2–3 titik per sisi terhadap buoy"
+   "eksperimen": "banding 1 vs 2–3 titik per sisi terhadap buoy",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -267,7 +273,9 @@
    "bukti": "Camus 2013 memakai 4 node angin NCEP. Penyederhanaan oleh AI.",
    "kode": "pipeline.py L302–306|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L302-L306",
    "usulan_ai": "REQUIRES EXPERIMENT",
-   "eksperimen": "beberapa titik angin / EOF medan angin"
+   "eksperimen": "beberapa titik angin / EOF medan angin",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -281,7 +289,9 @@
    "bukti": "Tidak ada di Camus 2013 (variabel hanya Hs, Tm, θ, W10). Ditambahkan AI; relevan untuk perairan berpasut besar.",
    "kode": "pipeline.py L254–258|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L254-L258",
    "usulan_ai": "PENDING REVIEW (masuk akal untuk Laut Kuning)",
-   "eksperimen": "sensitivitas Hs dekat pantai terhadap wl"
+   "eksperimen": "sensitivitas Hs dekat pantai terhadap wl",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -296,7 +306,9 @@
    "bukti": "PI meminta batimetri user dan GEBCO untuk area di luar BATNAS (12 Okt 2026); lebar transisi 1 km dari AI.",
    "kode": "data/bathy.py L230–290|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/data/bathy.py#L230-L290",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -310,7 +322,9 @@
    "bukti": "Fitur platform dari AI; di luar Indonesia (Korea) memakai klasifikasi citra.",
    "kode": "data/coastline.py L145–258|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/data/coastline.py#L145-L258",
    "usulan_ai": "REVISE untuk Laut Kuning (dataran pasang surut luas)",
-   "eksperimen": "cek garis pantai vs citra di domain terpilih"
+   "eksperimen": "cek garis pantai vs citra di domain terpilih",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -325,7 +339,9 @@
    "bukti": "Camus 2013: 0,01° × 0,008° (±1 km) + grid bersarang 0,005°. Ambang 30 %/5 m dari AI.",
    "kode": "swan_io.py L55–76|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/swan_io.py#L55-L76",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": "sensitivitas resolusi 1 km vs 500 m"
+   "eksperimen": "sensitivitas resolusi 1 km vs 500 m",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -339,7 +355,9 @@
    "bukti": "PI: “buatkan casenya 30 tahun” (27 Okt 2026). Minimum 365 hari dari AI.",
    "kode": "config.py L40–41|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/config.py#L40-L41",
    "usulan_ai": "APPROVED oleh PI bila setuju",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -354,10 +372,12 @@
    "bukti": "Camus 2013 Fig. 1 & §4: kalibrasi reanalisis sebelum seleksi. PI: “Boleh” setelah usulan AI (28 Okt 2026, persetujuan umum tanpa detail).",
    "kode": "pipeline.py L687–694|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L687-L694",
    "usulan_ai": "PENDING REVIEW (urutan didukung C13)",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
-   "status": "PENDING REVIEW",
+   "status": "REQUIRES EXPERIMENT",
    "id": "DR-11",
    "komp": "K2",
    "judul": "Data kalibrasi: altimeter IMOS (Ribal & Young 2019)",
@@ -369,7 +389,9 @@
    "bukti": "Lodise dkk. 2024 memakai IMOS QC 1–2 (dibaca penuh). Camus 2013 memakai satelit (via Mínguez 2011a).",
    "kode": "data/imos.py L96–130|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/data/imos.py#L96-L130",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "PI 2026-12-08: \"ini akan kita uji dengan pendekatan baru kita yaitu pakai buoy dan validasi silang satellite\" → F1b (buoy KMA) + F1d (validasi silang antar misi).",
+   "antrian": 1
   },
   {
    "status": "PENDING REVIEW",
@@ -385,7 +407,9 @@
    "bukti": "Campos 2022 (dibaca penuh): 25 km, 0,5 jam, bobot GAUSSIAN di titik grid. Camus 2013: radius 1,5°. Radius 50 km, bobot linear, 20 km pantai = pilihan AI.",
    "kode": "calib.py L26–51|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/calib.py#L26-L51;pipeline.py L193–198|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L193-L198",
    "usulan_ai": "REQUIRES EXPERIMENT",
-   "eksperimen": "sensitivitas R (25/50/100 km) dan bobot (linear/Gaussian)"
+   "eksperimen": "sensitivitas R (25/50/100 km) dan bobot (linear/Gaussian)",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -400,7 +424,9 @@
    "bukti": "Campos 2022 (dibaca penuh): QM linear untuk ANGIN ERA5. Penerapan ke Hs = perluasan AI. Camus 2013/Mínguez 2011: bentuk pangkat a(θ)·Hs^b(θ).",
    "kode": "calib.py L54–60|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/calib.py#L54-L60",
    "usulan_ai": "REQUIRES EXPERIMENT",
-   "eksperimen": "banding QM linear vs bentuk pangkat Mínguez di Laut Kuning"
+   "eksperimen": "banding QM linear vs bentuk pangkat Mínguez di Laut Kuning",
+   "catatan_pi": "PI 2026-12-08: menunggu antrian 1 selesai, lalu dikerjakan berurutan (antrian 2 → 3 → 4 → 5).",
+   "antrian": 3
   },
   {
    "status": "PENDING REVIEW",
@@ -415,7 +441,9 @@
    "bukti": "Camus 2013/Mínguez 2011: parameter kontinu terhadap arah. Breivik dkk. 2009 (dikutip C13) memakai 4 sektor untuk regresi downscaling, bukan kalibrasi. Ambang 40 & 3 dari AI.",
    "kode": "calib.py L68–99|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/calib.py#L68-L99;pipeline.py L205–207|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L205-L207",
    "usulan_ai": "REQUIRES EXPERIMENT",
-   "eksperimen": "banding sektor tetap vs kontinu (spline)"
+   "eksperimen": "banding sektor tetap vs kontinu (spline)",
+   "catatan_pi": "PI 2026-12-08: menunggu antrian 1 selesai, lalu dikerjakan berurutan (antrian 2 → 3 → 4 → 5).",
+   "antrian": 3
   },
   {
    "status": "PENDING REVIEW",
@@ -430,7 +458,9 @@
    "bukti": "Tidak ada di Camus 2013. Campos 2022 mengkalibrasi titik demi titik.",
    "kode": "pipeline.py L214–245|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L214-L245",
    "usulan_ai": "REVISE: kolokasi di titik angin",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -444,7 +474,9 @@
    "bukti": "Desain AI; tidak dari literatur yang dibaca.",
    "kode": "pipeline.py L201–204|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L201-L204",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -459,7 +491,9 @@
    "bukti": "Pilihan AI tanpa rujukan.",
    "kode": "pipeline.py L194–198|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L194-L198",
    "usulan_ai": "REQUIRES EXPERIMENT",
-   "eksperimen": "stabilitas a, b vs jumlah pasangan (bootstrap)"
+   "eksperimen": "stabilitas a, b vs jumlah pasangan (bootstrap)",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -474,7 +508,9 @@
    "bukti": "Lodise 2024 (dibaca penuh) membuang Hs < 1 m karena derau altimeter. Kode tetap memakainya.",
    "kode": "data/imos.py L105|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/data/imos.py#L105",
    "usulan_ai": "REVISE",
-   "eksperimen": "banding kalibrasi dengan/tanpa Hs < 1 m"
+   "eksperimen": "banding kalibrasi dengan/tanpa Hs < 1 m",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -489,7 +525,9 @@
    "bukti": "Camus 2013: Hs, Tm, θx, θy per node + W10x, W10y. Penambahan wl dari AI.",
    "kode": "pipeline.py L262–273|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L262-L273",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -503,7 +541,9 @@
    "bukti": "Camus 2013 §5.",
    "kode": "hybrid.py L40–42|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L40-L42",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -518,7 +558,9 @@
    "bukti": "Camus 2013 memilih d dari kurva galat rekonstruksi per variabel dan berakhir di 99,0 %; kode memakai ambang varians tetap tanpa cek galat rekonstruksi.",
    "kode": "hybrid.py L44–46|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L44-L46",
    "usulan_ai": "REVISE: laporkan galat rekonstruksi per variabel",
-   "eksperimen": "kurva galat rekonstruksi vs d"
+   "eksperimen": "kurva galat rekonstruksi vs d",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -533,7 +575,9 @@
    "bukti": "Camus 2013 §7: normalisasi 0–1 untuk RBF. Untuk MDA tidak dinyatakan eksplisit. Efek: semua PC berbobot setara.",
    "kode": "hybrid.py L48–50|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L48-L50",
    "usulan_ai": "REQUIRES EXPERIMENT",
-   "eksperimen": "MDA di PC ternormalisasi vs PC berskala varians"
+   "eksperimen": "MDA di PC ternormalisasi vs PC berskala varians",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -547,7 +591,9 @@
    "bukti": "Camus 2013 §5 (dibaca penuh): sama.",
    "kode": "hybrid.py L54–66|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L54-L66",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -562,7 +608,9 @@
    "bukti": "Camus 2013 memakai M = 500; Camus 2011b: galat kecil pada M ≈ 100. Klaim “akurasi jenuh ±200” di config.py belum didukung uji yang terdokumentasi.",
    "kode": "config.py L21–22|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/config.py#L21-L22",
    "usulan_ai": "REQUIRES EXPERIMENT",
-   "eksperimen": "kurva galat vs M (50–500) di domain Laut Kuning"
+   "eksperimen": "kurva galat vs M (50–500) di domain Laut Kuning",
+   "catatan_pi": "PI 2026-12-08: menunggu antrian 1 selesai, lalu dikerjakan berurutan (antrian 2 → 3 → 4 → 5).",
+   "antrian": 5
   },
   {
    "status": "PENDING REVIEW",
@@ -576,7 +624,9 @@
    "bukti": "Desain AI. Camus 2013 memvalidasi dengan buoy, bukan kasus uji.",
    "kode": "pipeline.py L282–286|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L282-L286",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -590,7 +640,9 @@
    "bukti": "Camus 2013 §2: stasioner, domain ±50 km searah propagasi utama.",
    "kode": "swan_io.py L185|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/swan_io.py#L185",
    "usulan_ai": "PENDING REVIEW (cek ukuran domain)",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -605,7 +657,9 @@
    "bukti": "Camus 2013 §6: spektrum berarah dari GOW tiap 0,1° di batas. Penyederhanaan AI karena ERA5 titik tidak memberi spektrum.",
    "kode": "swan_io.py L154–162|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/swan_io.py#L154-L162",
    "usulan_ai": "REQUIRES EXPERIMENT",
-   "eksperimen": "batas spektral (partisi ERA5) vs parametrik"
+   "eksperimen": "batas spektral (partisi ERA5) vs parametrik",
+   "catatan_pi": "PI 2026-12-08: menunggu antrian 1 selesai, lalu dikerjakan berurutan (antrian 2 → 3 → 4 → 5).",
+   "antrian": 4
   },
   {
    "status": "PENDING REVIEW",
@@ -619,7 +673,9 @@
    "bukti": "Diturunkan AI dari bentuk JONSWAP γ = 3,3; W08 membuktikan 0,903 untuk γ = 3,3, 0,857 untuk γ = 1.",
    "kode": "pipeline.py L40|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L40",
    "usulan_ai": "REQUIRES EXPERIMENT",
-   "eksperimen": "validasi Tp terhadap buoy KMA"
+   "eksperimen": "validasi Tp terhadap buoy KMA",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -634,7 +690,9 @@
    "bukti": "Pilihan AI tanpa rujukan.",
    "kode": "pipeline.py L77|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L77",
    "usulan_ai": "REQUIRES EXPERIMENT",
-   "eksperimen": "sensitivitas 15/25/35°"
+   "eksperimen": "sensitivitas 15/25/35°",
+   "catatan_pi": "PI 2026-12-08: menunggu antrian 1 selesai, lalu dikerjakan berurutan (antrian 2 → 3 → 4 → 5).",
+   "antrian": 4
   },
   {
    "status": "PENDING REVIEW",
@@ -648,7 +706,9 @@
    "bukti": "Stabilitas numerik; pilihan AI.",
    "kode": "pipeline.py L41|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L41;pipeline.py L371|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L371",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -663,7 +723,9 @@
    "bukti": "Parameter standar SWAN; 0,038 sesuai Zijlema dkk. 2012 (metadata Crossref, naskah belum dibaca). Pemilihan set oleh AI.",
    "kode": "swan_io.py L163–170|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/swan_io.py#L163-L170",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": "sensitivitas γ pecah (Salmon 2015) dan gesekan"
+   "eksperimen": "sensitivitas γ pecah (Salmon 2015) dan gesekan",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -677,7 +739,9 @@
    "bukti": "Pilihan AI umum.",
    "kode": "swan_io.py L141|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/swan_io.py#L141",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -692,7 +756,9 @@
    "bukti": "Tidak ada cek konvergensi; NaN Hs diganti 0 (pipeline.py L436) sehingga kasus bermasalah tetap “valid”. Lihat T-05.",
    "kode": "pipeline.py L426–441|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L426-L441",
    "usulan_ai": "REVISE",
-   "eksperimen": "cek konvergensi dari PRINT"
+   "eksperimen": "cek konvergensi dari PRINT",
+   "catatan_pi": "PI 2026-12-08: menunggu antrian 1 selesai, lalu dikerjakan berurutan (antrian 2 → 3 → 4 → 5).",
+   "antrian": 2
   },
   {
    "status": "PENDING REVIEW",
@@ -706,7 +772,9 @@
    "bukti": "Camus 2013 pers. (4)–(6) (dibaca penuh).",
    "kode": "hybrid.py L93–100|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L93-L100",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -721,7 +789,9 @@
    "bukti": "Camus 2013: c optimal dengan Rippa. Grid kandidat & ambang singular dari AI. W10: rumus Rippa eksak untuk sistem diperbesar.",
    "kode": "hybrid.py L103–134|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L103-L134",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": "sensitivitas rentang grid c"
+   "eksperimen": "sensitivitas rentang grid c",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -735,7 +805,9 @@
    "bukti": "Camus 2013 pers. (7)–(10): Hs, Tp, θx, θy.",
    "kode": "pipeline.py L426–441|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L426-L441",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -749,7 +821,9 @@
    "bukti": "Stabilitas RBF; pilihan AI.",
    "kode": "pipeline.py L449–455|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L449-L455",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -764,7 +838,9 @@
    "bukti": "Efisiensi komputasi; berbeda dari titik (c per variabel) → T-04.",
    "kode": "pipeline.py L537–546|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L537-L546",
    "usulan_ai": "REQUIRES EXPERIMENT",
-   "eksperimen": "galat peta dengan c bersama vs c per sel di sampel sel"
+   "eksperimen": "galat peta dengan c bersama vs c per sel di sampel sel",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -778,7 +854,9 @@
    "bukti": "Pilihan AI; W12 menunjukkan kuantil atas terpotong di 4,98 m.",
    "kode": "pipeline.py L556–603|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L556-L603",
    "usulan_ai": "REVISE",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -792,10 +870,12 @@
    "bukti": "Camus 2011b membandingkan dengan SWAN penuh 8.784 jam (abstrak); kasus uji acak adalah desain AI.",
    "kode": "pipeline.py L465–483|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L465-L483",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
-   "status": "PENDING REVIEW",
+   "status": "REQUIRES EXPERIMENT",
    "id": "DR-41",
    "komp": "K8",
    "judul": "Validasi satelit: segmen 5 titik 1 Hz, ≥ 5 km dari pantai, sel ≤ 1,5 km",
@@ -807,7 +887,9 @@
    "bukti": "Docstring menyebut “standar Campos/Lodise”, tetapi kedua naskah (dibaca penuh) tidak memuat segmen 5 titik → atribusi keliru (T-02).",
    "kode": "altval.py L73–92|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/altval.py#L73-L92",
    "usulan_ai": "REVISE (atribusi) + REQUIRES EXPERIMENT",
-   "eksperimen": "sensitivitas panjang segmen 1/3/5/10"
+   "eksperimen": "sensitivitas panjang segmen 1/3/5/10",
+   "catatan_pi": "PI 2026-12-08: \"ini akan kita uji dengan pendekatan baru kita yaitu pakai buoy dan validasi silang satellite\" → F1b (buoy KMA) + F1d (validasi silang antar misi).",
+   "antrian": 1
   },
   {
    "status": "PENDING REVIEW",
@@ -822,7 +904,9 @@
    "bukti": "Willmott 1981; metrik standar. Bootstrap dipanggil dengan blok 1 (iid) walau docstring menyebut blok (T-10).",
    "kode": "valstats.py L18–93|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/valstats.py#L18-L93",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -837,7 +921,9 @@
    "bukti": "Lodise 2024 membuang Hs < 1 m (derau). Menjadikannya metrik utama adalah pilihan AI.",
    "kode": "report.py L33–36|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/report.py#L33-L36",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -851,7 +937,9 @@
    "bukti": "PI: “penelitian kita sekarang pindah aja ke Laut Kuning” (8 Des 2026).",
    "kode": "",
    "usulan_ai": "APPROVED oleh PI bila setuju",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -865,7 +953,9 @@
    "bukti": "Usulan AI dari peta S1-01.",
    "kode": "",
    "usulan_ai": "PENDING REVIEW — PI memilih",
-   "eksperimen": "cek ukuran domain vs asumsi stasioner"
+   "eksperimen": "cek ukuran domain vs asumsi stasioner",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -880,7 +970,9 @@
    "bukti": "Usulan AI.",
    "kode": "",
    "usulan_ai": "PENDING REVIEW",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   },
   {
    "status": "PENDING REVIEW",
@@ -894,7 +986,9 @@
    "bukti": "PI mengusulkan kasus Selat Singapura (27 Okt 2026).",
    "kode": "",
    "usulan_ai": "(riwayat)",
-   "eksperimen": ""
+   "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
   }
  ],
  "asal": {

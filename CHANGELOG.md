@@ -16,6 +16,21 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.9.1] — 2026-12-08
+
+### Ditambahkan
+- Tab **Dokumen**: semua dokumen Markdown repo dibaca langsung di halaman (rumus, tabel, dan diagram ikut dirender).
+  Isinya brief Phase 0 (`BRIEF_PHASE0.md`, teks asli dari PI), sembilan deliverable Phase 0, serta ALUR, BATASAN, PENELITIAN, CHANGELOG, dan README.
+  Tautan langsung: `index.html#doc=NAMA`. Sumber: `audit/docs_html.py`.
+- **Tinjauan PI pertama** dicatat di `audit/register.py` (`REVIEW_PI`) dan tampil di register serta tab Dashboard Riset (kolom *Catatan PI*, saringan *antrian PI*):
+  - antrian 1: DR-11 dan DR-41 → **REQUIRES EXPERIMENT**, diuji dengan buoy KMA (F1b) dan validasi silang antar misi satelit (F1d);
+  - antrian 2: DR-33 (cek kasus SWAN gagal/konvergensi), setelah antrian 1 selesai;
+  - antrian 3: DR-13, DR-14 (bentuk kalibrasi); antrian 4: DR-27, DR-29 (syarat batas spektral); antrian 5: DR-24 (jumlah kasus M).
+  - Antrian 2–5 tetap PENDING REVIEW sampai giliran.
+
+### Diperbaiki
+- Log pengembangan di tab Alur & Log menampilkan sisa blok kode contoh format; blok kode kini dilewati.
+
 ## [0.9.0] — 2026-12-08
 
 ### Ditambahkan
