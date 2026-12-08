@@ -17,6 +17,8 @@ Perkiraan band hanya indikasi dari teks pendek, bukan skor resmi.
 | Ejaan | missleading → **misleading** | E-01 |
 | Klaim terlalu pasti (kurang *hedging*) | the method tells us that something is wrong → this **may indicate** that … | E-01 (✓ sudah dipakai di E-02) |
 | Gaya lisan di teks akademik | `..`, *And of course* → titik tunggal; **Moreover,** / **Clearly,** | E-01 |
+| Kata benda majemuk dengan angka | *30 years data* → **30 years of data** / **a 30-year record** | E-03 |
+| Kolokasi data vs wahana | *altimetry satellites* (wahananya) → **satellite altimetry** (datanya/metodenya) | E-03 |
 
 ---
 
@@ -88,3 +90,38 @@ Perkiraan band hanya indikasi dari teks pendek, bukan skor resmi.
 
 **Catatan pola:** dua kesalahan di E-02 sama persis dengan dua kesalahan di E-01. Itulah dua target utama minggu ini:
 (1) subjek tunggal → kata kerja **+s**; (2) pasif → **was/were + V3**.
+
+---
+
+## E-03 · 2026-12-09 · Data buoy domain A hanya ±3 tahun
+
+**Pertanyaan:** *Why is it a problem that domain A has only about three years of buoy data, while the model is meant to represent a 30-year wave climate?*
+
+**Jawaban PI:**
+> The data is actually not sufficient to validate all 30 years data. And it may not capture extreme value in the past. So we need to see the alternative, such as altimetry satellites.
+
+### Sains
+- ✓ Dua inti sudah benar: 3 tahun tidak mewakili 30 tahun, dan kejadian ekstrem dari tahun-tahun lain bisa terlewat.
+- ↻ **Nuansa penting:** validasi tidak harus mencakup 30 tahun.
+  - Yang penting: apakah periode validasi **mencakup rentang kondisi** yang dihadapi model, yaitu musim dingin, topan, dan arah-arah datang utama.
+  - Bila 2023–2026 berisi beberapa badai besar, 3 tahun bisa cukup untuk menguji *metode*. Yang tidak teruji adalah **variasi antartahun** (*inter-annual variability*).
+  - Ini bisa diukur: bandingkan sebaran Hs ERA5 2023–2026 dengan sebaran 30 tahunnya di titik buoy (*representativeness check*).
+- ↻ **Altimeter sebagai alternatif: ide bagus, dengan tiga syarat.**
+  1. Altimeter sudah dipakai untuk **kalibrasi**. Supaya tetap independen, wajib dipisah per misi (F1d, *leave-one-mission-out*); ini temuan T-12.
+  2. Altimeter hanya mengukur Hs (dan angin), tidak mengukur Tp atau arah.
+  3. Altimeter jarang lewat di satu titik (±10 hari sekali) dan lemah di dekat pantai (< 5–10 km).
+- ➕ Alternatif lain yang terlewat: **2200102 di domain C punya 19 tahun data**. Desain kita boleh memanfaatkan rekaman panjang itu.
+
+### Bahasa
+- ✓ **Tidak ada kesalahan +s atau was/were kali ini.** Dua target minggu ini terjaga. Kalimat pasif memang tidak dipakai, jadi belum teruji.
+- ✓ *may not capture*: hedging dipakai lagi.
+- ✗ *all 30 years data* → **the full 30-year record** / **all 30 years of data**.
+- ✗ *extreme value* → **extreme values** / **extreme events** (bisa dihitung, jadi jamak).
+- ✗ *see the alternative* → **consider alternatives** (*see* terlalu lisan; ada lebih dari satu alternatif).
+- ✗ *altimetry satellites* → **satellite altimetry** (yang dipakai adalah datanya, bukan satelitnya).
+- ↻ Kalimat diawali *And* / *So* terasa lisan → **Moreover,** / **Therefore,**.
+
+**Perkiraan:** TR 6 · CC 6 · LR 6 · GRA 6.5 (kalimat pendek dan benar, tetapi variasinya masih sedikit).
+
+**Versi band 7+:**
+> Three years of buoy data are not sufficient to validate the full 30-year record, and this period may not include the extreme events that occurred earlier. Therefore, we should first check whether 2023–2026 is representative of the long-term wave climate, and consider alternatives such as satellite altimetry or the 19-year record at buoy 2200102. If altimetry is used, however, it must be separated from the missions used for calibration; otherwise the validation would no longer be independent.
