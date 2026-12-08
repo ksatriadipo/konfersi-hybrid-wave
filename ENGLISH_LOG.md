@@ -11,14 +11,16 @@ Perkiraan band hanya indikasi dari teks pendek, bukan skor resmi.
 
 | Pola | Contoh salah → benar | Muncul di |
 |---|---|---|
-| Subject–verb agreement (orang ketiga tunggal) | the method *tell* → the method **tells** · it *give* → it **gives** · computation *duplicate* → **duplicates** | E-01, E-02 |
+| Subject–verb agreement (orang ketiga tunggal) | the method *tell* → the method **tells** · it *give* → it **gives** · computation *duplicate* → **duplicates** · ERA5 *overestimate* → **overestimates** | E-01, E-02, E-04 |
 | Kata kerja "to be" hilang | something wrong with → something **is** wrong with | E-01 |
 | Pasif tidak lengkap | processes that applied → processes that **were** applied · what already calculated → what **was** already calculated | E-01, E-02 |
 | Ejaan | missleading → **misleading** | E-01 |
 | Klaim terlalu pasti (kurang *hedging*) | the method tells us that something is wrong → this **may indicate** that … | E-01 (✓ sudah dipakai di E-02) |
 | Gaya lisan di teks akademik | `..`, *And of course* → titik tunggal; **Moreover,** / **Clearly,** | E-01 |
-| Kata benda majemuk dengan angka | *30 years data* → **30 years of data** / **a 30-year record** | E-03 |
+| Kata benda majemuk dengan angka | *30 years data* → **30 years of data** / **a 30-year record** · *30 years wave climate* → **the 30-year wave climate** | E-03, E-04 |
 | Kolokasi data vs wahana | *altimetry satellites* (wahananya) → **satellite altimetry** (datanya/metodenya) | E-03 |
+| Pasif negatif | *events dont recorded* → events **were not** recorded | E-04 |
+| Kalimat tanpa subjek setelah *Based on…* | *Based on …, shows that* → **A comparison of … shows that** | E-04 |
 
 ---
 
@@ -125,3 +127,33 @@ Perkiraan band hanya indikasi dari teks pendek, bukan skor resmi.
 
 **Versi band 7+:**
 > Three years of buoy data are not sufficient to validate the full 30-year record, and this period may not include the extreme events that occurred earlier. Therefore, we should first check whether 2023–2026 is representative of the long-term wave climate, and consider alternatives such as satellite altimetry or the 19-year record at buoy 2200102. If altimetry is used, however, it must be separated from the missions used for calibration; otherwise the validation would no longer be independent.
+
+---
+
+## E-04 · 2026-12-09 · Membaca gambar F1b-02 (Pungdo)
+
+**Pertanyaan:** *What does it mean that the teal curve lies below the grey curve at high Hs values?*
+
+**Jawaban PI:**
+> Based on 30 years wave climate model from ERA5 and compared to buoy data at Pungdo shows that the ERA5 model overestimate the actual conditions in Pungdo water. the timeseries wave data was recorded in that location, however the extreme events dont recorded at that height. the maximum exceedence probability is around 1.2 m.
+
+### Sains
+- ✗ **Salah baca gambar.** Ini kesalahan wajar karena label gambarnya kurang jelas; label sudah diperbaiki.
+  - **Kedua kurva adalah ERA5**, bukan buoy. Abu-abu = ERA5 seluruh 1995–2024. Hijau = ERA5 hanya pada jam-jam ketika buoy punya data.
+  - Jadi gambar ini **tidak** membandingkan ERA5 dengan buoy, dan tidak bisa menyimpulkan ERA5 *overestimate*. Perbandingan ERA5 dengan buoy adalah langkah berikutnya (validasi).
+- ✓ **Bagian yang benar:** "extreme events were not recorded". Selama periode buoy di Pungdo **tidak terjadi** kejadian setinggi yang ada di iklim 30 tahun. Kurva hijau di bawah abu-abu = periode itu **lebih tenang**.
+- ✗ *Exceedance probability* adalah **peluang** (sumbu-y, tanpa satuan), bukan tinggi.
+  - Cara membacanya: "pada peluang terlampaui 1 % (P99), Hs = 1,23 m untuk iklim, tetapi 1,08 m untuk periode buoy".
+
+### Bahasa
+- ✓ **Pasif pertama dipakai dengan benar:** *was recorded*. ✓ *however* untuk kontras.
+- ✗ *Based on …, … shows that* → kalimat tanpa subjek. Ganti: **A comparison of … shows that …**.
+- ✗ *30 years wave climate* → **the 30-year wave climate** (pola E-03 muncul lagi).
+- ✗ *the ERA5 model overestimate* → **overestimates** (pola +s muncul lagi).
+- ✗ *the extreme events dont recorded* → **extreme events were not recorded** (pasif negatif = *were not* + V3).
+- ✗ Kalimat diawali huruf kecil (*the timeseries…*); *in that location* → **at that location**; *exceedence* → **exceedance**.
+
+**Perkiraan:** TR 5.5 (salah tafsir gambar) · CC 6 · LR 6 · GRA 6.
+
+**Versi band 7+:**
+> Both curves are derived from ERA5, so the figure does not compare the model with the buoy. Instead, it shows that the hours for which buoy data are available were calmer than the 30-year climate: at the 1% exceedance level, Hs was 1.08 m during the buoy period, compared with 1.23 m over 1995–2024. In other words, no extreme events comparable to those in the long-term record were captured by the buoy, so its data cannot be used to assess the model under storm conditions.

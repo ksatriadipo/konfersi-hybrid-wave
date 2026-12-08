@@ -92,8 +92,8 @@ def gambar(path, res):
     fig, axs = plt.subplots(1, n, figsize=(2.3 * n + 1, 3.6), sharey=True)
     for ax, r in zip(np.atleast_1d(axs), res):
         a, b = (np.array(x) for x in r["_ecdf"])
-        ax.plot(a, 1 - np.linspace(0, 1, a.size, endpoint=False), color="#9ca3af", lw=2, label="Iklim 1995–2024")
-        ax.plot(b, 1 - np.linspace(0, 1, b.size, endpoint=False), color="#0e7c86", lw=2, label="Jam berdata buoy")
+        ax.plot(a, 1 - np.linspace(0, 1, a.size, endpoint=False), color="#9ca3af", lw=2, label="ERA5, seluruh 1995–2024")
+        ax.plot(b, 1 - np.linspace(0, 1, b.size, endpoint=False), color="#0e7c86", lw=2, label="ERA5, hanya jam saat buoy berdata")
         ax.set_yscale("log"); ax.set_ylim(1e-3, 1); ax.set_xlim(0, max(a.max(), b.max()) * 1.05)
         ax.axvline(r["iklim"]["p99"], color="#c2410c", lw=0.8, ls="--")
         ax.set_title(f"{r['kode']} · {r['domain']}\n{r['nama']}", fontsize=8.5)
@@ -104,7 +104,7 @@ def gambar(path, res):
     axs[0].set_ylabel("Peluang terlampaui", fontsize=8)
     axs[0].legend(fontsize=6.8, loc="lower left")
     fig.suptitle("Apakah periode data buoy mewakili iklim gelombang 30 tahun? (ERA5 di titik buoy)", fontsize=11, fontweight="bold", x=0.01, ha="left")
-    fig.text(0.01, 0.01, "Kurva = peluang Hs ERA5 terlampaui. Garis putus = P99 iklim. Badai = kejadian Hs > P99 iklim, dipisah ≥ 48 jam. "
+    fig.text(0.01, 0.01, "KEDUA kurva adalah ERA5 (bukan data buoy): abu-abu = seluruh 1995–2024, hijau = hanya jam ketika buoy punya data; hijau di bawah abu-abu = periode buoy lebih tenang. Garis putus = P99 iklim. Badai = kejadian Hs > P99 iklim, dipisah ≥ 48 jam. "
              f"Sumber: ERA5 (Hersbach dkk. 2020), dataset timeseries CDS, titik grid terdekat. Dibuat {peta.HARI_INI} oleh riset/representatif.py.",
              fontsize=6.5, color="#444", wrap=True)
     fig.tight_layout(rect=(0, 0.06, 1, 0.92)); fig.savefig(path, dpi=150); plt.close(fig)

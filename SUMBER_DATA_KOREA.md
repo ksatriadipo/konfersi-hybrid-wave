@@ -29,7 +29,22 @@ Diambil dari atribut `coriolis_platform_code` di berkas CMEMS.
 | 2200298 | Hongdo (홍도) | 22298 (nomor sejak 24 Feb 2020) | C, tepi barat |
 | 2200297 | Gageodo (가거도) | 22297 (nomor sejak 24 Feb 2020) | C, tepi barat daya |
 
-## Yang perlu dilakukan PI
+## Pembaruan 2026-12-09: akses tidak semudah dugaan
+
+PI mengecek langsung: pendaftaran data.kma.go.kr **tidak terbuka begitu saja**. Sifatnya keanggotaan dan kemungkinan butuh
+afiliasi institusi. Kesimpulan "gratis, cukup login" di atas berasal dari teks halaman portal yang dibaca AI dan **tidak cukup**:
+syarat keanggotaan belum diverifikasi.
+
+Pilihan yang tersedia. Belum diputuskan; ini keputusan PI.
+
+| Pilihan | Untung | Rugi |
+|---|---|---|
+| a. Kolaborasi/afiliasi dengan institusi Korea (mis. peneliti KMA, KIOST, universitas) | Data 1996–kini, plus pengetahuan lokal tentang mutu data | Butuh waktu dan kontak |
+| b. Coba kunci API data.go.kr | Bisa otomatis | Pendaftarannya mungkin juga butuh verifikasi identitas Korea (belum dicek) |
+| c. Lanjut dengan CMEMS saja (2023–2026) + 2200102 (17 tahun) + altimeter terpisah per misi untuk ekstrem | Bisa dimulai sekarang | Domain A tidak teruji pada badai besar (lihat F1b-02); harus ditulis sebagai keterbatasan |
+| d. Cari data buoy Korea yang sudah dipublikasikan (lampiran paper, arsip NOAA NCEI) | Tanpa akun | Cakupan belum diketahui; perlu penelusuran |
+
+## Yang perlu dilakukan PI (bila pilihan a/b)
 
 Langkah ini butuh akun atas nama PI. AI tidak membuat akun dan tidak menyimpan kredensial di repo.
 
