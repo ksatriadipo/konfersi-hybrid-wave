@@ -16,6 +16,17 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.10.0] — 2026-12-09
+
+### Diubah
+- **Tata letak halaman dirombak** atas permintaan PI (tampilan sebelumnya berantakan):
+  - 11 tab dalam satu baris yang terpotong diganti **sidebar navigasi berkelompok**: Riset aktif (Dashboard, Alur & log, Penelitian, Dokumen), Belajar (Teori, Metode), Literatur. Di HP sidebar menjadi menu laci (☰).
+  - App bar tetap di atas dengan nama tab aktif; halaman pertama kini Dashboard riset.
+  - Judul halaman seragam di semua tab (tanpa kotak); konten tidak lagi menempel ke menu (padding `main` sebelumnya tertimpa `.wrap`).
+- **Dashboard riset** disusun ulang menurut hierarki: angka utama (keputusan disetujui PI) dengan bar komposisi status → tiga ringkasan → antrian tinjauan PI bertahap → kartu komponen K1–K9 (kemajuan tinjauan, hitungan, lokasi kode dilipat) → register keputusan dengan pencarian, saringan komponen/status/asal, dan rincian yang bisa dibuka per baris. Status selalu memakai ikon + label, bukan warna saja. Tautan langsung ke satu keputusan: `#dr=DR-11`.
+- **Dokumen**: dua panel (daftar dokumen di kiri, isi di kanan); di HP daftar menjadi menu pilihan. Dokumen pertama langsung terbuka (sebelumnya tertahan "Memuat…").
+- Tab Penelitian: domain A dan C ditampilkan beserta perannya.
+
 ## [0.9.2] — 2026-12-08
 
 ### Metode

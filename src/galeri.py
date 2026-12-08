@@ -14,7 +14,7 @@ def section(root: Path) -> str:
     cfg = json.loads((root / "riset" / "lokasi.json").read_text(encoding="utf-8"))
     mf = root / "riset" / "gambar" / "manifest.json"
     items = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else []
-    dom = "".join(f"<li><b>Kandidat {e(d['id'])} · {e(d['nama'])}</b> ({d['bbox'][0]}–{d['bbox'][2]}°BT, {d['bbox'][1]}–{d['bbox'][3]}°LU): {e(d['catatan'])}</li>"
+    dom = "".join(f"<li><b>{'Domain' if d.get('peran') else 'Kandidat'} {e(d['id'])} · {e(d['nama'])}</b>{(' — <i>' + e(d['peran']) + '</i>') if d.get('peran') else ''} ({d['bbox'][0]}–{d['bbox'][2]}°BT, {d['bbox'][1]}–{d['bbox'][3]}°LU): {e(d['catatan'])}</li>"
                   for d in cfg["kandidat_domain"])
     out = [f'''<div class="card pad mhero">
     <div class="eyebrow">Penelitian aktif</div>

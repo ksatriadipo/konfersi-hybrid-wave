@@ -29,30 +29,54 @@ GRUP = [
         ("README", "README"),
     ]),
 ]
-docs, nav = {}, []
+docs, nav, sel = {}, [], []
 for g, items in GRUP:
-    nav.append('<div class="p0g">' + g + '</div><div class="chips">')
+    nav.append(f'<div class="p0g">{g}</div>')
+    sel.append(f'<optgroup label="{g}">')
     for k, lab in items:
         f = R / f"{k}.md"
         if not f.exists():
             continue
         docs[k] = f.read_text(encoding="utf-8")
-        nav.append(f'<button class="chip" data-doc="{k}" aria-pressed="false" title="{k}.md">{lab}</button>')
-    nav.append('</div>')
+        nav.append(f'<button class="p0i" data-doc="{k}" aria-current="false"><span>{lab}</span><small>{k}.md</small></button>')
+        sel.append(f'<option value="{k}">{lab}</option>')
+    sel.append('</optgroup>')
 
 blob = json.dumps(docs, ensure_ascii=False).replace("</", "<\\/")
-H = """<div class="card pad mhero"><div class="eyebrow">Dokumen riset</div><h2>Dokumen</h2>
-<p class="lead" style="margin-bottom:0">Semua dokumen Markdown repo, termasuk brief dan deliverable Research Phase 0, bisa dibaca langsung di sini.
-Rumus dan diagram ikut dirender. Tautan antardokumen terbuka di halaman ini. Bagikan satu dokumen dengan alamat <code>#doc=NAMA</code>.</p></div>
-<div class="card pad p0nav">""" + "".join(nav) + """</div>
-<div class="card pad"><div class="p0head"><b id="p0name"></b><a id="p0gh" target="_blank" rel="noopener">buka di GitHub ↗</a></div>
-<article class="p0doc" id="p0doc"><p>Memuat…</p></article></div>
+H = """<div class="mhero"><div class="eyebrow">Dokumen riset</div><h2>Dokumen</h2>
+<p class="lead">Brief dan deliverable Research Phase 0 serta dokumen pengembangan, dibaca langsung di sini lengkap dengan rumus dan diagram.
+Tautan antardokumen terbuka di halaman ini. Bagikan satu dokumen dengan alamat <code>#doc=NAMA</code>.</p></div>
+<div class="p0wrap">
+<aside class="card p0nav" aria-label="Daftar dokumen">""" + "".join(nav) + """</aside>
+<div class="p0main">
+<label class="p0sel"><span>Dokumen</span><select id="p0sel">""" + "".join(sel) + """</select></label>
+<div class="card p0read"><div class="p0head"><div><b id="p0title"></b><code id="p0name"></code></div>
+<a id="p0gh" class="btn" target="_blank" rel="noopener">Buka di GitHub ↗</a></div>
+<article class="p0doc" id="p0doc"><p class="p0wait">Memuat dokumen…</p></article></div>
+</div></div>
 <script type="application/json" id="p0data">""" + blob + """</script>
 <style>
-.p0g{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:4px 0 6px}
-.p0head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:8px}
-.p0head b{font-family:ui-monospace,monospace;font-size:13px;color:var(--muted)} .p0head a{font-size:13px}
-.p0doc{font-size:15px;line-height:1.65;max-width:980px;overflow-wrap:anywhere}
+.p0wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
+.p0nav{position:sticky;top:calc(var(--appbar) + 16px);max-height:calc(100vh - var(--appbar) - 32px);overflow-y:auto;padding:10px}
+.p0g{font-size:11.5px;font-weight:650;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;padding:10px 8px 4px}
+.p0g:first-child{padding-top:4px}
+.p0i{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:7px 8px;cursor:pointer;color:var(--ink);font:inherit}
+.p0i span{display:block;font-size:14px;line-height:1.3} .p0i small{display:block;font-size:11.5px;color:var(--faint);overflow:hidden;text-overflow:ellipsis}
+.p0i:hover{background:var(--soft)} .p0i[aria-current="true"]{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.p0i[aria-current="true"] span{font-weight:600}
+.p0sel{display:none}
+.p0read{padding:0;scroll-margin-top:calc(var(--appbar) + 12px)}
+.p0head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--rule)}
+.p0head b{display:block;font-size:15px} .p0head code{font-size:12px;color:var(--faint)}
+.p0head .btn{font-size:13px;text-decoration:none}
+.p0doc{font-size:15px;line-height:1.7;padding:8px 28px 28px;overflow-wrap:anywhere}
+.p0doc>:first-child{margin-top:12px}
+.p0wait{color:var(--muted)}
+@media (max-width:1100px){
+  .p0wrap{grid-template-columns:minmax(0,1fr)} .p0nav{display:none}
+  .p0sel{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;font-size:12.5px;color:var(--muted)} .p0sel select{width:100%;font-size:15px}
+}
+@media (max-width:600px){.p0doc{padding:4px 16px 20px;font-size:14.5px}.p0head{padding:12px 16px}}
 .p0doc h1{font-size:24px;margin:.4em 0 .6em} .p0doc h2{font-size:20px;margin:1.6em 0 .5em;border-bottom:1px solid var(--rule);padding-bottom:4px}
 .p0doc h3{font-size:17px;margin:1.3em 0 .4em} .p0doc h4{font-size:15px;margin:1.1em 0 .3em}
 .p0doc .tw{overflow-x:auto;margin:10px 0} .p0doc table{border-collapse:collapse;font-size:13.5px;min-width:60%}
@@ -67,7 +91,7 @@ Rumus dan diagram ikut dirender. Tautan antardokumen terbuka di halaman ini. Bag
 (function () {
   const D = JSON.parse(document.getElementById('p0data').textContent);
   const art = document.getElementById('p0doc'), GH = 'https://github.com/ksatriadipo/konfersi-hybrid-wave/blob/main/';
-  const chips = document.querySelectorAll('.p0nav .chip');
+  const items = document.querySelectorAll('.p0nav .p0i'), sel = document.getElementById('p0sel');
   let cur = null, libs = null;
   function load(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   function ready() {
@@ -105,10 +129,14 @@ Rumus dan diagram ikut dirender. Tautan antardokumen terbuka di halaman ini. Bag
   }
   function open(k, anchor) {
     if (!D[k]) k = 'BRIEF_PHASE0';
-    chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.doc === k));
+    items.forEach(c => c.setAttribute('aria-current', c.dataset.doc === k));
+    const it = [...items].find(c => c.dataset.doc === k);
+    document.getElementById('p0title').textContent = it ? it.querySelector('span').textContent : k;
     document.getElementById('p0name').textContent = k + '.md';
+    sel.value = k;
     document.getElementById('p0gh').href = GH + k + '.md';
     if (cur === k && !anchor) return;
+    const first = cur === null;
     cur = k;
     ready().then(() => {
       art.innerHTML = render(D[k]);
@@ -123,10 +151,11 @@ Rumus dan diagram ikut dirender. Tautan antardokumen terbuka di halaman ini. Bag
       });
       mermaidRun();
       const el = anchor && (document.getElementById(anchor) || document.getElementById(anchor.toLowerCase()));
-      requestAnimationFrame(() => (el || art.parentNode).scrollIntoView());
+      if (el || !first) requestAnimationFrame(() => (el || art.parentNode).scrollIntoView());
     }).catch(() => { art.innerHTML = '<pre></pre>'; art.firstChild.textContent = D[k]; });
   }
-  chips.forEach(c => c.onclick = () => { location.hash = 'doc=' + c.dataset.doc; });
+  items.forEach(c => c.onclick = () => { location.hash = 'doc=' + c.dataset.doc; });
+  sel.onchange = () => { location.hash = 'doc=' + sel.value; };
   function fromHash() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (!h.startsWith('doc=')) return;
@@ -134,10 +163,13 @@ Rumus dan diagram ikut dirender. Tautan antardokumen terbuka di halaman ini. Bag
     showTab('dokumen'); open(k, anchor);
   }
   window.addEventListener('hashchange', fromHash);
-  fromHash();
-  // buka dokumen pertama saat tab dibuka tanpa hash
-  const tabBtn = document.querySelector('nav.tabs [data-t="dokumen"]');
-  if (tabBtn) tabBtn.addEventListener('click', () => { if (!cur) open('BRIEF_PHASE0'); });
+  // buka brief saat tab tampil tanpa dokumen terpilih (lewat menu, hash, atau tab terakhir yang tersimpan)
+  document.addEventListener('DOMContentLoaded', () => {
+    fromHash();
+    const sec = document.getElementById('dokumen');
+    const check = () => { if (!cur && sec.classList.contains('on')) open('BRIEF_PHASE0'); };
+    new MutationObserver(check).observe(sec, { attributes: true, attributeFilter: ['class'] }); check();
+  });
 })();
 </script>"""
 (R / "src" / "docs_section.html").write_text(H, encoding="utf-8", newline="\n")
