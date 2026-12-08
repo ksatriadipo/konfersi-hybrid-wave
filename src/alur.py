@@ -176,7 +176,7 @@ INTERVENSI = [
 ]
 
 STATUS = {  # label, gaya mermaid
-    "rencana": ("rencana", "fill:#f3f4f6,stroke:#9ca3af,stroke-dasharray:5 4,color:#374151"),
+    "rencana": ("usulan AI · PENDING REVIEW", "fill:#f3f4f6,stroke:#9ca3af,stroke-dasharray:5 4,color:#374151"),
     "berjalan": ("berjalan", "fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a"),
     "berhasil": ("berhasil", "fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d"),
     "gagal": ("gagal", "fill:#fee2e2,stroke:#dc2626,stroke-dasharray:3 3,color:#7f1d1d"),

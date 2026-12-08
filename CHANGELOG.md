@@ -16,6 +16,25 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.9.0] — 2026-12-08
+
+### Ditambahkan
+- **Research Phase 0: audit metodologi dan alih pengetahuan.** Model dibekukan sebagai *exploratory prototype*:
+  - tag `v0.1-exploratory-prototype` di repo hybrid-wave (commit `0043330`) dan `phase0-start` di repo ini;
+  - arsip backend + SHA-256 di folder UI Simulation.
+- Dokumen Phase 0: `MODEL_ARCHITECTURE.md`, `METHODOLOGY_AUDIT.md` (temuan T-01–T-22), `MATHEMATICAL_FOUNDATION.md` (MF-1–MF-24),
+  `WORKED_CALCULATIONS.md` (16 kalkulasi manual vs kode), `METHODOLOGICAL_DECISION_REGISTER.md` (DR-01–DR-47),
+  `LITERATURE_MATRIX.md`, `RESEARCH_GAP_CANDIDATES.md`, `AI_CONTRIBUTION_LOG.md`, `RESEARCH_PROGRESS_DASHBOARD.md`.
+- Tab **Dashboard Riset**: status komponen, pemahaman PI, verifikasi, dan 47 keputusan dengan saringan per asal.
+- Skrip `audit/worked.py`, `audit/register.py`, `audit/dashboard_html.py`.
+
+### Diperbaiki
+- Tab Metode: atribusi kolokasi ke "Campos, Lodise, Ribal & Young" terlalu luas. Kini menyebut skema tiap naskah dan menandai pilihan AI (DR-12).
+- Status intervensi "rencana" diganti "usulan AI · PENDING REVIEW", karena belum ada yang disetujui PI.
+
+### Metode
+- Tidak ada perubahan metode, parameter, atau hasil. Semua 47 keputusan berstatus PENDING REVIEW.
+
 ## [0.8.0] — 2026-12-08
 
 ### Metode

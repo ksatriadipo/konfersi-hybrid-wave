@@ -277,7 +277,7 @@
     <h4>Dari mana metode ini?</h4>
     <table class="sym">
       <tr><td>Data altimeter</td><td>Arsip IMOS multi-misi 1985–kini yang sudah dikalibrasi terhadap buoy (Ribal &amp; Young, 2019). Dipakai kolom Hs Ku-band (Ka untuk SARAL) dan U10 terkalibrasi.</td></tr>
-      <tr><td>Kolokasi</td><td>Rata-rata per lintasan dalam radius tertentu dan ±30 menit dari jam model, praktik umum di Campos dkk. (2022), Lodise dkk. (2024), dan Ribal &amp; Young (2019). Angka persisnya (50 km untuk Hs, 25 km untuk angin, minimal 5 titik, bobot linear jarak, ≥ 20 km dari pantai) adalah pilihan desain Konfersi.</td></tr>
+      <tr><td>Kolokasi</td><td>Memasangkan model dan satelit dalam jendela ruang–waktu adalah langkah standar. Campos dkk. (2022) memakai jendela 25 km / 0,5 jam dengan bobot Gaussian; Lodise dkk. (2024) memakai data IMOS ber-flag QC 1–2 dan membuang Hs &lt; 1 m. Rata-rata per lintasan, radius 50 km (Hs) / 25 km (angin), minimal 5 titik, bobot linear jarak, dan ≥ 20 km dari pantai adalah <b>pilihan AI</b> yang belum ditinjau PI (DR-12, PENDING REVIEW; koreksi atribusi audit Phase 0).</td></tr>
       <tr><td>Pemetaan kuantil linear</td><td>Regresi linear antara kuantil model dan kuantil observasi P1–P99: Campos dkk. (2022) untuk angin ERA5. Konfersi menerapkannya juga ke Hs. Koreksi model gelombang dengan regresi terhadap altimeter sudah lama dipakai (Cavaleri &amp; Sclavo, 2006), begitu pula koreksi berbasis kuantil untuk reanalisis (Caires &amp; Sterl, 2005).</td></tr>
       <tr><td>Bergantung arah</td><td>Mínguez dkk. (2011): koreksi reanalisis gelombang yang parameternya berubah menurut arah datang. Konfersi menyederhanakannya menjadi 4 sektor bertangga dengan cadangan global.</td></tr>
       <tr><td>Kalibrasi sebelum downscaling</td><td>Urutan yang sama dipakai Camus dkk. (2013) untuk DOW: reanalisis dikalibrasi dulu, baru diturunkan ke pantai.</td></tr>
@@ -735,6 +735,11 @@
   <div class="card pad changelog">
     <!--CHANGELOG-->
   </div>
+</section>
+
+<!-- ================================================================ DASHBOARD RISET -->
+<section class="tab" id="dashboard">
+  <!--DASHBOARD-->
 </section>
 
 <!-- ================================================================ PENELITIAN -->

@@ -5,6 +5,34 @@ apa yang berubah, kenapa, dan berkas yang tersentuh
  ```
 </li></ul>
 <p>Bagian <b>Metode</b> dipakai untuk perubahan algoritma downscaling. Perubahan seperti itu juga wajib diterapkan di <code>backend/</code> dan di paket <code>swan_hybrid</code> (repo <code>hybrid-wave</code>), lalu dicatat di sini dengan nomor commit kedua repo.</p>
+<h3>[0.9.0] — 2026-12-08</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+<b>Research Phase 0: audit metodologi dan alih pengetahuan.</b> Model dibekukan sebagai *exploratory prototype*:
+<ul><li>
+tag <code>v0.1-exploratory-prototype</code> di repo hybrid-wave (commit <code>0043330</code>) dan <code>phase0-start</code> di repo ini;
+</li><li>
+arsip backend + SHA-256 di folder UI Simulation.
+</li></ul>
+</li><li>
+Dokumen Phase 0: <code>MODEL_ARCHITECTURE.md</code>, <code>METHODOLOGY_AUDIT.md</code> (temuan T-01–T-22), <code>MATHEMATICAL_FOUNDATION.md</code> (MF-1–MF-24),
+ <code>WORKED_CALCULATIONS.md</code> (16 kalkulasi manual vs kode), <code>METHODOLOGICAL_DECISION_REGISTER.md</code> (DR-01–DR-47),
+ <code>LITERATURE_MATRIX.md</code>, <code>RESEARCH_GAP_CANDIDATES.md</code>, <code>AI_CONTRIBUTION_LOG.md</code>, <code>RESEARCH_PROGRESS_DASHBOARD.md</code>.
+</li><li>
+Tab <b>Dashboard Riset</b>: status komponen, pemahaman PI, verifikasi, dan 47 keputusan dengan saringan per asal.
+</li><li>
+Skrip <code>audit/worked.py</code>, <code>audit/register.py</code>, <code>audit/dashboard_html.py</code>.
+</li></ul>
+<h4>Diperbaiki</h4>
+<ul><li>
+Tab Metode: atribusi kolokasi ke &quot;Campos, Lodise, Ribal &amp; Young&quot; terlalu luas. Kini menyebut skema tiap naskah dan menandai pilihan AI (DR-12).
+</li><li>
+Status intervensi &quot;rencana&quot; diganti &quot;usulan AI · PENDING REVIEW&quot;, karena belum ada yang disetujui PI.
+</li></ul>
+<h4>Metode</h4>
+<ul><li>
+Tidak ada perubahan metode, parameter, atau hasil. Semua 47 keputusan berstatus PENDING REVIEW.
+</li></ul>
 <h3>[0.8.0] — 2026-12-08</h3>
 <h4>Metode</h4>
 <ul><li>

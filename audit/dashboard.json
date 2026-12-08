@@ -1,0 +1,907 @@
+{
+ "tag": "v0.1-exploratory-prototype",
+ "komponen": [
+  {
+   "id": "K1",
+   "nama": "Input & grid",
+   "kode": [
+    "pipeline.py L110–128|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L110-L128",
+    "swan_io.py L55–89|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/swan_io.py#L55-L89",
+    "data/bathy.py L230–290|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/data/bathy.py#L230-L290"
+   ],
+   "verifikasi": "W16 ✓ (grid)",
+   "keputusan": [
+    "DR-02",
+    "DR-03",
+    "DR-04",
+    "DR-05",
+    "DR-06",
+    "DR-07",
+    "DR-08",
+    "DR-09"
+   ],
+   "paham_pi": "belum dikonfirmasi",
+   "n_keputusan": 9,
+   "pending": 9,
+   "approved": 0,
+   "eksperimen": 6,
+   "unj": 3,
+   "ai": 7
+  },
+  {
+   "id": "K2",
+   "nama": "Kalibrasi ERA5–altimeter",
+   "kode": [
+    "calib.py L19–99|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/calib.py#L19-L99",
+    "pipeline.py L176–248|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L176-L248"
+   ],
+   "verifikasi": "W01–W04 ✓; literatur: Campos 2022 & Lodise 2024 dibaca penuh (sebagian mendukung)",
+   "keputusan": [
+    "DR-10",
+    "DR-11",
+    "DR-12",
+    "DR-13",
+    "DR-14",
+    "DR-15",
+    "DR-16",
+    "DR-17",
+    "DR-18"
+   ],
+   "paham_pi": "belum dikonfirmasi",
+   "n_keputusan": 9,
+   "pending": 9,
+   "approved": 0,
+   "eksperimen": 5,
+   "unj": 5,
+   "ai": 8
+  },
+  {
+   "id": "K3",
+   "nama": "Matriks fitur & PCA",
+   "kode": [
+    "pipeline.py L262–273|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L262-L273",
+    "hybrid.py L38–50|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L38-L50"
+   ],
+   "verifikasi": "W05 ✓; Camus 2013 dibaca penuh (mendukung)",
+   "keputusan": [
+    "DR-19",
+    "DR-20",
+    "DR-21",
+    "DR-22"
+   ],
+   "paham_pi": "belum dikonfirmasi",
+   "n_keputusan": 4,
+   "pending": 4,
+   "approved": 0,
+   "eksperimen": 2,
+   "unj": 0,
+   "ai": 3
+  },
+  {
+   "id": "K4",
+   "nama": "Seleksi MDA & kasus uji",
+   "kode": [
+    "hybrid.py L54–66|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L54-L66",
+    "pipeline.py L276–290|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L276-L290"
+   ],
+   "verifikasi": "W06 ✓; Camus 2013 (mendukung MDA, M = 500)",
+   "keputusan": [
+    "DR-23",
+    "DR-24",
+    "DR-25"
+   ],
+   "paham_pi": "belum dikonfirmasi",
+   "n_keputusan": 3,
+   "pending": 3,
+   "approved": 0,
+   "eksperimen": 1,
+   "unj": 1,
+   "ai": 2
+  },
+  {
+   "id": "K5",
+   "nama": "Propagasi SWAN stasioner",
+   "kode": [
+    "pipeline.py L356–424|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L356-L424",
+    "swan_io.py L136–189|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/swan_io.py#L136-L189"
+   ],
+   "verifikasi": "W07 ✓, W08 ✓ (rasio 0,90 hanya untuk γ = 3,3)",
+   "keputusan": [
+    "DR-26",
+    "DR-27",
+    "DR-28",
+    "DR-29",
+    "DR-30",
+    "DR-31",
+    "DR-32",
+    "DR-33"
+   ],
+   "paham_pi": "belum dikonfirmasi",
+   "n_keputusan": 8,
+   "pending": 8,
+   "approved": 0,
+   "eksperimen": 5,
+   "unj": 3,
+   "ai": 7
+  },
+  {
+   "id": "K6",
+   "nama": "Rekonstruksi RBF titik",
+   "kode": [
+    "hybrid.py L69–134|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L69-L134",
+    "pipeline.py L426–483|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L426-L483"
+   ],
+   "verifikasi": "W09 ✓, W10 ✓ (Rippa eksak), W11 ✓",
+   "keputusan": [
+    "DR-34",
+    "DR-35",
+    "DR-36",
+    "DR-37"
+   ],
+   "paham_pi": "belum dikonfirmasi",
+   "n_keputusan": 4,
+   "pending": 4,
+   "approved": 0,
+   "eksperimen": 1,
+   "unj": 0,
+   "ai": 2
+  },
+  {
+   "id": "K7",
+   "nama": "RBF 2D, koefisien transfer & statistik",
+   "kode": [
+    "pipeline.py L520–627|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L520-L627"
+   ],
+   "verifikasi": "W12 ✗ (kuantil atas terpotong — perilaku kode)",
+   "keputusan": [
+    "DR-38",
+    "DR-39"
+   ],
+   "paham_pi": "belum dikonfirmasi",
+   "n_keputusan": 2,
+   "pending": 2,
+   "approved": 0,
+   "eksperimen": 1,
+   "unj": 1,
+   "ai": 2
+  },
+  {
+   "id": "K8",
+   "nama": "Validasi",
+   "kode": [
+    "pipeline.py L465–483|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L465-L483",
+    "altval.py L32–92|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/altval.py#L32-L92",
+    "valstats.py L18–93|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/valstats.py#L18-L93",
+    "report.py L15–60|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/report.py#L15-L60"
+   ],
+   "verifikasi": "W13 ✓, W14 ✗ (dua definisi SI), W15 ✓",
+   "keputusan": [
+    "DR-40",
+    "DR-41",
+    "DR-42",
+    "DR-43"
+   ],
+   "paham_pi": "belum dikonfirmasi",
+   "n_keputusan": 4,
+   "pending": 4,
+   "approved": 0,
+   "eksperimen": 1,
+   "unj": 1,
+   "ai": 4
+  },
+  {
+   "id": "K9",
+   "nama": "Lokasi & desain studi",
+   "kode": [],
+   "verifikasi": "peta S1-01–S1-03 (tab Penelitian)",
+   "keputusan": [
+    "DR-44",
+    "DR-45",
+    "DR-46",
+    "DR-47"
+   ],
+   "paham_pi": "belum dikonfirmasi",
+   "n_keputusan": 4,
+   "pending": 4,
+   "approved": 0,
+   "eksperimen": 1,
+   "unj": 1,
+   "ai": 2
+  }
+ ],
+ "keputusan": [
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-01",
+   "komp": "K1",
+   "judul": "Pendekatan downscaling hibrida MDA + SWAN + RBF",
+   "nilai": "Kerangka Camus dkk. (2011b, 2013)",
+   "asal": [
+    "C13",
+    "PI"
+   ],
+   "bukti": "PI: “pakai yang metode MDA… buatkan casenya 30 tahun” (27 Okt 2026); Camus 2013 dibaca penuh.",
+   "kode": "pipeline.py L1–11|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L1-L11",
+   "usulan_ai": "APPROVED oleh PI bila setuju (sudah keputusan PI)",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-02",
+   "komp": "K1",
+   "judul": "Sumber forcing gelombang: deret titik ERA5 (CDS timeseries)",
+   "nilai": "swh, mwd, mwp per jam",
+   "asal": [
+    "AI"
+   ],
+   "bukti": "Camus 2013 memakai reanalisis GOW (WW3) terkalibrasi + spektrum berarah di batas. Pilihan ERA5 dari AI karena tersedia global.",
+   "kode": "pipeline.py L38–39|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L38-L39",
+   "usulan_ai": "REVISE: catat versi; uji alternatif (WAVERYS/regional)",
+   "eksperimen": "banding ERA5 vs hindcast regional di Laut Kuning"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-03",
+   "komp": "K1",
+   "judul": "Satu titik ERA5 per sisi laut, digeser keluar 0,25° s.d. 5 kali",
+   "nilai": "seragam sepanjang sisi",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Camus 2013 memakai node tiap 0,5° sepanjang batas (n1 = 9) sehingga variasi spasial batas terwakili. Penyederhanaan oleh AI.",
+   "kode": "pipeline.py L110–128|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L110-L128",
+   "usulan_ai": "REQUIRES EXPERIMENT",
+   "eksperimen": "banding 1 vs 2–3 titik per sisi terhadap buoy"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-04",
+   "komp": "K1",
+   "judul": "Angin seragam dari satu titik ERA5 dekat pusat domain",
+   "nilai": "u10, v10 satu titik",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Camus 2013 memakai 4 node angin NCEP. Penyederhanaan oleh AI.",
+   "kode": "pipeline.py L302–306|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L302-L306",
+   "usulan_ai": "REQUIRES EXPERIMENT",
+   "eksperimen": "beberapa titik angin / EOF medan angin"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-05",
+   "komp": "K1",
+   "judul": "Muka air pasut FES2022 sebagai variabel seleksi dan SET LEVEL SWAN",
+   "nilai": "wl per jam",
+   "asal": [
+    "AI"
+   ],
+   "bukti": "Tidak ada di Camus 2013 (variabel hanya Hs, Tm, θ, W10). Ditambahkan AI; relevan untuk perairan berpasut besar.",
+   "kode": "pipeline.py L254–258|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L254-L258",
+   "usulan_ai": "PENDING REVIEW (masuk akal untuk Laut Kuning)",
+   "eksperimen": "sensitivitas Hs dekat pantai terhadap wl"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-06",
+   "komp": "K1",
+   "judul": "Batimetri gabungan GEBCO → BATNAS → user, transisi linear 1 km",
+   "nilai": "resolusi 6″, blend 1000 m",
+   "asal": [
+    "PI",
+    "AI"
+   ],
+   "bukti": "PI meminta batimetri user dan GEBCO untuk area di luar BATNAS (12 Okt 2026); lebar transisi 1 km dari AI.",
+   "kode": "data/bathy.py L230–290|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/data/bathy.py#L230-L290",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-07",
+   "komp": "K1",
+   "judul": "Garis pantai otomatis BIG / klasifikasi citra Esri (QDA)",
+   "nilai": "auto",
+   "asal": [
+    "AI"
+   ],
+   "bukti": "Fitur platform dari AI; di luar Indonesia (Korea) memakai klasifikasi citra.",
+   "kode": "data/coastline.py L145–258|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/data/coastline.py#L145-L258",
+   "usulan_ai": "REVISE untuk Laut Kuning (dataran pasang surut luas)",
+   "eksperimen": "cek garis pantai vs citra di domain terpilih"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-08",
+   "komp": "K1",
+   "judul": "Grid SWAN 1 km; sisi terbuka bila ≥ 30 % sel tepi > 5 m",
+   "nilai": "dx 1000 m",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Camus 2013: 0,01° × 0,008° (±1 km) + grid bersarang 0,005°. Ambang 30 %/5 m dari AI.",
+   "kode": "swan_io.py L55–76|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/swan_io.py#L55-L76",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": "sensitivitas resolusi 1 km vs 500 m"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-09",
+   "komp": "K1",
+   "judul": "Periode studi 30 tahun (minimum 1 tahun)",
+   "nilai": "1995–2024",
+   "asal": [
+    "PI"
+   ],
+   "bukti": "PI: “buatkan casenya 30 tahun” (27 Okt 2026). Minimum 365 hari dari AI.",
+   "kode": "config.py L40–41|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/config.py#L40-L41",
+   "usulan_ai": "APPROVED oleh PI bila setuju",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-10",
+   "komp": "K2",
+   "judul": "Kalibrasi forcing sebelum seleksi kasus",
+   "nilai": "calibrate → select",
+   "asal": [
+    "C13",
+    "PI"
+   ],
+   "bukti": "Camus 2013 Fig. 1 & §4: kalibrasi reanalisis sebelum seleksi. PI: “Boleh” setelah usulan AI (28 Okt 2026, persetujuan umum tanpa detail).",
+   "kode": "pipeline.py L687–694|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L687-L694",
+   "usulan_ai": "PENDING REVIEW (urutan didukung C13)",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-11",
+   "komp": "K2",
+   "judul": "Data kalibrasi: altimeter IMOS (Ribal & Young 2019)",
+   "nilai": "Hs Ku/Ka terkalibrasi, QC 1–2",
+   "asal": [
+    "LIT",
+    "AI"
+   ],
+   "bukti": "Lodise dkk. 2024 memakai IMOS QC 1–2 (dibaca penuh). Camus 2013 memakai satelit (via Mínguez 2011a).",
+   "kode": "data/imos.py L96–130|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/data/imos.py#L96-L130",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-12",
+   "komp": "K2",
+   "judul": "Kolokasi: per lintasan, R = 50 km (Hs) / 25 km (U10), ±0,5 jam, ≥ 5 titik, bobot linear, ≥ 20 km dari pantai",
+   "nilai": "lihat judul",
+   "asal": [
+    "LIT",
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Campos 2022 (dibaca penuh): 25 km, 0,5 jam, bobot GAUSSIAN di titik grid. Camus 2013: radius 1,5°. Radius 50 km, bobot linear, 20 km pantai = pilihan AI.",
+   "kode": "calib.py L26–51|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/calib.py#L26-L51;pipeline.py L193–198|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L193-L198",
+   "usulan_ai": "REQUIRES EXPERIMENT",
+   "eksperimen": "sensitivitas R (25/50/100 km) dan bobot (linear/Gaussian)"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-13",
+   "komp": "K2",
+   "judul": "Bentuk koreksi: pemetaan kuantil linear P1–P99 (a·x + b)",
+   "nilai": "QM linear",
+   "asal": [
+    "LIT",
+    "AI"
+   ],
+   "bukti": "Campos 2022 (dibaca penuh): QM linear untuk ANGIN ERA5. Penerapan ke Hs = perluasan AI. Camus 2013/Mínguez 2011: bentuk pangkat a(θ)·Hs^b(θ).",
+   "kode": "calib.py L54–60|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/calib.py#L54-L60",
+   "usulan_ai": "REQUIRES EXPERIMENT",
+   "eksperimen": "banding QM linear vs bentuk pangkat Mínguez di Laut Kuning"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-14",
+   "komp": "K2",
+   "judul": "Ketergantungan arah: 4 sektor 90° tetap, min 40 sampel, fallback global, butuh ≥ 3 sektor valid",
+   "nilai": "U/T/S/B",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Camus 2013/Mínguez 2011: parameter kontinu terhadap arah. Breivik dkk. 2009 (dikutip C13) memakai 4 sektor untuk regresi downscaling, bukan kalibrasi. Ambang 40 & 3 dari AI.",
+   "kode": "calib.py L68–99|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/calib.py#L68-L99;pipeline.py L205–207|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L205-L207",
+   "usulan_ai": "REQUIRES EXPERIMENT",
+   "eksperimen": "banding sektor tetap vs kontinu (spline)"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-15",
+   "komp": "K2",
+   "judul": "Kalibrasi angin: QM global, pasangan dari titik batas, diterapkan di titik angin",
+   "nilai": "global",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Tidak ada di Camus 2013. Campos 2022 mengkalibrasi titik demi titik.",
+   "kode": "pipeline.py L214–245|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L214-L245",
+   "usulan_ai": "REVISE: kolokasi di titik angin",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-16",
+   "komp": "K2",
+   "judul": "Uji silang kalibrasi tahun genap → ganjil",
+   "nilai": "split tahun",
+   "asal": [
+    "AI"
+   ],
+   "bukti": "Desain AI; tidak dari literatur yang dibaca.",
+   "kode": "pipeline.py L201–204|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L201-L204",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-17",
+   "komp": "K2",
+   "judul": "Ambang jumlah pasangan: 100 (dengan filter pantai), 60 minimum",
+   "nilai": "60 / 100",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Pilihan AI tanpa rujukan.",
+   "kode": "pipeline.py L194–198|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L194-L198",
+   "usulan_ai": "REQUIRES EXPERIMENT",
+   "eksperimen": "stabilitas a, b vs jumlah pasangan (bootstrap)"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-18",
+   "komp": "K2",
+   "judul": "Hs < 1 m ikut dalam kalibrasi",
+   "nilai": "semua Hs > 0",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Lodise 2024 (dibaca penuh) membuang Hs < 1 m karena derau altimeter. Kode tetap memakainya.",
+   "kode": "data/imos.py L105|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/data/imos.py#L105",
+   "usulan_ai": "REVISE",
+   "eksperimen": "banding kalibrasi dengan/tanpa Hs < 1 m"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-19",
+   "komp": "K3",
+   "judul": "Vektor fitur: per sisi (Hs, Tm, cos θ, sin θ) + u10, v10 + wl",
+   "nilai": "19 variabel (4 sisi)",
+   "asal": [
+    "C13",
+    "AI"
+   ],
+   "bukti": "Camus 2013: Hs, Tm, θx, θy per node + W10x, W10y. Penambahan wl dari AI.",
+   "kode": "pipeline.py L262–273|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L262-L273",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-20",
+   "komp": "K3",
+   "judul": "Standardisasi z-score per kolom",
+   "nilai": "ddof 0",
+   "asal": [
+    "C13"
+   ],
+   "bukti": "Camus 2013 §5.",
+   "kode": "hybrid.py L40–42|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L40-L42",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-21",
+   "komp": "K3",
+   "judul": "Jumlah PC: ≥ 99 % varians",
+   "nilai": "99 %",
+   "asal": [
+    "C13",
+    "AI"
+   ],
+   "bukti": "Camus 2013 memilih d dari kurva galat rekonstruksi per variabel dan berakhir di 99,0 %; kode memakai ambang varians tetap tanpa cek galat rekonstruksi.",
+   "kode": "hybrid.py L44–46|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L44-L46",
+   "usulan_ai": "REVISE: laporkan galat rekonstruksi per variabel",
+   "eksperimen": "kurva galat rekonstruksi vs d"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-22",
+   "komp": "K3",
+   "judul": "Normalisasi min–max PC ke 0–1, dipakai untuk MDA dan RBF",
+   "nilai": "0–1 per PC",
+   "asal": [
+    "C13",
+    "AI"
+   ],
+   "bukti": "Camus 2013 §7: normalisasi 0–1 untuk RBF. Untuk MDA tidak dinyatakan eksplisit. Efek: semua PC berbobot setara.",
+   "kode": "hybrid.py L48–50|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L48-L50",
+   "usulan_ai": "REQUIRES EXPERIMENT",
+   "eksperimen": "MDA di PC ternormalisasi vs PC berskala varians"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-23",
+   "komp": "K4",
+   "judul": "MDA max-min; kasus pertama = jam dengan Hs batas terbesar",
+   "nilai": "Polinsky max-min",
+   "asal": [
+    "C13"
+   ],
+   "bukti": "Camus 2013 §5 (dibaca penuh): sama.",
+   "kode": "hybrid.py L54–66|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L54-L66",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-24",
+   "komp": "K4",
+   "judul": "Jumlah kasus M = 200 (UI) — default kode 500",
+   "nilai": "200",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Camus 2013 memakai M = 500; Camus 2011b: galat kecil pada M ≈ 100. Klaim “akurasi jenuh ±200” di config.py belum didukung uji yang terdokumentasi.",
+   "kode": "config.py L21–22|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/config.py#L21-L22",
+   "usulan_ai": "REQUIRES EXPERIMENT",
+   "eksperimen": "kurva galat vs M (50–500) di domain Laut Kuning"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-25",
+   "komp": "K4",
+   "judul": "Kasus uji K = 50, seperlima dari 1 % Hs tertinggi, seed 42",
+   "nilai": "50",
+   "asal": [
+    "AI"
+   ],
+   "bukti": "Desain AI. Camus 2013 memvalidasi dengan buoy, bukan kasus uji.",
+   "kode": "pipeline.py L282–286|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L282-L286",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-26",
+   "komp": "K5",
+   "judul": "SWAN mode stasioner, tiap kasus independen",
+   "nilai": "COMPUTE STAT",
+   "asal": [
+    "C13"
+   ],
+   "bukti": "Camus 2013 §2: stasioner, domain ±50 km searah propagasi utama.",
+   "kode": "swan_io.py L185|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/swan_io.py#L185",
+   "usulan_ai": "PENDING REVIEW (cek ukuran domain)",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-27",
+   "komp": "K5",
+   "judul": "Syarat batas parametrik JONSWAP seragam per sisi",
+   "nilai": "BOUNDSPEC PAR",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Camus 2013 §6: spektrum berarah dari GOW tiap 0,1° di batas. Penyederhanaan AI karena ERA5 titik tidak memberi spektrum.",
+   "kode": "swan_io.py L154–162|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/swan_io.py#L154-L162",
+   "usulan_ai": "REQUIRES EXPERIMENT",
+   "eksperimen": "batas spektral (partisi ERA5) vs parametrik"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-28",
+   "komp": "K5",
+   "judul": "Tp = Tm−1,0 / 0,90",
+   "nilai": "0,90",
+   "asal": [
+    "AI"
+   ],
+   "bukti": "Diturunkan AI dari bentuk JONSWAP γ = 3,3; W08 membuktikan 0,903 untuk γ = 3,3, 0,857 untuk γ = 1.",
+   "kode": "pipeline.py L40|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L40",
+   "usulan_ai": "REQUIRES EXPERIMENT",
+   "eksperimen": "validasi Tp terhadap buoy KMA"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-29",
+   "komp": "K5",
+   "judul": "Sebaran arah batas 25°",
+   "nilai": "σθ = 25°",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Pilihan AI tanpa rujukan.",
+   "kode": "pipeline.py L77|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L77",
+   "usulan_ai": "REQUIRES EXPERIMENT",
+   "eksperimen": "sensitivitas 15/25/35°"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-30",
+   "komp": "K5",
+   "judul": "Batas bawah Hs 0,05 m dan Tp 1,5 s",
+   "nilai": "0,05 / 1,5",
+   "asal": [
+    "AI"
+   ],
+   "bukti": "Stabilitas numerik; pilihan AI.",
+   "kode": "pipeline.py L41|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L41;pipeline.py L371|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L371",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-31",
+   "komp": "K5",
+   "judul": "Fisika SWAN: GEN3 Westhuysen, triad, Battjes–Janssen α 1 γ 0,73, gesekan JONSWAP 0,038",
+   "nilai": "lihat judul",
+   "asal": [
+    "LIT",
+    "AI"
+   ],
+   "bukti": "Parameter standar SWAN; 0,038 sesuai Zijlema dkk. 2012 (metadata Crossref, naskah belum dibaca). Pemilihan set oleh AI.",
+   "kode": "swan_io.py L163–170|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/swan_io.py#L163-L170",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": "sensitivitas γ pecah (Salmon 2015) dan gesekan"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-32",
+   "komp": "K5",
+   "judul": "Resolusi spektral 36 arah × 30 frekuensi (0,03–1 Hz)",
+   "nilai": "10°",
+   "asal": [
+    "AI"
+   ],
+   "bukti": "Pilihan AI umum.",
+   "kode": "swan_io.py L141|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/swan_io.py#L141",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-33",
+   "komp": "K5",
+   "judul": "Kasus valid = berkas keluaran ada; run gagal bila valid < max(20; 0,8·M)",
+   "nilai": "0,8",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Tidak ada cek konvergensi; NaN Hs diganti 0 (pipeline.py L436) sehingga kasus bermasalah tetap “valid”. Lihat T-05.",
+   "kode": "pipeline.py L426–441|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L426-L441",
+   "usulan_ai": "REVISE",
+   "eksperimen": "cek konvergensi dari PRINT"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-34",
+   "komp": "K6",
+   "judul": "RBF Gaussian + suku linear",
+   "nilai": "φ = exp(−r²/2c²)",
+   "asal": [
+    "C13"
+   ],
+   "bukti": "Camus 2013 pers. (4)–(6) (dibaca penuh).",
+   "kode": "hybrid.py L93–100|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L93-L100",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-35",
+   "komp": "K6",
+   "judul": "Parameter bentuk c: Rippa LOO per keluaran, 28 kandidat log 10^−0,5…10^1,3 × median jarak tetangga; lewati bila max|A⁻¹| > 10¹²",
+   "nilai": "lihat judul",
+   "asal": [
+    "C13",
+    "AI"
+   ],
+   "bukti": "Camus 2013: c optimal dengan Rippa. Grid kandidat & ambang singular dari AI. W10: rumus Rippa eksak untuk sistem diperbesar.",
+   "kode": "hybrid.py L103–134|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/hybrid.py#L103-L134",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": "sensitivitas rentang grid c"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-36",
+   "komp": "K6",
+   "judul": "Variabel yang diinterpolasi: Hs, Tps, cos θ, sin θ",
+   "nilai": "4 keluaran",
+   "asal": [
+    "C13"
+   ],
+   "bukti": "Camus 2013 pers. (7)–(10): Hs, Tp, θx, θy.",
+   "kode": "pipeline.py L426–441|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L426-L441",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-37",
+   "komp": "K6",
+   "judul": "Kasus tenang (Hs < 0,01 m) diisi median Tp/arah",
+   "nilai": "median",
+   "asal": [
+    "AI"
+   ],
+   "bukti": "Stabilitas RBF; pilihan AI.",
+   "kode": "pipeline.py L449–455|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L449-L455",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-38",
+   "komp": "K7",
+   "judul": "Peta 2D: satu c bersama (median Rippa Hs dari 120 sel acak) untuk semua sel & variabel",
+   "nilai": "c̄",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Efisiensi komputasi; berbeda dari titik (c per variabel) → T-04.",
+   "kode": "pipeline.py L537–546|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L537-L546",
+   "usulan_ai": "REQUIRES EXPERIMENT",
+   "eksperimen": "galat peta dengan c bersama vs c per sel di sampel sel"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-39",
+   "komp": "K7",
+   "judul": "Statistik streaming: histogram 0,02 m × 250 kelas; arah rata-rata berbobot Hs",
+   "nilai": "0,02 × 250",
+   "asal": [
+    "AI"
+   ],
+   "bukti": "Pilihan AI; W12 menunjukkan kuantil atas terpotong di 4,98 m.",
+   "kode": "pipeline.py L556–603|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L556-L603",
+   "usulan_ai": "REVISE",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-40",
+   "komp": "K8",
+   "judul": "Validasi silang RBF vs SWAN langsung pada kasus uji",
+   "nilai": "50 kasus",
+   "asal": [
+    "AI"
+   ],
+   "bukti": "Camus 2011b membandingkan dengan SWAN penuh 8.784 jam (abstrak); kasus uji acak adalah desain AI.",
+   "kode": "pipeline.py L465–483|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L465-L483",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-41",
+   "komp": "K8",
+   "judul": "Validasi satelit: segmen 5 titik 1 Hz, ≥ 5 km dari pantai, sel ≤ 1,5 km",
+   "nilai": "5 titik",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Docstring menyebut “standar Campos/Lodise”, tetapi kedua naskah (dibaca penuh) tidak memuat segmen 5 titik → atribusi keliru (T-02).",
+   "kode": "altval.py L73–92|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/altval.py#L73-L92",
+   "usulan_ai": "REVISE (atribusi) + REQUIRES EXPERIMENT",
+   "eksperimen": "sensitivitas panjang segmen 1/3/5/10"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-42",
+   "komp": "K8",
+   "judul": "Set metrik & uji: bias, RMSE, MAE, r, SI, Willmott d, slope₀, uji-t (n_eff), KS, bootstrap",
+   "nilai": "lihat judul",
+   "asal": [
+    "LIT",
+    "AI"
+   ],
+   "bukti": "Willmott 1981; metrik standar. Bootstrap dipanggil dengan blok 1 (iid) walau docstring menyebut blok (T-10).",
+   "kode": "valstats.py L18–93|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/valstats.py#L18-L93",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-43",
+   "komp": "K8",
+   "judul": "Subgrup Hs ≥ 1 m dilaporkan sebagai metrik utama",
+   "nilai": "≥ 1 m",
+   "asal": [
+    "LIT",
+    "AI"
+   ],
+   "bukti": "Lodise 2024 membuang Hs < 1 m (derau). Menjadikannya metrik utama adalah pilihan AI.",
+   "kode": "report.py L33–36|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/report.py#L33-L36",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-44",
+   "komp": "K9",
+   "judul": "Lokasi studi: Laut Kuning, pantai barat Korea",
+   "nilai": "buoy KMA",
+   "asal": [
+    "PI"
+   ],
+   "bukti": "PI: “penelitian kita sekarang pindah aja ke Laut Kuning” (8 Des 2026).",
+   "kode": "",
+   "usulan_ai": "APPROVED oleh PI bila setuju",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-45",
+   "komp": "K9",
+   "judul": "Kandidat domain A (Teluk Gyeonggi) dan C (barat daya)",
+   "nilai": "riset/lokasi.json",
+   "asal": [
+    "AI"
+   ],
+   "bukti": "Usulan AI dari peta S1-01.",
+   "kode": "",
+   "usulan_ai": "PENDING REVIEW — PI memilih",
+   "eksperimen": "cek ukuran domain vs asumsi stasioner"
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-46",
+   "komp": "K9",
+   "judul": "Kriteria pemilihan domain (≥ 2 buoy di dalam, ≥ 1 di luar, ≤ ±100 km)",
+   "nilai": "kartu S1",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Usulan AI.",
+   "kode": "",
+   "usulan_ai": "PENDING REVIEW",
+   "eksperimen": ""
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-47",
+   "komp": "K9",
+   "judul": "Lokasi uji awal Selat Singapura",
+   "nilai": "1995–2024",
+   "asal": [
+    "PI"
+   ],
+   "bukti": "PI mengusulkan kasus Selat Singapura (27 Okt 2026).",
+   "kode": "",
+   "usulan_ai": "(riwayat)",
+   "eksperimen": ""
+  }
+ ],
+ "asal": {
+  "C13": "Metode asli Camus et al. (2013)",
+  "LIT": "Diadopsi dari literatur lain",
+  "PI": "Keputusan eksplisit PI",
+  "AI": "Keputusan independen AI",
+  "UNJ": "Belum memiliki justifikasi ilmiah memadai"
+ }
+}

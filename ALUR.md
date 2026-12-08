@@ -70,52 +70,52 @@ flowchart TD
   S1("▶ S1 · Lokasi studi pindah ke Laut Kuning (pantai barat Korea)<br>berjalan · batasan no. 7, 30")
   S1 -. mengubah .-> S0
   class S1 berjalan
-  F0a("F0a · Run acuan ulang + arsip data beku<br>rencana · batasan no. 8, 35")
+  F0a("F0a · Run acuan ulang + arsip data beku<br>usulan AI · PENDING REVIEW · batasan no. 8, 35")
   F0a -. menambah .-> P9
   class F0a rencana
-  F0b("F0b · Catat versi & tanggal unduh ERA5/IMOS<br>rencana · batasan no. 8")
+  F0b("F0b · Catat versi & tanggal unduh ERA5/IMOS<br>usulan AI · PENDING REVIEW · batasan no. 8")
   F0b -. mengubah .-> D1
   class F0b rencana
-  F0c("F0c · Cek konvergensi SWAN per kasus<br>rencana · batasan no. 17")
+  F0c("F0c · Cek konvergensi SWAN per kasus<br>usulan AI · PENDING REVIEW · batasan no. 17")
   F0c -. mengubah .-> P6
   class F0c rencana
-  F0d("F0d · Peringatan ukuran domain vs stasioner<br>rencana · batasan no. 21")
+  F0d("F0d · Peringatan ukuran domain vs stasioner<br>usulan AI · PENDING REVIEW · batasan no. 21")
   F0d -. menambah .-> P1
   class F0d rencana
-  F0e("F0e · Kuantil peta tanpa batas atas (P²)<br>rencana · batasan no. 29")
+  F0e("F0e · Kuantil peta tanpa batas atas (P²)<br>usulan AI · PENDING REVIEW · batasan no. 29")
   F0e -. mengubah .-> P8
   class F0e rencana
-  F0f("F0f · Kolokasi angin di titik angin<br>rencana · batasan no. 5")
+  F0f("F0f · Kolokasi angin di titik angin<br>usulan AI · PENDING REVIEW · batasan no. 5")
   F0f -. mengubah .-> P2
   class F0f rencana
-  F0g("F0g · Benchmark badai tetap + kurva galat vs M<br>rencana · batasan no. 24, 27")
+  F0g("F0g · Benchmark badai tetap + kurva galat vs M<br>usulan AI · PENDING REVIEW · batasan no. 24, 27")
   F0g -. menambah .-> P9
   class F0g rencana
   F1a("✗ F1a · V̶a̶l̶i̶d̶a̶s̶i̶ i̶n̶ s̶i̶t̶u̶ (̶b̶u̶o̶y̶/̶A̶D̶C̶P̶)̶:̶ H̶s̶,̶ T̶p̶,̶ a̶r̶a̶h̶<br>dibatalkan · batasan no. 4, 7, 30")
   F1a -. menambah .-> P9
   class F1a batal
-  F1b("F1b · Validasi di lokasi analog: buoy CMEMS Australia utara & Korea<br>rencana · batasan no. 7, 30")
+  F1b("F1b · Validasi di lokasi analog: buoy CMEMS Australia utara & Korea<br>usulan AI · PENDING REVIEW · batasan no. 7, 30")
   F1b -. menambah .-> P9
   class F1b rencana
-  F1c("F1c · Validasi Tp & arah dengan spektrum satelit (CMEMS 014_006)<br>rencana · batasan no. 4, 7, 13")
+  F1c("F1c · Validasi Tp & arah dengan spektrum satelit (CMEMS 014_006)<br>usulan AI · PENDING REVIEW · batasan no. 4, 7, 13")
   F1c -. menambah .-> P9
   class F1c rencana
-  F1d("F1d · Validasi multi-satelit: kalibrasi & validasi dari misi berbeda<br>rencana · batasan no. 7, 30")
+  F1d("F1d · Validasi multi-satelit: kalibrasi & validasi dari misi berbeda<br>usulan AI · PENDING REVIEW · batasan no. 7, 30")
   F1d -. mengubah .-> P9
   class F1d rencana
-  F2a("F2a · Batas spektral per partisi (HyWaves)<br>rencana · batasan no. 13, 14, 26")
+  F2a("F2a · Batas spektral per partisi (HyWaves)<br>usulan AI · PENDING REVIEW · batasan no. 13, 14, 26")
   F2a -. mengubah .-> P5
   class F2a rencana
-  F3a("F3a · Residu muka air non-pasut (D-Flow FM)<br>rencana · batasan no. 10")
+  F3a("F3a · Residu muka air non-pasut (D-Flow FM)<br>usulan AI · PENDING REVIEW · batasan no. 10")
   F3a -. menambah .-> P3
   class F3a rencana
-  F3b("F3b · Medan angin sebagai prediktor<br>rencana · batasan no. 9")
+  F3b("F3b · Medan angin sebagai prediktor<br>usulan AI · PENDING REVIEW · batasan no. 9")
   F3b -. menambah .-> P3
   class F3b rencana
-  F4a("F4a · Produk downtime / jendela kerja<br>rencana · batasan no. 32")
+  F4a("F4a · Produk downtime / jendela kerja<br>usulan AI · PENDING REVIEW · batasan no. 32")
   F4a -. menambah .-> D2
   class F4a rencana
-  F4b("F4b · Ekstrem: kejadian sintetik lewat RBF (Gouldby)<br>rencana · batasan no. 28")
+  F4b("F4b · Ekstrem: kejadian sintetik lewat RBF (Gouldby)<br>usulan AI · PENDING REVIEW · batasan no. 28")
   F4b -. menambah .-> P7
   class F4b rencana
 ```
@@ -126,22 +126,22 @@ flowchart TD
 |---|---|---|---|---|---|---|---|---|---|
 | H1 | < 2026-12-02 | Riwayat | Kalibrasi ERA5 dengan altimeter IMOS | tambah | 2 · Kalibrasi ERA5–IMOS | #1 | berhasil | Masuk alur utama. Bias −0,10 → −0,04 m; Hs ≥ 1 m −0,28 → −0,16 m (Selat Singapura 30 tahun). | sebelum repo ini |
 | S1 | 2026-12-08 | Lokasi | Lokasi studi pindah ke Laut Kuning (pantai barat Korea) | ubah | Mulai: konfigurasi run | #7, 30 | berjalan | Lokasi ditetapkan 2026-12-08; peta, inventaris buoy, dan lintasan altimeter dibuat (tab Penelitian). Domain belum diputuskan. | — |
-| F0a | 2026-12-08 | 0 | Run acuan ulang + arsip data beku | tambah | 8 · Validasi | #8, 35 | rencana | — | — |
-| F0b | 2026-12-08 | 0 | Catat versi & tanggal unduh ERA5/IMOS | ubah | ERA5 per jam per sisi laut | #8 | rencana | — | — |
-| F0c | 2026-12-08 | 0 | Cek konvergensi SWAN per kasus | ubah | 5b · SWAN stasioner | #17 | rencana | — | — |
-| F0d | 2026-12-08 | 0 | Peringatan ukuran domain vs stasioner | tambah | 1 · Grid SWAN & sisi laut | #21 | rencana | — | — |
-| F0e | 2026-12-08 | 0 | Kuantil peta tanpa batas atas (P²) | ubah | 7 · RBF 2D & statistik | #29 | rencana | — | — |
-| F0f | 2026-12-08 | 0 | Kolokasi angin di titik angin | ubah | 2 · Kalibrasi ERA5–IMOS | #5 | rencana | — | — |
-| F0g | 2026-12-08 | 0 | Benchmark badai tetap + kurva galat vs M | tambah | 8 · Validasi | #24, 27 | rencana | — | — |
+| F0a | 2026-12-08 | 0 | Run acuan ulang + arsip data beku | tambah | 8 · Validasi | #8, 35 | usulan AI · PENDING REVIEW | — | — |
+| F0b | 2026-12-08 | 0 | Catat versi & tanggal unduh ERA5/IMOS | ubah | ERA5 per jam per sisi laut | #8 | usulan AI · PENDING REVIEW | — | — |
+| F0c | 2026-12-08 | 0 | Cek konvergensi SWAN per kasus | ubah | 5b · SWAN stasioner | #17 | usulan AI · PENDING REVIEW | — | — |
+| F0d | 2026-12-08 | 0 | Peringatan ukuran domain vs stasioner | tambah | 1 · Grid SWAN & sisi laut | #21 | usulan AI · PENDING REVIEW | — | — |
+| F0e | 2026-12-08 | 0 | Kuantil peta tanpa batas atas (P²) | ubah | 7 · RBF 2D & statistik | #29 | usulan AI · PENDING REVIEW | — | — |
+| F0f | 2026-12-08 | 0 | Kolokasi angin di titik angin | ubah | 2 · Kalibrasi ERA5–IMOS | #5 | usulan AI · PENDING REVIEW | — | — |
+| F0g | 2026-12-08 | 0 | Benchmark badai tetap + kurva galat vs M | tambah | 8 · Validasi | #24, 27 | usulan AI · PENDING REVIEW | — | — |
 | F1a | 2026-12-08 | 1 | ~~Validasi in situ (buoy/ADCP): Hs, Tp, arah~~ | tambah | 8 · Validasi | #4, 7, 30 | dibatalkan | Dibatalkan 2026-12-08: Konfersi tidak punya data in situ, dan katalog in situ CMEMS (013_030, 7 Des 2026) tidak memuat buoy gelombang TETAP di perairan Indonesia, Selat Malaka, maupun Laut Cina Selatan bagian selatan (dicek dengan VHM0, VAVH, dan VGHS). Hanya ada beberapa drifter yang melintas singkat (Laut Sawu Jan–Mar 2024, barat Sumatra 2024–25, Laut Sulu 2022–23). Diganti F1b dan F1c. | — |
-| F1b | 2026-12-08 | 1 | Validasi di lokasi analog: buoy CMEMS Australia utara & Korea | tambah | 8 · Validasi | #7, 30 | rencana | — | — |
-| F1c | 2026-12-08 | 1 | Validasi Tp & arah dengan spektrum satelit (CMEMS 014_006) | tambah | 8 · Validasi | #4, 7, 13 | rencana | — | — |
-| F1d | 2026-12-08 | 1 | Validasi multi-satelit: kalibrasi & validasi dari misi berbeda | ubah | 8 · Validasi | #7, 30 | rencana | — | — |
-| F2a | 2026-12-08 | 2 | Batas spektral per partisi (HyWaves) | ubah | 5a · Syarat batas per kasus | #13, 14, 26 | rencana | — | — |
-| F3a | 2026-12-08 | 3 | Residu muka air non-pasut (D-Flow FM) | tambah | 3 · Fitur & PCA | #10 | rencana | — | — |
-| F3b | 2026-12-08 | 3 | Medan angin sebagai prediktor | tambah | 3 · Fitur & PCA | #9 | rencana | — | — |
-| F4a | 2026-12-08 | 4 | Produk downtime / jendela kerja | tambah | Produk | #32 | rencana | — | — |
-| F4b | 2026-12-08 | 4 | Ekstrem: kejadian sintetik lewat RBF (Gouldby) | tambah | 6 · RBF titik | #28 | rencana | — | — |
+| F1b | 2026-12-08 | 1 | Validasi di lokasi analog: buoy CMEMS Australia utara & Korea | tambah | 8 · Validasi | #7, 30 | usulan AI · PENDING REVIEW | — | — |
+| F1c | 2026-12-08 | 1 | Validasi Tp & arah dengan spektrum satelit (CMEMS 014_006) | tambah | 8 · Validasi | #4, 7, 13 | usulan AI · PENDING REVIEW | — | — |
+| F1d | 2026-12-08 | 1 | Validasi multi-satelit: kalibrasi & validasi dari misi berbeda | ubah | 8 · Validasi | #7, 30 | usulan AI · PENDING REVIEW | — | — |
+| F2a | 2026-12-08 | 2 | Batas spektral per partisi (HyWaves) | ubah | 5a · Syarat batas per kasus | #13, 14, 26 | usulan AI · PENDING REVIEW | — | — |
+| F3a | 2026-12-08 | 3 | Residu muka air non-pasut (D-Flow FM) | tambah | 3 · Fitur & PCA | #10 | usulan AI · PENDING REVIEW | — | — |
+| F3b | 2026-12-08 | 3 | Medan angin sebagai prediktor | tambah | 3 · Fitur & PCA | #9 | usulan AI · PENDING REVIEW | — | — |
+| F4a | 2026-12-08 | 4 | Produk downtime / jendela kerja | tambah | Produk | #32 | usulan AI · PENDING REVIEW | — | — |
+| F4b | 2026-12-08 | 4 | Ekstrem: kejadian sintetik lewat RBF (Gouldby) | tambah | 6 · RBF titik | #28 | usulan AI · PENDING REVIEW | — | — |
 
 ## Kartu belajar per intervensi
 
@@ -165,7 +165,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F0a · Run acuan ulang + arsip data beku
 
-- **Status:** rencana · **masuk di:** 8 · Validasi (menambah) · **batasan:** #8, 35
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 8 · Validasi (menambah) · **batasan:** #8, 35
 - **Masalah:** Run acuan hilang, jadi tidak ada patokan untuk menilai perbaikan apa pun.
 - **Konsep yang perlu dipahami:** Reproduktibilitas: hasil = kode + konfigurasi + data. Ketiganya harus dibekukan.
 - **Ukuran berhasil:** Run ulang dengan data beku memberi angka identik; angka dibanding acuan lama (RMSE 2D 0,042 m) dalam toleransi.
@@ -173,7 +173,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F0b · Catat versi & tanggal unduh ERA5/IMOS
 
-- **Status:** rencana · **masuk di:** ERA5 per jam per sisi laut (mengubah) · **batasan:** #8
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** ERA5 per jam per sisi laut (mengubah) · **batasan:** #8
 - **Masalah:** ERA5T dan IMOS berubah dari waktu ke waktu; tanpa catatan, beda hasil tidak bisa dijelaskan.
 - **Konsep yang perlu dipahami:** Provenance data.
 - **Ukuran berhasil:** summary.json memuat versi dan tanggal unduh setiap sumber.
@@ -181,7 +181,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F0c · Cek konvergensi SWAN per kasus
 
-- **Status:** rencana · **masuk di:** 5b · SWAN stasioner (mengubah) · **batasan:** #17
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 5b · SWAN stasioner (mengubah) · **batasan:** #17
 - **Masalah:** Kasus dianggap selesai bila berkas ada, walau iterasinya belum konvergen.
 - **Konsep yang perlu dipahami:** Iterasi SWAN stasioner dan kriteria berhenti (Zijlema & van der Westhuysen 2005).
 - **Ukuran berhasil:** Setiap kasus punya status konvergensi; kasus tidak konvergen ditandai di log dan dihitung jumlahnya.
@@ -189,7 +189,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F0d · Peringatan ukuran domain vs stasioner
 
-- **Status:** rencana · **masuk di:** 1 · Grid SWAN & sisi laut (menambah) · **batasan:** #21
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 1 · Grid SWAN & sisi laut (menambah) · **batasan:** #21
 - **Masalah:** Tidak ada peringatan bila domain terlalu besar untuk asumsi stasioner.
 - **Konsep yang perlu dipahami:** Cepat rambat grup c_g dan waktu tempuh (tab Teori bagian 3).
 - **Ukuran berhasil:** Log memberi peringatan bila waktu tempuh grup melintasi domain melebihi ambang.
@@ -197,7 +197,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F0e · Kuantil peta tanpa batas atas (P²)
 
-- **Status:** rencana · **masuk di:** 7 · RBF 2D & statistik (mengubah) · **batasan:** #29
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 7 · RBF 2D & statistik (mengubah) · **batasan:** #29
 - **Masalah:** Histogram berhenti di 4,98 m sehingga P99 di laut besar terpotong.
 - **Konsep yang perlu dipahami:** Kuantil streaming tanpa menyimpan data (Jain & Chlamtac 1985).
 - **Ukuran berhasil:** P50/P90/P99 sama dengan kuantil eksak dari deret penuh di beberapa sel uji (selisih < 0,01 m).
@@ -205,7 +205,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F0f · Kolokasi angin di titik angin
 
-- **Status:** rencana · **masuk di:** 2 · Kalibrasi ERA5–IMOS (mengubah) · **batasan:** #5
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 2 · Kalibrasi ERA5–IMOS (mengubah) · **batasan:** #5
 - **Masalah:** Koefisien angin dihitung di titik batas tapi diterapkan di titik angin.
 - **Konsep yang perlu dipahami:** Kolokasi satelit di titik yang benar-benar dikoreksi.
 - **Ukuran berhasil:** Bias angin terhadap satelit di titik angin mengecil pada tahun uji.
@@ -213,7 +213,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F0g · Benchmark badai tetap + kurva galat vs M
 
-- **Status:** rencana · **masuk di:** 8 · Validasi (menambah) · **batasan:** #24, 27
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 8 · Validasi (menambah) · **batasan:** #24, 27
 - **Masalah:** Jumlah kasus 200 belum diuji untuk domain lain; kasus uji ekstrem hanya 10.
 - **Konsep yang perlu dipahami:** Konvergensi metamodel terhadap jumlah sampel (Camus dkk. 2011b).
 - **Ukuran berhasil:** Kurva RMSE vs M (50–500) dan galat pada satu bulan badai SWAN penuh.
@@ -229,7 +229,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F1b · Validasi di lokasi analog: buoy CMEMS Australia utara & Korea
 
-- **Status:** rencana · **masuk di:** 8 · Validasi (menambah) · **batasan:** #7, 30
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 8 · Validasi (menambah) · **batasan:** #7, 30
 - **Masalah:** Tidak ada buoy tetap di Indonesia, tetapi metode perlu diuji terhadap pengukuran in situ di perairan yang karakternya mirip.
 - **Konsep yang perlu dipahami:** Validasi di lokasi analog: rantai yang sama dijalankan di domain dengan buoy, lalu kesimpulannya dipindahkan dengan hati-hati. Kandidat tropis: Weipa 52121 (Teluk Carpentaria, laut dangkal semi-tertutup bermonsun, 2008–2026), Goodrich Bank (Laut Timor), Darwin/Fenton Patches dan Maningrida (Arafura), Cygnet Bay (Kimberley, pasut besar). Kandidat Korea: 36 buoy tetap KMA (2007–2026, Hs/Tp/arah) di Laut Kuning yang dangkal dan berpasut besar (analog Laut Jawa, tetapi beriklim sedang dengan musim dingin kuat dan topan), Selat Korea, dan Laut Timur. Drifter yang melintas Indonesia hanya pelengkap: singkat dan mutunya belum dicek.
 - **Ukuran berhasil:** Bias, RMSE, SI Hs dan Tp di buoy; target disepakati sebelum hasil dilihat. Daftar kandidat: riset/buoy_cmems_asia.csv.
@@ -237,7 +237,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F1c · Validasi Tp & arah dengan spektrum satelit (CMEMS 014_006)
 
-- **Status:** rencana · **masuk di:** 8 · Validasi (menambah) · **batasan:** #4, 7, 13
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 8 · Validasi (menambah) · **batasan:** #4, 7, 13
 - **Masalah:** Periode dan arah ERA5 di batas belum pernah diuji; data ini juga independen dari altimeter IMOS yang dipakai kalibrasi.
 - **Konsep yang perlu dipahami:** Spektrum gelombang dari SAR Sentinel-1 dan CFOSAT SWIM (produk L3 multi-tahun WAVE_GLO_PHY_SPC_L3_MY_014_006); partisi swell. Isi dan cakupan produk perlu dicek dulu (umumnya laut terbuka, swell panjang).
 - **Ukuran berhasil:** Bias Tp dan arah ERA5 di titik batas terhadap spektrum satelit; menentukan perlu tidaknya kalibrasi periode (#4).
@@ -245,7 +245,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F1d · Validasi multi-satelit: kalibrasi & validasi dari misi berbeda
 
-- **Status:** rencana · **masuk di:** 8 · Validasi (mengubah) · **batasan:** #7, 30
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 8 · Validasi (mengubah) · **batasan:** #7, 30
 - **Masalah:** IMOS sudah multi-misi, tetapi semua misi dipakai untuk kalibrasi sekaligus validasi, jadi validasi tidak independen. Produk CMEMS lain (CCI 014_005, CNES 014_008, NRT 014_001) memproses ulang misi yang sama, sehingga hanya independen di pengolahan, bukan di pengukuran.
 - **Konsep yang perlu dipahami:** Validasi silang leave-one-mission-out: kalibrasi dengan satu kelompok misi (mis. Jason, CryoSat-2, SARAL), validasi dengan kelompok lain (mis. Sentinel-3A/B, Sentinel-6, SWOT nadir) yang tidak pernah dilihat kalibrasi, digabung dengan pemisahan tahun. Altimeter mode SAR (Sentinel-3/6, CryoSat-2) dan produk CMEMS 1 km umumnya lebih baik dekat pantai. Tetap hanya Hs (dan U10), bukan Tp atau arah.
 - **Ukuran berhasil:** Bias, RMSE, SI, slope₀ Hs pada misi uji; dibanding validasi lama yang memakai misi sama. Bila selisihnya kecil, validasi lama tidak bias; bila besar, angka validasi lama terlalu optimis. Tambahan: perbandingan IMOS vs CCI pada lintasan yang sama sebagai ukuran ketidakpastian observasi.
@@ -253,7 +253,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F2a · Batas spektral per partisi (HyWaves)
 
-- **Status:** rencana · **masuk di:** 5a · Syarat batas per kasus (mengubah) · **batasan:** #13, 14, 26
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 5a · Syarat batas per kasus (mengubah) · **batasan:** #13, 14, 26
 - **Masalah:** Satu puncak JONSWAP dan Tp = Tm−1,0/0,90 untuk semua kondisi; laut bimodal dipaksa satu puncak.
 - **Konsep yang perlu dipahami:** Spektrum, partisi swell/wind sea, superposisi linear (tab Teori bagian 7–8).
 - **Ukuran berhasil:** Galat Tp dan arah terhadap SWAN spektral penuh dan buoy turun dibanding alur sekarang; Hs tidak memburuk.
@@ -261,7 +261,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F3a · Residu muka air non-pasut (D-Flow FM)
 
-- **Status:** rencana · **masuk di:** 3 · Fitur & PCA (menambah) · **batasan:** #10
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 3 · Fitur & PCA (menambah) · **batasan:** #10
 - **Masalah:** Muka air hanya pasut; saat badai kedalaman diremehkan.
 - **Konsep yang perlu dipahami:** Komponen muka air: pasut, surge, musiman.
 - **Ukuran berhasil:** Hs dekat pantai saat badai berubah sesuai muka air; validasi silang tidak memburuk.
@@ -269,7 +269,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F3b · Medan angin sebagai prediktor
 
-- **Status:** rencana · **masuk di:** 3 · Fitur & PCA (menambah) · **batasan:** #9
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 3 · Fitur & PCA (menambah) · **batasan:** #9
 - **Masalah:** Satu angin untuk seluruh domain.
 - **Konsep yang perlu dipahami:** Pembangkitan lokal oleh angin, fetch (tab Teori bagian 8); EOF medan angin.
 - **Ukuran berhasil:** Galat terhadap benchmark non-stasioner (0,072 m) turun.
@@ -277,7 +277,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F4a · Produk downtime / jendela kerja
 
-- **Status:** rencana · **masuk di:** Produk (menambah) · **batasan:** #32
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** Produk (menambah) · **batasan:** #32
 - **Masalah:** Belum ada produk persistensi dan jendela kerja yang diminta proyek.
 - **Konsep yang perlu dipahami:** Analisis persistensi dan kriteria operasi.
 - **Ukuran berhasil:** Hasil cocok dengan perhitungan manual dari deret per jam di satu titik.
@@ -285,7 +285,7 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F4b · Ekstrem: kejadian sintetik lewat RBF (Gouldby)
 
-- **Status:** rencana · **masuk di:** 6 · RBF titik (menambah) · **batasan:** #28
+- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 6 · RBF titik (menambah) · **batasan:** #28
 - **Masalah:** 30 tahun belum cukup untuk periode ulang panjang.
 - **Konsep yang perlu dipahami:** Nilai ekstrem multivariat; RBF sebagai fungsi transfer kejadian sintetik.
 - **Ukuran berhasil:** Periode ulang dekat pantai stabil terhadap jumlah kejadian sintetik; kejadian di luar awan kasus ditandai.
