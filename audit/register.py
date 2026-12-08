@@ -46,7 +46,7 @@ KOMPONEN = [
     dict(id="K7", nama="RBF 2D, koefisien transfer & statistik", kode=[k("pipeline.py", 520, 627)],
          verifikasi="W12 ✗ (kuantil atas terpotong — perilaku kode)", keputusan=["DR-38", "DR-39"], paham_pi="belum dikonfirmasi"),
     dict(id="K8", nama="Validasi", kode=[k("pipeline.py", 465, 483), k("altval.py", 32, 92), k("valstats.py", 18, 93), k("report.py", 15, 60)],
-         verifikasi="W13 ✓, W14 ✗ (dua definisi SI), W15 ✓", keputusan=["DR-40", "DR-41", "DR-42", "DR-43"], paham_pi="belum dikonfirmasi"),
+         verifikasi="W13 ✓, W14 ✗ (dua definisi SI), W15 ✓", keputusan=["DR-40", "DR-41", "DR-42", "DR-43", "DR-48", "DR-49"], paham_pi="belum dikonfirmasi"),
     dict(id="K9", nama="Lokasi & desain studi", kode=[], verifikasi="peta S1-01–S1-03 (tab Penelitian)", keputusan=["DR-44", "DR-45", "DR-46", "DR-47"],
          paham_pi="belum dikonfirmasi"),
 ]
@@ -178,6 +178,15 @@ KEPUTUSAN = [
       bukti="Usulan AI.", kode="", usulan_ai="PENDING REVIEW", eksperimen=""),
     D(id="DR-47", komp="K9", judul="Lokasi uji awal Selat Singapura", nilai="1995–2024", asal=["PI"],
       bukti="PI mengusulkan kasus Selat Singapura (27 Okt 2026).", kode="", usulan_ai="(riwayat)", eksperimen=""),
+    D(id="DR-48", komp="K8", judul="Sumber data validasi in situ: CMEMS (2023–2026) + 2200102 (2007–2026) + altimeter terpisah per misi untuk ekstrem",
+      nilai="riset/buoy.py, SUMBER_DATA_KOREA.md pilihan c", asal=["PI"],
+      bukti="Data KMA 1996–kini butuh keanggotaan/afiliasi (dicek PI 2026-12-09); empat pilihan a–d disajikan AI.", kode="",
+      usulan_ai="c sekarang; a/d bisa menyusul", eksperimen="keterbatasan: domain A tidak teruji pada badai besar (F1b-02)"),
+    D(id="DR-49", komp="K8", judul="Saringan spike data buoy selain QC CMEMS 1–2",
+      nilai="belum ada (hanya QC CMEMS)", asal=["AI", "UNJ"],
+      bukti="F1b-01: Hs 15,0 m (2200102) dan 17,8 m (2200307) lolos QC good padahal jam di sekitarnya 0,2–0,4 m.", kode="",
+      usulan_ai="PENDING REVIEW — usulan: tandai titik yang menyimpang > 3 m dari median ±3 jam; laporkan hasil dengan & tanpa saringan",
+      eksperimen="sensitivitas metrik validasi terhadap saringan"),
 ]
 
 # ---------------------------------------------------------------- tinjauan PI
@@ -198,6 +207,8 @@ REVIEW_PI = {
     "DR-46": dict(status="APPROVED", catatan="PI 2026-12-08 menyetujui kriteria yang direvisi: ≥ 2 buoy di dalam domain berlaku untuk A "
                   "(domain pengembangan); C sebagai domain uji cukup 1 buoy di dalam (2200102) + 2 di tepi barat (2200298, 2200297); "
                   "≤ ±100 km untuk keduanya."),
+    "DR-48": dict(status="APPROVED", catatan='PI 2026-12-09: "c aja" → validasi memakai CMEMS (2023–2026), 2200102 (2007–2026), dan altimeter '
+                  "terpisah per misi untuk ekstrem; keterbatasan domain A pada badai besar dicatat."),
 }
 for _d in KEPUTUSAN:
     _r = REVIEW_PI.get(_d["id"], {})

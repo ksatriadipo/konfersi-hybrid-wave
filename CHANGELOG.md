@@ -16,6 +16,21 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.13.0] — 2026-12-09
+
+### Metode
+- **DR-48 APPROVED (PI: "c aja")**: validasi in situ memakai CMEMS (2023–2026), 2200102 (2007–2026), dan altimeter terpisah per misi untuk kejadian ekstrem. Keterbatasan domain A pada badai besar dicatat.
+- **DR-49 baru (PENDING REVIEW)**: saringan spike buoy selain QC CMEMS.
+
+### Ditambahkan
+- **F1b langkah 3: validasi Hs ERA5 tanpa kalibrasi terhadap buoy, khusus domain A** (`riset/validasi_era5.py`, `riset/validasi_era5_A.json`, gambar F1b-03).
+  - Domain C sengaja tidak dilihat agar tetap independen.
+  - Buoy lepas pantai: ERA5 **meremehkan** Hs sekitar 30 %, dan selisihnya makin besar pada Hs tinggi (bias −1,6 m di kelas 3,5–4 m).
+    - Incheon: bias −0,26 m, RMSE 0,40 m, r 0,94.
+    - KOB163: bias −0,29 m.
+  - Buoy dekat pantai: bias mendekati 0. Perbandingan ini kurang bermakna karena titik ERA5 berjarak 19–26 km dan buoy berada di perairan yang sudah tertransformasi.
+  - Aturan spike sederhana (> 3 m dari median ±3 jam) hanya menemukan 1 titik. Spike yang terisolasi, misalnya 17,8 m, tidak tertangkap karena tidak punya tetangga; ini dicatat untuk DR-49.
+
 ## [0.12.0] — 2026-12-09
 
 ### Ditambahkan

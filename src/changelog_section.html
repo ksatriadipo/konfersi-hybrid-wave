@@ -1,3 +1,28 @@
+<h3>[0.13.0] — 2026-12-09</h3>
+<h4>Metode</h4>
+<ul><li>
+<b>DR-48 APPROVED (PI: &quot;c aja&quot;)</b>: validasi in situ memakai CMEMS (2023–2026), 2200102 (2007–2026), dan altimeter terpisah per misi untuk kejadian ekstrem. Keterbatasan domain A pada badai besar dicatat.
+</li><li>
+<b>DR-49 baru (PENDING REVIEW)</b>: saringan spike buoy selain QC CMEMS.
+</li></ul>
+<h4>Ditambahkan</h4>
+<ul><li>
+<b>F1b langkah 3: validasi Hs ERA5 tanpa kalibrasi terhadap buoy, khusus domain A</b> (<code>riset/validasi_era5.py</code>, <code>riset/validasi_era5_A.json</code>, gambar F1b-03).
+<ul><li>
+Domain C sengaja tidak dilihat agar tetap independen.
+</li><li>
+Buoy lepas pantai: ERA5 <b>meremehkan</b> Hs sekitar 30 %, dan selisihnya makin besar pada Hs tinggi (bias −1,6 m di kelas 3,5–4 m).
+<ul><li>
+Incheon: bias −0,26 m, RMSE 0,40 m, r 0,94.
+</li><li>
+KOB163: bias −0,29 m.
+</li></ul>
+</li><li>
+Buoy dekat pantai: bias mendekati 0. Perbandingan ini kurang bermakna karena titik ERA5 berjarak 19–26 km dan buoy berada di perairan yang sudah tertransformasi.
+</li><li>
+Aturan spike sederhana (&gt; 3 m dari median ±3 jam) hanya menemukan 1 titik. Spike yang terisolasi, misalnya 17,8 m, tidak tertangkap karena tidak punya tetangga; ini dicatat untuk DR-49.
+</li></ul>
+</li></ul>
 <h3>[0.12.0] — 2026-12-09</h3>
 <h4>Ditambahkan</h4>
 <ul><li>

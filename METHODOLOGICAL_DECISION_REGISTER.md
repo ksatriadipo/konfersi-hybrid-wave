@@ -8,8 +8,8 @@ Kategori asal: **C13** = Metode asli Camus et al. (2013) · **LIT** = Diadopsi d
 
 ## Ringkasan
 
-47 keputusan. Metode asli Camus et al. (2013): 11, Keputusan eksplisit PI: 6, Keputusan independen AI: 37, Belum memiliki justifikasi ilmiah memadai: 15, Diadopsi dari literatur lain: 6.
-Status: APPROVED 2, PENDING REVIEW 43, REQUIRES EXPERIMENT 2.
+49 keputusan. Metode asli Camus et al. (2013): 11, Keputusan eksplisit PI: 7, Keputusan independen AI: 38, Belum memiliki justifikasi ilmiah memadai: 16, Diadopsi dari literatur lain: 6.
+Status: APPROVED 3, PENDING REVIEW 44, REQUIRES EXPERIMENT 2.
 
 ## Antrian tinjauan PI
 
@@ -106,6 +106,8 @@ Status: APPROVED 2, PENDING REVIEW 43, REQUIRES EXPERIMENT 2.
 | DR-41 | Validasi satelit: segmen 5 titik 1 Hz, ≥ 5 km dari pantai, sel ≤ 1,5 km | 5 titik | AI, UNJ | Docstring menyebut “standar Campos/Lodise”, tetapi kedua naskah (dibaca penuh) tidak memuat segmen 5 titik → atribusi keliru (T-02). | [altval.py L73–92](https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/altval.py#L73-L92) | **REQUIRES EXPERIMENT** | PI 2026-12-08: "ini akan kita uji dengan pendekatan baru kita yaitu pakai buoy dan validasi silang satellite" → F1b (buoy KMA) + F1d (validasi silang antar misi). | REVISE (atribusi) + REQUIRES EXPERIMENT | sensitivitas panjang segmen 1/3/5/10 |
 | DR-42 | Set metrik & uji: bias, RMSE, MAE, r, SI, Willmott d, slope₀, uji-t (n_eff), KS, bootstrap | lihat judul | LIT, AI | Willmott 1981; metrik standar. Bootstrap dipanggil dengan blok 1 (iid) walau docstring menyebut blok (T-10). | [valstats.py L18–93](https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/valstats.py#L18-L93) | **PENDING REVIEW** | — | PENDING REVIEW | — |
 | DR-43 | Subgrup Hs ≥ 1 m dilaporkan sebagai metrik utama | ≥ 1 m | LIT, AI | Lodise 2024 membuang Hs < 1 m (derau). Menjadikannya metrik utama adalah pilihan AI. | [report.py L33–36](https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/report.py#L33-L36) | **PENDING REVIEW** | — | PENDING REVIEW | — |
+| DR-48 | Sumber data validasi in situ: CMEMS (2023–2026) + 2200102 (2007–2026) + altimeter terpisah per misi untuk ekstrem | riset/buoy.py, SUMBER_DATA_KOREA.md pilihan c | PI | Data KMA 1996–kini butuh keanggotaan/afiliasi (dicek PI 2026-12-09); empat pilihan a–d disajikan AI. | — | **APPROVED** | PI 2026-12-09: "c aja" → validasi memakai CMEMS (2023–2026), 2200102 (2007–2026), dan altimeter terpisah per misi untuk ekstrem; keterbatasan domain A pada badai besar dicatat. | c sekarang; a/d bisa menyusul | keterbatasan: domain A tidak teruji pada badai besar (F1b-02) |
+| DR-49 | Saringan spike data buoy selain QC CMEMS 1–2 | belum ada (hanya QC CMEMS) | AI, UNJ | F1b-01: Hs 15,0 m (2200102) dan 17,8 m (2200307) lolos QC good padahal jam di sekitarnya 0,2–0,4 m. | — | **PENDING REVIEW** | — | PENDING REVIEW — usulan: tandai titik yang menyimpang > 3 m dari median ±3 jam; laporkan hasil dengan & tanpa saringan | sensitivitas metrik validasi terhadap saringan |
 
 ## K9 · Lokasi & desain studi
 

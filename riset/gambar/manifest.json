@@ -34,6 +34,20 @@
   }
  },
  {
+  "id": "F1b-03",
+  "tahap": "F1b · Validasi dengan buoy KMA",
+  "judul": "Validasi Hs ERA5 terhadap buoy, domain A",
+  "keterangan": "Pasangan per jam ERA5 vs buoy KMA di domain A (Incheon sebagai panel utama), Q–Q, dan bias per kelas Hs. Domain C sengaja tidak dilihat agar tetap menjadi uji independen.",
+  "file": "riset/gambar/f1b_03_validasi_era5_A.png",
+  "dibuat": "2026-12-09",
+  "ringkasan": {
+   "2200101": "bias -0.02 m, RMSE 0.20 m, P99 ERA5/buoy 0.806",
+   "2200303": "bias -0.00 m, RMSE 0.12 m, P99 ERA5/buoy 0.981",
+   "2200185": "bias -0.26 m, RMSE 0.40 m, P99 ERA5/buoy 0.648",
+   "2200307": "bias -0.29 m, RMSE 0.54 m, P99 ERA5/buoy 0.614"
+  }
+ },
+ {
   "id": "S1-01",
   "tahap": "S1 · Lokasi studi Laut Kuning",
   "judul": "Peta regional lokasi studi",

@@ -22,6 +22,14 @@ Sebaran Hs ERA5 di titik tiap buoy: iklim 1995–2024 dibanding periode buoy pun
 
 _Dibuat 2026-12-09._
 
+### F1b-03 · Validasi Hs ERA5 terhadap buoy, domain A
+
+![Validasi Hs ERA5 terhadap buoy, domain A](riset/gambar/f1b_03_validasi_era5_A.png)
+
+Pasangan per jam ERA5 vs buoy KMA di domain A (Incheon sebagai panel utama), Q–Q, dan bias per kelas Hs. Domain C sengaja tidak dilihat agar tetap menjadi uji independen.
+
+_Dibuat 2026-12-09._
+
 ## S1 · Lokasi studi Laut Kuning
 
 ### S1-01 · Peta regional lokasi studi

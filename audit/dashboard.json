@@ -179,15 +179,17 @@
     "DR-40",
     "DR-41",
     "DR-42",
-    "DR-43"
+    "DR-43",
+    "DR-48",
+    "DR-49"
    ],
    "paham_pi": "belum dikonfirmasi",
-   "n_keputusan": 4,
-   "pending": 3,
-   "approved": 0,
-   "eksperimen": 1,
-   "unj": 1,
-   "ai": 4
+   "n_keputusan": 6,
+   "pending": 4,
+   "approved": 1,
+   "eksperimen": 3,
+   "unj": 2,
+   "ai": 5
   },
   {
    "id": "K9",
@@ -987,6 +989,39 @@
    "kode": "",
    "usulan_ai": "(riwayat)",
    "eksperimen": "",
+   "catatan_pi": "",
+   "antrian": null
+  },
+  {
+   "status": "APPROVED",
+   "id": "DR-48",
+   "komp": "K8",
+   "judul": "Sumber data validasi in situ: CMEMS (2023–2026) + 2200102 (2007–2026) + altimeter terpisah per misi untuk ekstrem",
+   "nilai": "riset/buoy.py, SUMBER_DATA_KOREA.md pilihan c",
+   "asal": [
+    "PI"
+   ],
+   "bukti": "Data KMA 1996–kini butuh keanggotaan/afiliasi (dicek PI 2026-12-09); empat pilihan a–d disajikan AI.",
+   "kode": "",
+   "usulan_ai": "c sekarang; a/d bisa menyusul",
+   "eksperimen": "keterbatasan: domain A tidak teruji pada badai besar (F1b-02)",
+   "catatan_pi": "PI 2026-12-09: \"c aja\" → validasi memakai CMEMS (2023–2026), 2200102 (2007–2026), dan altimeter terpisah per misi untuk ekstrem; keterbatasan domain A pada badai besar dicatat.",
+   "antrian": null
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-49",
+   "komp": "K8",
+   "judul": "Saringan spike data buoy selain QC CMEMS 1–2",
+   "nilai": "belum ada (hanya QC CMEMS)",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "F1b-01: Hs 15,0 m (2200102) dan 17,8 m (2200307) lolos QC good padahal jam di sekitarnya 0,2–0,4 m.",
+   "kode": "",
+   "usulan_ai": "PENDING REVIEW — usulan: tandai titik yang menyimpang > 3 m dari median ±3 jam; laporkan hasil dengan & tanpa saringan",
+   "eksperimen": "sensitivitas metrik validasi terhadap saringan",
    "catatan_pi": "",
    "antrian": null
   }
