@@ -16,6 +16,11 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.10.1] — 2026-12-09
+
+### Ditambahkan
+- `ENGLISH_LOG.md`: latihan bahasa Inggris akademik PI (target IELTS 7) yang diambil dari pertanyaan riset. Tiap jawaban dinilai terpisah untuk sains dan bahasa (TR, CC, LR, GRA), disertai versi band 7+ dan tabel pola kesalahan. Tampil di tab Dokumen, grup *Bahasa Inggris*. Entri pertama: E-01 (domain A vs C).
+
 ## [0.10.0] — 2026-12-09
 
 ### Diubah

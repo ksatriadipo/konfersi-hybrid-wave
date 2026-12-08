@@ -28,6 +28,9 @@ GRUP = [
         ("CHANGELOG", "Log perubahan"),
         ("README", "README"),
     ]),
+    ("Bahasa Inggris", [
+        ("ENGLISH_LOG", "Latihan IELTS"),
+    ]),
 ]
 docs, nav, sel = {}, [], []
 for g, items in GRUP:
