@@ -5,6 +5,35 @@ apa yang berubah, kenapa, dan berkas yang tersentuh
  ```
 </li></ul>
 <p>Bagian <b>Metode</b> dipakai untuk perubahan algoritma downscaling. Perubahan seperti itu juga wajib diterapkan di <code>backend/</code> dan di paket <code>swan_hybrid</code> (repo <code>hybrid-wave</code>), lalu dicatat di sini dengan nomor commit kedua repo.</p>
+<h3>[0.8.0] — 2026-12-08</h3>
+<h4>Metode</h4>
+<ul><li>
+<b>S1 — lokasi studi pindah ke Laut Kuning (pantai barat Korea)</b> karena perairan Indonesia tidak punya buoy gelombang.
+<ul><li>
+Dipilih karena ada 36 buoy tetap KMA (2007–2026) dengan Hs, Tp, dan arah.
+</li><li>
+Dua kandidat domain SWAN: A (Teluk Gyeonggi) dan C (pesisir barat daya). Domain belum diputuskan; syarat pemilihannya ada di kartu S1.
+</li></ul>
+</li></ul>
+<h4>Ditambahkan</h4>
+<ul><li>
+<b>Gambar penelitian otomatis</b> (<code>riset/peta.py</code>). Setiap gambar dicatat di <code>riset/gambar/manifest.json</code> beserta tahap progresnya, lalu tampil di tab <b>Penelitian</b> dan di <code>PENELITIAN.md</code>.
+<ul><li>
+Kaidah kartografi tiap peta: grid koordinat, panah utara, skala batang, legenda, peta indeks, proyeksi/datum, sumber data, dan tanggal.
+</li><li>
+S1-01: peta regional dengan batimetri GEBCO, buoy KMA, titik grid ERA5 0,5°, dan kandidat domain.
+</li><li>
+S1-02: inventaris periode data buoy.
+</li><li>
+S1-03: titik ukur altimeter IMOS tahun 2024 per misi, dengan radius kolokasi 50 km.
+</li></ul>
+</li><li>
+Codespaces memasang dependensi gambar (<code>riset/requirements.txt</code>) dan membuka <code>PENELITIAN.md</code>.
+</li></ul>
+<h4>Catatan data</h4>
+<ul><li>
+Posisi buoy 2200108 tidak konsisten antar katalog: 126,25°BT di indeks berkas vs 125,75°BT di indeks platform. Di peta ditandai segitiga terbalik dengan panah.
+</li></ul>
 <h3>[0.7.0] — 2026-12-08</h3>
 <h4>Ditambahkan</h4>
 <ul><li>

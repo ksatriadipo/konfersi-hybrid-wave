@@ -67,6 +67,9 @@ flowchart TD
   H1("✓ H1 · Kalibrasi ERA5 dengan altimeter IMOS<br>berhasil · batasan no. 1")
   H1 -. menambah .-> P2
   class H1 berhasil
+  S1("▶ S1 · Lokasi studi pindah ke Laut Kuning (pantai barat Korea)<br>berjalan · batasan no. 7, 30")
+  S1 -. mengubah .-> S0
+  class S1 berjalan
   F0a("F0a · Run acuan ulang + arsip data beku<br>rencana · batasan no. 8, 35")
   F0a -. menambah .-> P9
   class F0a rencana
@@ -122,6 +125,7 @@ flowchart TD
 | ID | Tanggal | Fase | Intervensi | Tipe | Langkah | Batasan | Status | Hasil / catatan | Commit |
 |---|---|---|---|---|---|---|---|---|---|
 | H1 | < 2026-12-02 | Riwayat | Kalibrasi ERA5 dengan altimeter IMOS | tambah | 2 · Kalibrasi ERA5–IMOS | #1 | berhasil | Masuk alur utama. Bias −0,10 → −0,04 m; Hs ≥ 1 m −0,28 → −0,16 m (Selat Singapura 30 tahun). | sebelum repo ini |
+| S1 | 2026-12-08 | Lokasi | Lokasi studi pindah ke Laut Kuning (pantai barat Korea) | ubah | Mulai: konfigurasi run | #7, 30 | berjalan | Lokasi ditetapkan 2026-12-08; peta, inventaris buoy, dan lintasan altimeter dibuat (tab Penelitian). Domain belum diputuskan. | — |
 | F0a | 2026-12-08 | 0 | Run acuan ulang + arsip data beku | tambah | 8 · Validasi | #8, 35 | rencana | — | — |
 | F0b | 2026-12-08 | 0 | Catat versi & tanggal unduh ERA5/IMOS | ubah | ERA5 per jam per sisi laut | #8 | rencana | — | — |
 | F0c | 2026-12-08 | 0 | Cek konvergensi SWAN per kasus | ubah | 5b · SWAN stasioner | #17 | rencana | — | — |
@@ -150,6 +154,14 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 - **Konsep yang perlu dipahami:** Quantile mapping, kolokasi satelit–model (tab Metode tahap 2).
 - **Ukuran berhasil:** Bias satelit mengecil di tahun uji (ganjil) yang tidak dipakai melatih.
 - **Hasil:** Masuk alur utama. Bias −0,10 → −0,04 m; Hs ≥ 1 m −0,28 → −0,16 m (Selat Singapura 30 tahun).
+
+### S1 · Lokasi studi pindah ke Laut Kuning (pantai barat Korea)
+
+- **Status:** berjalan · **masuk di:** Mulai: konfigurasi run (mengubah) · **batasan:** #7, 30
+- **Masalah:** Perairan Indonesia tidak punya buoy gelombang, jadi metode tidak bisa divalidasi in situ di sana. Laut Kuning punya 36 buoy tetap KMA (2007–2026) dengan Hs, Tp, dan arah.
+- **Konsep yang perlu dipahami:** Lokasi analog: Laut Kuning dangkal, semi-tertutup, pasut besar (mirip Laut Jawa), tetapi beriklim sedang dengan musim dingin kuat dan topan. Desain uji: buoy lepas pantai menguji forcing ERA5, buoy di dalam domain menguji hasil downscaling.
+- **Ukuran berhasil:** Domain dipilih bersama dari peta S1-01 (kandidat A Teluk Gyeonggi atau C barat daya) dengan syarat: ≥ 2 buoy aktif di dalam domain, ≥ 1 buoy lepas pantai dekat batas, ukuran ≤ ±100 km (asumsi stasioner), dan lintasan altimeter memadai (S1-03).
+- **Hasil:** Lokasi ditetapkan 2026-12-08; peta, inventaris buoy, dan lintasan altimeter dibuat (tab Penelitian). Domain belum diputuskan.
 
 ### F0a · Run acuan ulang + arsip data beku
 

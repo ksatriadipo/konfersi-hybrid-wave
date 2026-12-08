@@ -56,6 +56,15 @@ INTERVENSI = [
          konsep="Quantile mapping, kolokasi satelit–model (tab Metode tahap 2).",
          uji="Bias satelit mengecil di tahun uji (ganjil) yang tidak dipakai melatih.",
          hasil="Masuk alur utama. Bias −0,10 → −0,04 m; Hs ≥ 1 m −0,28 → −0,16 m (Selat Singapura 30 tahun).", commit="sebelum repo ini"),
+    dict(id="S1", tanggal="2026-12-08", fase="Lokasi", judul="Lokasi studi pindah ke Laut Kuning (pantai barat Korea)", tipe="ubah", target="S0",
+         batasan="7, 30", status="berjalan",
+         masalah="Perairan Indonesia tidak punya buoy gelombang, jadi metode tidak bisa divalidasi in situ di sana. "
+                 "Laut Kuning punya 36 buoy tetap KMA (2007–2026) dengan Hs, Tp, dan arah.",
+         konsep="Lokasi analog: Laut Kuning dangkal, semi-tertutup, pasut besar (mirip Laut Jawa), tetapi beriklim sedang dengan "
+                "musim dingin kuat dan topan. Desain uji: buoy lepas pantai menguji forcing ERA5, buoy di dalam domain menguji hasil downscaling.",
+         uji="Domain dipilih bersama dari peta S1-01 (kandidat A Teluk Gyeonggi atau C barat daya) dengan syarat: ≥ 2 buoy aktif di dalam domain, "
+             "≥ 1 buoy lepas pantai dekat batas, ukuran ≤ ±100 km (asumsi stasioner), dan lintasan altimeter memadai (S1-03).",
+         hasil="Lokasi ditetapkan 2026-12-08; peta, inventaris buoy, dan lintasan altimeter dibuat (tab Penelitian). Domain belum diputuskan.", commit=""),
     dict(id="F0a", tanggal="2026-12-08", fase="0", judul="Run acuan ulang + arsip data beku", tipe="tambah", target="P9",
          batasan="8, 35", status="rencana",
          masalah="Run acuan hilang, jadi tidak ada patokan untuk menilai perbaikan apa pun.",

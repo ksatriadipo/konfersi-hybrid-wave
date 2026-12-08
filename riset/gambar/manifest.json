@@ -1,0 +1,49 @@
+[
+ {
+  "id": "S1-01",
+  "tahap": "S1 · Lokasi studi Laut Kuning",
+  "judul": "Peta regional lokasi studi",
+  "keterangan": "Batimetri GEBCO, buoy gelombang KMA dari katalog CMEMS, titik grid ERA5 0,5°, dan dua kandidat domain SWAN. Domain belum diputuskan; kandidat A (Teluk Gyeonggi) punya dua buoy di dalam domain, kandidat C (barat daya) satu.",
+  "file": "riset/gambar/s1_01_peta_regional.png",
+  "dibuat": "2026-12-08",
+  "ringkasan": {
+   "buoy": 15,
+   "aktif": 13,
+   "tidak_konsisten": [
+    "2200108"
+   ]
+  }
+ },
+ {
+  "id": "S1-02",
+  "tahap": "S1 · Lokasi studi Laut Kuning",
+  "judul": "Inventaris periode data buoy",
+  "keterangan": "Periode data tiap buoy menurut katalog. Celah data belum terlihat; perlu unduh data buoy pada tahap F1b.",
+  "file": "riset/gambar/s1_02_inventaris_buoy.png",
+  "dibuat": "2026-12-08",
+  "ringkasan": {
+   "buoy": 15
+  }
+ },
+ {
+  "id": "S1-03",
+  "tahap": "S1 · Lokasi studi Laut Kuning",
+  "judul": "Lintasan altimeter per misi",
+  "keterangan": "Titik ukur altimeter IMOS satu tahun per misi, radius kolokasi 50 km di sekitar buoy aktif, dan kandidat domain. Bahan untuk validasi multi-satelit (F1d): misi mana yang melintas dekat buoy.",
+  "file": "riset/gambar/s1_03_lintasan_altimeter.png",
+  "dibuat": "2026-12-08",
+  "ringkasan": {
+   "titik_per_misi": {
+    "JASON-3": 9346,
+    "SENTINEL-6A": 8367,
+    "SENTINEL-3A": 8321,
+    "SENTINEL-3B": 7721,
+    "CRYOSAT-2": 8077,
+    "SARAL": 7756,
+    "CFOSAT": 39618,
+    "HY-2B": 7408,
+    "SWOT": 7504
+   }
+  }
+ }
+]

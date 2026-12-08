@@ -16,6 +16,24 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.8.0] — 2026-12-08
+
+### Metode
+- **S1 — lokasi studi pindah ke Laut Kuning (pantai barat Korea)** karena perairan Indonesia tidak punya buoy gelombang.
+  - Dipilih karena ada 36 buoy tetap KMA (2007–2026) dengan Hs, Tp, dan arah.
+  - Dua kandidat domain SWAN: A (Teluk Gyeonggi) dan C (pesisir barat daya). Domain belum diputuskan; syarat pemilihannya ada di kartu S1.
+
+### Ditambahkan
+- **Gambar penelitian otomatis** (`riset/peta.py`). Setiap gambar dicatat di `riset/gambar/manifest.json` beserta tahap progresnya, lalu tampil di tab **Penelitian** dan di `PENELITIAN.md`.
+  - Kaidah kartografi tiap peta: grid koordinat, panah utara, skala batang, legenda, peta indeks, proyeksi/datum, sumber data, dan tanggal.
+  - S1-01: peta regional dengan batimetri GEBCO, buoy KMA, titik grid ERA5 0,5°, dan kandidat domain.
+  - S1-02: inventaris periode data buoy.
+  - S1-03: titik ukur altimeter IMOS tahun 2024 per misi, dengan radius kolokasi 50 km.
+- Codespaces memasang dependensi gambar (`riset/requirements.txt`) dan membuka `PENELITIAN.md`.
+
+### Catatan data
+- Posisi buoy 2200108 tidak konsisten antar katalog: 126,25°BT di indeks berkas vs 125,75°BT di indeks platform. Di peta ditandai segitiga terbalik dengan panah.
+
 ## [0.7.0] — 2026-12-08
 
 ### Ditambahkan

@@ -168,3 +168,12 @@ table.alur tr.st-gagal td,table.alur tr.st-batal td{color:var(--faint)}
 .changelog h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin:10px 0 4px}
 .changelog ul{margin:4px 0;padding-left:20px;font-size:14px}
 .changelog li{margin:2px 0}
+
+/* galeri penelitian */
+.galeri{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+@media (max-width:640px){.galeri{grid-template-columns:1fr}}
+figure.fig{margin:0;padding:10px}
+figure.fig img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+figure.fig figcaption{font-size:13px;margin-top:8px;color:var(--muted)}
+figure.fig figcaption b{color:var(--ink)}
+ul.dom{margin:8px 0 0;padding-left:18px;font-size:13.5px}

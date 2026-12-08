@@ -15,8 +15,8 @@
     "codespaces": {
       "openFiles": [
         "ALUR.md",
-        "CHANGELOG.md",
-        "BATASAN.md"
+        "PENELITIAN.md",
+        "CHANGELOG.md"
       ]
     },
     "vscode": {
@@ -24,5 +24,6 @@
         "bierner.markdown-mermaid"
       ]
     }
-  }
+  },
+  "postCreateCommand": "pip install --user -r riset/requirements.txt"
 }

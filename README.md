@@ -24,7 +24,9 @@ Rumus dirender dengan KaTeX dari cdnjs, jadi butuh internet. Tanpa internet, rum
 ## Membangun ulang
 
 ```bash
-python src/alur.py src .             # flowchart + intervensi → ALUR.md + diagram di tab Metode
+python riset/peta.py                 # gambar penelitian → riset/gambar/ + PENELITIAN.md (unduh data ke riset/cache)
+python src/galeri.py src .           # galeri tab Penelitian dari manifest gambar
+python src/alur.py src .             # flowchart + intervensi → ALUR.md + diagram di tab Alur & Log
 python src/batasan.py src .          # register batasan → BATASAN.md + tabel di tab Metode
 python src/splice_metode.py src      # sisipkan Teori, Metode, CSS, JS ke template
 python src/build.py src index.html   # tanam data → halaman jadi
@@ -46,8 +48,12 @@ Bila data riset diperbarui:
 ## Struktur
 
 ```
-index.html                  halaman jadi (mandiri, ±550 KB)
+index.html                  halaman jadi; gambar penelitian dirujuk dari riset/gambar/, jadi sajikan dari akar repo
 ALUR.md                     flowchart metode + riwayat intervensi (dihasilkan src/alur.py)
+PENELITIAN.md               gambar penelitian per tahap (dihasilkan riset/peta.py)
+riset/lokasi.json           lokasi studi aktif + kandidat domain
+riset/peta.py               pembuat gambar/peta penelitian
+riset/gambar/               gambar + manifest.json
 CHANGELOG.md                log pengembangan
 riset/buoy_cmems_asia.csv   kandidat buoy gelombang CMEMS di Asia–Australia utara
 BATASAN.md                  register asumsi & batasan (dihasilkan src/batasan.py)
