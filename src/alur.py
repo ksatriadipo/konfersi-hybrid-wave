@@ -116,7 +116,7 @@ INTERVENSI = [
                "buoy gelombang TETAP di perairan Indonesia, Selat Malaka, maupun Laut Cina Selatan bagian selatan (dicek dengan VHM0, VAVH, dan VGHS). "
                "Hanya ada beberapa drifter yang melintas singkat (Laut Sawu Jan–Mar 2024, barat Sumatra 2024–25, Laut Sulu 2022–23). Diganti F1b dan F1c.", commit=""),
     dict(id="F1b", tanggal="2026-12-08", fase="1", judul="Validasi di lokasi analog: buoy CMEMS Australia utara & Korea", tipe="tambah", target="P9",
-         batasan="7, 30", status="rencana",
+         batasan="7, 30", status="berjalan",
          masalah="Tidak ada buoy tetap di Indonesia, tetapi metode perlu diuji terhadap pengukuran in situ di perairan yang karakternya mirip.",
          konsep="Validasi di lokasi analog: rantai yang sama dijalankan di domain dengan buoy, lalu kesimpulannya dipindahkan dengan hati-hati. "
                 "Kandidat tropis: Weipa 52121 (Teluk Carpentaria, laut dangkal semi-tertutup bermonsun, 2008–2026), Goodrich Bank (Laut Timor), "
@@ -125,7 +125,7 @@ INTERVENSI = [
                 "tetapi beriklim sedang dengan musim dingin kuat dan topan), Selat Korea, dan Laut Timur. Drifter yang melintas Indonesia "
                 "hanya pelengkap: singkat dan mutunya belum dicek.",
          uji="Bias, RMSE, SI Hs dan Tp di buoy; target disepakati sebelum hasil dilihat. Daftar kandidat: riset/buoy_cmems_asia.csv.",
-         hasil="", commit=""),
+         hasil="Disetujui PI 2026-12-08 sebagai antrian 1 (REQUIRES EXPERIMENT). Langkah 1 (2026-12-09, riset/buoy.py, gambar F1b-01): di CMEMS, data Hs valid kebanyakan buoy baru mulai Sep 2023 (2200303 Apr 2025, 2200307 Okt 2025); hanya 2200102 (domain C) yang panjang, 2007–2026. Tp baru ada sejak 20 Nov 2025. Ada spike yang lolos QC good (mis. 17,8 m di 2200307, 15,0 m di 2200102).", commit=""),
     dict(id="F1c", tanggal="2026-12-08", fase="1", judul="Validasi Tp & arah dengan spektrum satelit (CMEMS 014_006)", tipe="tambah", target="P9",
          batasan="4, 7, 13", status="rencana",
          masalah="Periode dan arah ERA5 di batas belum pernah diuji; data ini juga independen dari altimeter IMOS yang dipakai kalibrasi.",

@@ -16,6 +16,18 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.11.0] — 2026-12-09
+
+### Ditambahkan
+- **F1b langkah 1: mengenali data buoy** (`riset/buoy.py`, `riset/buoy_inventaris.csv/.json`, gambar F1b-01 di tab Penelitian). Ini hanya analisis data; model tidak diubah.
+  - Tujuh buoy KMA dari berkas riwayat CMEMS: domain A (2200101, 2200303 di dalam; 2200185, 2200307 lepas pantai) dan domain C (2200102 di dalam; 2200298, 2200297 di tepi).
+  - Temuan: periode di katalog (2007–2026) **tidak sama** dengan data Hs valid.
+    - Di CMEMS, sebagian besar buoy baru punya data sejak Sep 2023; 2200303 sejak Apr 2025, 2200307 sejak Okt 2025.
+    - Hanya 2200102 (domain C) yang punya rekaman panjang, 2007–2026, dengan kelengkapan 86 %.
+  - Tp baru tersedia sejak 20 Nov 2025 di semua buoy, sehingga validasi Tp hanya bisa memakai ±1 tahun data.
+  - Ada spike Hs yang lolos QC "good" (17,8 m di 2200307; 15,0 m dan 11,0 m di 2200102). Saringan tambahan perlu diputuskan PI sebelum validasi.
+- Kartu F1b berstatus *berjalan*.
+
 ## [0.10.1] — 2026-12-09
 
 ### Ditambahkan

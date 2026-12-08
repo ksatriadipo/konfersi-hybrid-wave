@@ -94,9 +94,9 @@ flowchart TD
   F1a("✗ F1a · V̶a̶l̶i̶d̶a̶s̶i̶ i̶n̶ s̶i̶t̶u̶ (̶b̶u̶o̶y̶/̶A̶D̶C̶P̶)̶:̶ H̶s̶,̶ T̶p̶,̶ a̶r̶a̶h̶<br>dibatalkan · batasan no. 4, 7, 30")
   F1a -. menambah .-> P9
   class F1a batal
-  F1b("F1b · Validasi di lokasi analog: buoy CMEMS Australia utara & Korea<br>usulan AI · PENDING REVIEW · batasan no. 7, 30")
+  F1b("▶ F1b · Validasi di lokasi analog: buoy CMEMS Australia utara & Korea<br>berjalan · batasan no. 7, 30")
   F1b -. menambah .-> P9
-  class F1b rencana
+  class F1b berjalan
   F1c("F1c · Validasi Tp & arah dengan spektrum satelit (CMEMS 014_006)<br>usulan AI · PENDING REVIEW · batasan no. 4, 7, 13")
   F1c -. menambah .-> P9
   class F1c rencana
@@ -134,7 +134,7 @@ flowchart TD
 | F0f | 2026-12-08 | 0 | Kolokasi angin di titik angin | ubah | 2 · Kalibrasi ERA5–IMOS | #5 | usulan AI · PENDING REVIEW | — | — |
 | F0g | 2026-12-08 | 0 | Benchmark badai tetap + kurva galat vs M | tambah | 8 · Validasi | #24, 27 | usulan AI · PENDING REVIEW | — | — |
 | F1a | 2026-12-08 | 1 | ~~Validasi in situ (buoy/ADCP): Hs, Tp, arah~~ | tambah | 8 · Validasi | #4, 7, 30 | dibatalkan | Dibatalkan 2026-12-08: Konfersi tidak punya data in situ, dan katalog in situ CMEMS (013_030, 7 Des 2026) tidak memuat buoy gelombang TETAP di perairan Indonesia, Selat Malaka, maupun Laut Cina Selatan bagian selatan (dicek dengan VHM0, VAVH, dan VGHS). Hanya ada beberapa drifter yang melintas singkat (Laut Sawu Jan–Mar 2024, barat Sumatra 2024–25, Laut Sulu 2022–23). Diganti F1b dan F1c. | — |
-| F1b | 2026-12-08 | 1 | Validasi di lokasi analog: buoy CMEMS Australia utara & Korea | tambah | 8 · Validasi | #7, 30 | usulan AI · PENDING REVIEW | — | — |
+| F1b | 2026-12-08 | 1 | Validasi di lokasi analog: buoy CMEMS Australia utara & Korea | tambah | 8 · Validasi | #7, 30 | berjalan | Disetujui PI 2026-12-08 sebagai antrian 1 (REQUIRES EXPERIMENT). Langkah 1 (2026-12-09, riset/buoy.py, gambar F1b-01): di CMEMS, data Hs valid kebanyakan buoy baru mulai Sep 2023 (2200303 Apr 2025, 2200307 Okt 2025); hanya 2200102 (domain C) yang panjang, 2007–2026. Tp baru ada sejak 20 Nov 2025. Ada spike yang lolos QC good (mis. 17,8 m di 2200307, 15,0 m di 2200102). | — |
 | F1c | 2026-12-08 | 1 | Validasi Tp & arah dengan spektrum satelit (CMEMS 014_006) | tambah | 8 · Validasi | #4, 7, 13 | usulan AI · PENDING REVIEW | — | — |
 | F1d | 2026-12-08 | 1 | Validasi multi-satelit: kalibrasi & validasi dari misi berbeda | ubah | 8 · Validasi | #7, 30 | usulan AI · PENDING REVIEW | — | — |
 | F2a | 2026-12-08 | 2 | Batas spektral per partisi (HyWaves) | ubah | 5a · Syarat batas per kasus | #13, 14, 26 | usulan AI · PENDING REVIEW | — | — |
@@ -229,11 +229,11 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 
 ### F1b · Validasi di lokasi analog: buoy CMEMS Australia utara & Korea
 
-- **Status:** usulan AI · PENDING REVIEW · **masuk di:** 8 · Validasi (menambah) · **batasan:** #7, 30
+- **Status:** berjalan · **masuk di:** 8 · Validasi (menambah) · **batasan:** #7, 30
 - **Masalah:** Tidak ada buoy tetap di Indonesia, tetapi metode perlu diuji terhadap pengukuran in situ di perairan yang karakternya mirip.
 - **Konsep yang perlu dipahami:** Validasi di lokasi analog: rantai yang sama dijalankan di domain dengan buoy, lalu kesimpulannya dipindahkan dengan hati-hati. Kandidat tropis: Weipa 52121 (Teluk Carpentaria, laut dangkal semi-tertutup bermonsun, 2008–2026), Goodrich Bank (Laut Timor), Darwin/Fenton Patches dan Maningrida (Arafura), Cygnet Bay (Kimberley, pasut besar). Kandidat Korea: 36 buoy tetap KMA (2007–2026, Hs/Tp/arah) di Laut Kuning yang dangkal dan berpasut besar (analog Laut Jawa, tetapi beriklim sedang dengan musim dingin kuat dan topan), Selat Korea, dan Laut Timur. Drifter yang melintas Indonesia hanya pelengkap: singkat dan mutunya belum dicek.
 - **Ukuran berhasil:** Bias, RMSE, SI Hs dan Tp di buoy; target disepakati sebelum hasil dilihat. Daftar kandidat: riset/buoy_cmems_asia.csv.
-- **Hasil:** belum
+- **Hasil:** Disetujui PI 2026-12-08 sebagai antrian 1 (REQUIRES EXPERIMENT). Langkah 1 (2026-12-09, riset/buoy.py, gambar F1b-01): di CMEMS, data Hs valid kebanyakan buoy baru mulai Sep 2023 (2200303 Apr 2025, 2200307 Okt 2025); hanya 2200102 (domain C) yang panjang, 2007–2026. Tp baru ada sejak 20 Nov 2025. Ada spike yang lolos QC good (mis. 17,8 m di 2200307, 15,0 m di 2200102).
 
 ### F1c · Validasi Tp & arah dengan spektrum satelit (CMEMS 014_006)
 

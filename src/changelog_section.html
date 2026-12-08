@@ -1,3 +1,24 @@
+<h3>[0.11.0] — 2026-12-09</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+<b>F1b langkah 1: mengenali data buoy</b> (<code>riset/buoy.py</code>, <code>riset/buoy_inventaris.csv/.json</code>, gambar F1b-01 di tab Penelitian). Ini hanya analisis data; model tidak diubah.
+<ul><li>
+Tujuh buoy KMA dari berkas riwayat CMEMS: domain A (2200101, 2200303 di dalam; 2200185, 2200307 lepas pantai) dan domain C (2200102 di dalam; 2200298, 2200297 di tepi).
+</li><li>
+Temuan: periode di katalog (2007–2026) <b>tidak sama</b> dengan data Hs valid.
+<ul><li>
+Di CMEMS, sebagian besar buoy baru punya data sejak Sep 2023; 2200303 sejak Apr 2025, 2200307 sejak Okt 2025.
+</li><li>
+Hanya 2200102 (domain C) yang punya rekaman panjang, 2007–2026, dengan kelengkapan 86 %.
+</li></ul>
+</li><li>
+Tp baru tersedia sejak 20 Nov 2025 di semua buoy, sehingga validasi Tp hanya bisa memakai ±1 tahun data.
+</li><li>
+Ada spike Hs yang lolos QC &quot;good&quot; (17,8 m di 2200307; 15,0 m dan 11,0 m di 2200102). Saringan tambahan perlu diputuskan PI sebelum validasi.
+</li></ul>
+</li><li>
+Kartu F1b berstatus *berjalan*.
+</li></ul>
 <h3>[0.10.1] — 2026-12-09</h3>
 <h4>Ditambahkan</h4>
 <ul><li>

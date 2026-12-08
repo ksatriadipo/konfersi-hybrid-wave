@@ -1,8 +1,18 @@
 # Penelitian: gambar per tahap progres
 
-Lokasi studi: **Laut Kuning — pantai barat Korea** (lokasi ditetapkan 2026-12-08; domain SWAN belum diputuskan).
+Lokasi studi: **Laut Kuning — pantai barat Korea** (lokasi ditetapkan 2026-12-08; domain A (pengembangan) dan C (uji independen) disetujui PI 2026-12-08).
 
 Dihasilkan oleh `riset/peta.py`; jalankan ulang setelah tiap progres. Gambar yang sama tampil di tab Penelitian halaman.
+
+## F1b · Validasi dengan buoy KMA
+
+### F1b-01 · Kelengkapan data buoy di domain A dan C
+
+![Kelengkapan data buoy di domain A dan C](riset/gambar/f1b_01_kelengkapan_buoy.png)
+
+Kelengkapan bulanan Hs (QC 1–2) dari berkas riwayat CMEMS untuk tujuh buoy yang dipakai menguji domain A (pengembangan) dan C (uji independen). Menentukan periode validasi yang mungkin.
+
+_Dibuat 2026-12-09._
 
 ## S1 · Lokasi studi Laut Kuning
 
