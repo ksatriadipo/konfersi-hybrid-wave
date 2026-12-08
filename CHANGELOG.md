@@ -16,6 +16,14 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.7.0] — 2026-12-08
+
+### Ditambahkan
+- Tab **Alur & Log** di halaman: flowchart, daftar intervensi dengan kartu belajar, dan log pengembangan ini (dirender dari `CHANGELOG.md`). Sebelumnya flowchart tersembunyi di bawah tab Metode.
+- Rencana **F1d — validasi multi-satelit**:
+  - kalibrasi dan validasi memakai kelompok misi altimeter yang berbeda (leave-one-mission-out), digabung dengan pemisahan tahun;
+  - perbandingan IMOS vs produk CMEMS (CCI 014_005, CNES 014_008, NRT 014_001 termasuk versi 1 km) sebagai ukuran ketidakpastian observasi.
+
 ## [0.6.0] — 2026-12-08
 
 ### Ditambahkan

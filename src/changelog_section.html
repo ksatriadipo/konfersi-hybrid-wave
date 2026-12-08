@@ -1,0 +1,144 @@
+<h3>[versi] — YYYY-MM-DD</h3>
+<h4>Ditambahkan | Diubah | Diperbaiki | Dihapus | Metode</h4>
+<ul><li>
+apa yang berubah, kenapa, dan berkas yang tersentuh
+ ```
+</li></ul>
+<p>Bagian <b>Metode</b> dipakai untuk perubahan algoritma downscaling. Perubahan seperti itu juga wajib diterapkan di <code>backend/</code> dan di paket <code>swan_hybrid</code> (repo <code>hybrid-wave</code>), lalu dicatat di sini dengan nomor commit kedua repo.</p>
+<h3>[0.7.0] — 2026-12-08</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+Tab <b>Alur &amp; Log</b> di halaman: flowchart, daftar intervensi dengan kartu belajar, dan log pengembangan ini (dirender dari <code>CHANGELOG.md</code>). Sebelumnya flowchart tersembunyi di bawah tab Metode.
+</li><li>
+Rencana <b>F1d — validasi multi-satelit</b>:
+<ul><li>
+kalibrasi dan validasi memakai kelompok misi altimeter yang berbeda (leave-one-mission-out), digabung dengan pemisahan tahun;
+</li><li>
+perbandingan IMOS vs produk CMEMS (CCI 014_005, CNES 014_008, NRT 014_001 termasuk versi 1 km) sebagai ukuran ketidakpastian observasi.
+</li></ul>
+</li></ul>
+<h3>[0.6.0] — 2026-12-08</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+<b>Flowchart metode + riwayat intervensi</b> (<code>ALUR.md</code>, diagram di tab Metode; sumber <code>src/alur.py</code>).
+<ul><li>
+Alur utama memakai simbol standar: terminal, data, proses, dan keputusan. Keputusannya diambil dari <code>pipeline.py</code>: sisi laut terbuka, pasangan altimeter ≥ 60, kasus valid ≥ max(20; 0,8·M), peta 2D diminta.
+</li><li>
+Tiap intervensi menempel ke langkah yang diubah atau ditambah, dengan status rencana, berjalan, berhasil, gagal, atau batal. Yang gagal/batal dicoret, tidak dihapus.
+</li><li>
+Tiap intervensi punya kartu belajar (masalah, konsep, ukuran berhasil) yang disepakati sebelum dikerjakan.
+</li><li>
+Codespaces membuka <code>ALUR.md</code> lebih dulu dan memasang ekstensi Mermaid.
+</li></ul>
+</li><li>
+<code>riset/buoy_cmems_asia.csv</code>: 40 platform gelombang tetap di 25°S–35°N, 60–160°E dari katalog in situ CMEMS (013_030, 7 Des 2026).
+</li></ul>
+<h4>Metode (rencana)</h4>
+<ul><li>
+<b>F1a dibatalkan.</b> Validasi in situ di Indonesia tidak mungkin: Konfersi tidak punya data, dan CMEMS tidak memuat buoy gelombang di perairan Indonesia, Selat Malaka, atau Laut Cina Selatan.
+</li><li>
+Penggantinya:
+<ul><li>
+<b>F1b:</b> validasi di lokasi analog tropis Australia utara (Weipa 52121, Goodrich Bank, Darwin/Arafura, Kimberley).
+</li><li>
+<b>F1c:</b> validasi Tp dan arah ERA5 di batas dengan spektrum satelit CMEMS <code>WAVE_GLO_PHY_SPC_L3_MY_014_006</code> (SAR/SWIM). Isi produknya masih perlu dicek.
+</li></ul>
+</li></ul>
+<h3>[0.5.0] — 2026-12-02</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+<b>Peta solusi dari literatur</b> untuk 33 batasan non-infrastruktur. Setiap batasan dipetakan ke penelitian yang sudah
+ mengatasinya, apa yang dilakukan, implikasi untuk Konfersi, dan prioritas (Tinggi/Sedang/Rendah).
+<ul><li>
+Muncul di tab Metode (bagian &quot;Solusi dari literatur&quot;) dan di <code>BATASAN.md</code>.
+</li><li>
+Sumbernya <code>SOL</code> dan <code>REFS</code> di <code>src/batasan.py</code>; 61 rujukan (60 berDOI, 1 tesis).
+</li><li>
+Karya di luar kurasi diperiksa di Crossref: Zijlema dkk. 2012, Salmon dkk. 2015, Zijlema &amp; van der Westhuysen 2005, Dietrich dkk. 2011, Jain &amp; Chlamtac 1985.
+</li><li>
+Butir tanpa rujukan spesifik ditandai apa adanya (2, 4, 23).
+</li></ul>
+</li></ul>
+<h3>[0.4.0] — 2026-12-02</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+<b>Register asumsi &amp; batasan</b> (36 butir): 10 dari daftar awal tim, 26 tambahan hasil telaah kode pipeline.
+ Satu sumber di <code>src/batasan.py</code> yang menghasilkan <code>BATASAN.md</code> dan tabel di tab Metode (bagian &quot;Batasan&quot;).
+</li><li>
+<b>Rujukan kalibrasi</b> di tab Metode, tahap 2 (&quot;Dari mana metode ini?&quot;). Setiap komponen dipetakan ke sumbernya:
+ data IMOS (Ribal &amp; Young 2019), kolokasi (Campos dkk. 2022; Lodise dkk. 2024), pemetaan kuantil linear
+ (Campos dkk. 2022; preseden Cavaleri &amp; Sclavo 2006, Caires &amp; Sterl 2005), koreksi bergantung arah (Mínguez dkk. 2011),
+ dan urutan kalibrasi sebelum downscaling (Camus dkk. 2013). Bagian yang merupakan pilihan desain Konfersi ditandai.
+ Semua DOI dicek di Crossref.
+</li><li>
+Log pengembangan ini (<code>CHANGELOG.md</code>).
+</li></ul>
+<h3>[0.3.0] — 2026-12-02</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+Tab <b>Teori Gelombang</b> (10 bagian):
+<ul><li>
+sejarah 1687–2011 dan penurunan dasar hidrodinamika (Navier–Stokes → Laplace);
+</li><li>
+teori linear Airy, dispersi, energi dan shoaling, refraksi, nonlinear (Stokes/Ursell);
+</li><li>
+statistik gelombang acak, pembangkitan oleh angin, model numerik (CFL);
+</li><li>
+animasi, kuis, dan 32 rujukan (24 DOI dicek di Crossref).
+</li></ul>
+</li><li>
+Animasi canvas di tab Metode: alur end-to-end, quantile mapping, PCA, refraksi dan shoaling di domain contoh, permukaan laut dari spektrum, statistik streaming, dan segmen satelit.
+</li><li>
+Animasi RBF (dibangun gundukan per gundukan; leave-one-out), MDA putar otomatis dengan jangkauan.
+</li><li>
+Repo publik <code>ksatriadipo/konfersi-hybrid-wave</code> dengan konfigurasi Codespaces (server statis port 8000).
+</li></ul>
+<h4>Diubah</h4>
+<ul><li>
+Grafik digambar ulang sesuai lebar layar sehingga terbaca di HP (diuji di lebar 390 px).
+</li><li>
+Judul halaman menjadi &quot;Konfersi Hybrid Wave&quot;; tab Teori Gelombang menjadi tab pertama.
+</li></ul>
+<h4>Diperbaiki</h4>
+<ul><li>
+Cepat rambat grup di soal stasioneritas: 22 km/jam (bukan 45 km/jam, yang merupakan cepat rambat fase).
+</li><li>
+Ukuran koefisien transfer: ±20 MB untuk 4 variabel.
+</li></ul>
+<h3>[0.2.0] — 2026-12-02</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+Tab <b>Metode Konfersi Wave</b> sebagai modul belajar: 8 tahap dengan intuisi, demo interaktif (QM, PCA, MDA, JONSWAP, RBF, metrik),
+ rumus lengkap, kuis, dan pelacak progres.
+</li></ul>
+<h3>[0.1.0] — 2026-12-02</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+Halaman silsilah riset metode hibrida Camus:
+<ul><li>
+698 karya pengutip dari OpenAlex, 82 karya terkurasi dalam 11 cabang;
+</li><li>
+bibliografi dengan ekspor APA/BibTeX;
+</li><li>
+peneliti dan institusi;
+</li><li>
+peta kata kunci gaya VOSviewer.
+</li></ul>
+</li></ul>
+<h3>Riwayat sebelum log ini (tanggal persis tidak tercatat)</h3>
+<ul><li>
+Mesin downscaling hibrida dipisah dari dashboard menjadi paket mandiri <code>swan_hybrid</code> (repo <code>ksatriadipo/hybrid-wave</code>, commit <code>0043330</code>):
+<ul><li>
+terbukti identik bit demi bit dengan versi dashboard (14 tes lulus);
+</li><li>
+dilengkapi <code>TECHSPEC.md</code>.
+</li></ul>
+</li><li>
+Dokumen PDF *Hybrid Wave Downscaling – Methodology and System Specification* (25 halaman) di folder Proposal konfersi-metocean-plugin-new.
+</li><li>
+White paper tim *Konfersi-Metode-Hybrid-Wave v0.1*.
+</li><li>
+Kalibrasi ERA5 dengan altimeter IMOS (QM linear per 4 sektor arah untuk Hs, global untuk U10) ditambahkan ke pipeline, sebelum seleksi kasus.
+</li><li>
+Angka acuan Selat Singapura 1995–2024 (200 kasus, terkalibrasi): validasi silang 2D RMSE 0,042 m; vs SWAN non-stasioner RMSE 0,072 m.
+</li></ul>

@@ -7,6 +7,8 @@ if (S / "batasan_table.html").exists():
     sec = sec.replace("<!--BATASAN-->", (S / "batasan_table.html").read_text(encoding="utf-8"))
 if (S / "alur_section.html").exists():
     sec = sec.replace("<!--ALUR-->", (S / "alur_section.html").read_text(encoding="utf-8"))
+if (S / "changelog_section.html").exists():
+    sec = sec.replace("<!--CHANGELOG-->", (S / "changelog_section.html").read_text(encoding="utf-8"))
 css = (S / "metode.css").read_text(encoding="utf-8")
 
 a = t.index("<!-- ================================================================ METODE KONFERSI WAVE -->")

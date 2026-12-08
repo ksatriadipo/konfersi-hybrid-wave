@@ -97,6 +97,9 @@ flowchart TD
   F1c("F1c · Validasi Tp & arah dengan spektrum satelit (CMEMS 014_006)<br>rencana · batasan no. 4, 7, 13")
   F1c -. menambah .-> P9
   class F1c rencana
+  F1d("F1d · Validasi multi-satelit: kalibrasi & validasi dari misi berbeda<br>rencana · batasan no. 7, 30")
+  F1d -. mengubah .-> P9
+  class F1d rencana
   F2a("F2a · Batas spektral per partisi (HyWaves)<br>rencana · batasan no. 13, 14, 26")
   F2a -. mengubah .-> P5
   class F2a rencana
@@ -129,6 +132,7 @@ flowchart TD
 | F1a | 2026-12-08 | 1 | ~~Validasi in situ (buoy/ADCP): Hs, Tp, arah~~ | tambah | 8 · Validasi | #4, 7, 30 | dibatalkan | Dibatalkan 2026-12-08: Konfersi tidak punya data in situ, dan katalog in situ CMEMS (013_030, 7 Des 2026) tidak memuat buoy gelombang di perairan Indonesia, Selat Malaka, maupun Laut Cina Selatan. Diganti F1b dan F1c. | — |
 | F1b | 2026-12-08 | 1 | Validasi di lokasi analog: buoy CMEMS Australia utara | tambah | 8 · Validasi | #7, 30 | rencana | — | — |
 | F1c | 2026-12-08 | 1 | Validasi Tp & arah dengan spektrum satelit (CMEMS 014_006) | tambah | 8 · Validasi | #4, 7, 13 | rencana | — | — |
+| F1d | 2026-12-08 | 1 | Validasi multi-satelit: kalibrasi & validasi dari misi berbeda | ubah | 8 · Validasi | #7, 30 | rencana | — | — |
 | F2a | 2026-12-08 | 2 | Batas spektral per partisi (HyWaves) | ubah | 5a · Syarat batas per kasus | #13, 14, 26 | rencana | — | — |
 | F3a | 2026-12-08 | 3 | Residu muka air non-pasut (D-Flow FM) | tambah | 3 · Fitur & PCA | #10 | rencana | — | — |
 | F3b | 2026-12-08 | 3 | Medan angin sebagai prediktor | tambah | 3 · Fitur & PCA | #9 | rencana | — | — |
@@ -225,6 +229,14 @@ Setiap intervensi dibahas dulu sebelum dikerjakan: masalahnya apa, konsep yang p
 - **Masalah:** Periode dan arah ERA5 di batas belum pernah diuji; data ini juga independen dari altimeter IMOS yang dipakai kalibrasi.
 - **Konsep yang perlu dipahami:** Spektrum gelombang dari SAR Sentinel-1 dan CFOSAT SWIM (produk L3 multi-tahun WAVE_GLO_PHY_SPC_L3_MY_014_006); partisi swell. Isi dan cakupan produk perlu dicek dulu (umumnya laut terbuka, swell panjang).
 - **Ukuran berhasil:** Bias Tp dan arah ERA5 di titik batas terhadap spektrum satelit; menentukan perlu tidaknya kalibrasi periode (#4).
+- **Hasil:** belum
+
+### F1d · Validasi multi-satelit: kalibrasi & validasi dari misi berbeda
+
+- **Status:** rencana · **masuk di:** 8 · Validasi (mengubah) · **batasan:** #7, 30
+- **Masalah:** IMOS sudah multi-misi, tetapi semua misi dipakai untuk kalibrasi sekaligus validasi, jadi validasi tidak independen. Produk CMEMS lain (CCI 014_005, CNES 014_008, NRT 014_001) memproses ulang misi yang sama, sehingga hanya independen di pengolahan, bukan di pengukuran.
+- **Konsep yang perlu dipahami:** Validasi silang leave-one-mission-out: kalibrasi dengan satu kelompok misi (mis. Jason, CryoSat-2, SARAL), validasi dengan kelompok lain (mis. Sentinel-3A/B, Sentinel-6, SWOT nadir) yang tidak pernah dilihat kalibrasi, digabung dengan pemisahan tahun. Altimeter mode SAR (Sentinel-3/6, CryoSat-2) dan produk CMEMS 1 km umumnya lebih baik dekat pantai. Tetap hanya Hs (dan U10), bukan Tp atau arah.
+- **Ukuran berhasil:** Bias, RMSE, SI, slope₀ Hs pada misi uji; dibanding validasi lama yang memakai misi sama. Bila selisihnya kecil, validasi lama tidak bias; bila besar, angka validasi lama terlalu optimis. Tambahan: perbandingan IMOS vs CCI pada lintasan yang sama sebagai ukuran ketidakpastian observasi.
 - **Hasil:** belum
 
 ### F2a · Batas spektral per partisi (HyWaves)

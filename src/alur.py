@@ -120,6 +120,16 @@ INTERVENSI = [
                 "partisi swell. Isi dan cakupan produk perlu dicek dulu (umumnya laut terbuka, swell panjang).",
          uji="Bias Tp dan arah ERA5 di titik batas terhadap spektrum satelit; menentukan perlu tidaknya kalibrasi periode (#4).",
          hasil="", commit=""),
+    dict(id="F1d", tanggal="2026-12-08", fase="1", judul="Validasi multi-satelit: kalibrasi & validasi dari misi berbeda", tipe="ubah", target="P9",
+         batasan="7, 30", status="rencana",
+         masalah="IMOS sudah multi-misi, tetapi semua misi dipakai untuk kalibrasi sekaligus validasi, jadi validasi tidak independen. "
+                 "Produk CMEMS lain (CCI 014_005, CNES 014_008, NRT 014_001) memproses ulang misi yang sama, sehingga hanya independen di pengolahan, bukan di pengukuran.",
+         konsep="Validasi silang leave-one-mission-out: kalibrasi dengan satu kelompok misi (mis. Jason, CryoSat-2, SARAL), validasi dengan kelompok lain "
+                "(mis. Sentinel-3A/B, Sentinel-6, SWOT nadir) yang tidak pernah dilihat kalibrasi, digabung dengan pemisahan tahun. "
+                "Altimeter mode SAR (Sentinel-3/6, CryoSat-2) dan produk CMEMS 1 km umumnya lebih baik dekat pantai. Tetap hanya Hs (dan U10), bukan Tp atau arah.",
+         uji="Bias, RMSE, SI, slope₀ Hs pada misi uji; dibanding validasi lama yang memakai misi sama. Bila selisihnya kecil, validasi lama tidak bias; "
+             "bila besar, angka validasi lama terlalu optimis. Tambahan: perbandingan IMOS vs CCI pada lintasan yang sama sebagai ukuran ketidakpastian observasi.",
+         hasil="", commit=""),
     dict(id="F2a", tanggal="2026-12-08", fase="2", judul="Batas spektral per partisi (HyWaves)", tipe="ubah", target="P5",
          batasan="13, 14, 26", status="rencana",
          masalah="Satu puncak JONSWAP dan Tp = Tm−1,0/0,90 untuk semua kondisi; laut bimodal dipaksa satu puncak.",
@@ -277,6 +287,61 @@ def section() -> str:
     </script>'''
 
 
+def changelog_html(path: Path) -> str:
+    """CHANGELOG.md → HTML sederhana (judul ##/###, daftar bertingkat, **tebal**, `kode`, [tautan](url))."""
+    e = html.escape
+
+    def inline(t: str) -> str:
+        t = e(t)
+        t = __import__("re").sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+        t = __import__("re").sub(r"`([^`]+)`", r"<code>\1</code>", t)
+        return __import__("re").sub(r"\[([^\]]+)\]\(([^)]+)\)", r"<a href='\2'>\1</a>", t)
+
+    out, depth, para = [], 0, []
+
+    def close_lists(to=0):
+        nonlocal depth
+        while depth > to:
+            out.append("</li></ul>")
+            depth -= 1
+
+    def flush():
+        if para:
+            out.append("<p>" + inline(" ".join(para)) + "</p>")
+            para.clear()
+
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start = next((i for i, l in enumerate(lines) if l.startswith("## [")), 0)   # lewati pendahuluan
+    for l in lines[start:]:
+        s = l.strip()
+        if l.startswith("## ") or l.startswith("### ") or s == "---" or not s:
+            flush()
+            close_lists()
+            if l.startswith("## "):
+                out.append(f"<h3>{inline(l[3:])}</h3>")
+            elif l.startswith("### "):
+                out.append(f"<h4>{inline(l[4:])}</h4>")
+            continue
+        if s.startswith("- "):
+            flush()
+            lvl = (len(l) - len(l.lstrip())) // 2 + 1
+            if lvl > depth:
+                while depth < lvl:
+                    out.append("<ul><li>")
+                    depth += 1
+            else:
+                close_lists(lvl)
+                out.append("</li><li>")
+            out.append(inline(s[2:]))
+        elif depth:
+            out.append(" " + inline(s))
+        else:
+            para.append(s)
+    flush()
+    close_lists()
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
     src = Path(sys.argv[1])
     ids = {i for i, _, _ in NODES}
@@ -292,5 +357,8 @@ if __name__ == "__main__":
         seen.add(v["id"])
     (src / "alur_section.html").write_text(section(), encoding="utf-8", newline="\n")
     if len(sys.argv) > 2:
-        (Path(sys.argv[2]) / "ALUR.md").write_text(md(), encoding="utf-8", newline="\n")
+        root = Path(sys.argv[2])
+        (root / "ALUR.md").write_text(md(), encoding="utf-8", newline="\n")
+        if (root / "CHANGELOG.md").exists():
+            (src / "changelog_section.html").write_text(changelog_html(root / "CHANGELOG.md"), encoding="utf-8", newline="\n")
     print(len(NODES), "simpul,", len(INTERVENSI), "intervensi")
