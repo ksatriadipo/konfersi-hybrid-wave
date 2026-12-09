@@ -50,6 +50,13 @@ Selisih per jam d = L4₀,₁₂₅ − L4₀,₂₅ pada jam yang sama. Target 
 Pettitt di dua titik dekat pantai, dengan lompatan rata-rata ≤ 0,10 m/s. Patahan Pungdo (2007-03) terjadi sebelum sambungan, saat deret
 masih memakai 0,25°.
 
+## Keputusan PI (2026-12-09)
+
+- Koreksi lompatan (geser rata-rata atau per kuantil) **ditolak**: "Gak usah deh, malah jadi aneh".
+- L4 **dipakai apa adanya**: "Pake yang 1 aja".
+
 ## Penyimpangan
 
-Tidak ada.
+**Ada, atas keputusan PI.** Menurut aturan di atas, sambungan tidak homogen. PI tetap menerima L4 tanpa koreksi karena semua lompatan
+rata-rata ≤ 0,10 m/s, kecil dibanding galat angin ERA5 terhadap buoy (RMSE ±1,5 m/s). Konsekuensinya, deret angin 30 tahun bisa memuat
+pergeseran buatan hingga ±0,1 m/s di sekitar 2007–2008 di beberapa titik dekat pantai. Hal ini dinyatakan sebagai keterbatasan di naskah.

@@ -16,6 +16,14 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.20.1] — 2026-12-09
+
+### Metode
+- **Syarat (1) DR-15 diputuskan PI.**
+  - L4 012_006 dipakai **apa adanya, tanpa koreksi sambungan**. Koreksi lompatan ditolak karena "malah jadi aneh".
+  - Penyimpangan dari aturan pra-registrasi homogenitas dicatat di `UJI_HOMOGENITAS.md`: lompatan ≤ 0,10 m/s diterima sebagai keterbatasan.
+  - DR-15 tetap REQUIRES EXPERIMENT sampai syarat (2), uji angin di lebih banyak buoy, selesai.
+
 ## [0.20.0] — 2026-12-09
 
 ### Ditambahkan
