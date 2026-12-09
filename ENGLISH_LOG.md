@@ -11,7 +11,7 @@ Perkiraan band hanya indikasi dari teks pendek, bukan skor resmi.
 
 | Pola | Contoh salah → benar | Muncul di |
 |---|---|---|
-| Subject–verb agreement (orang ketiga tunggal) | the method *tell* → the method **tells** · it *give* → it **gives** · computation *duplicate* → **duplicates** · ERA5 *overestimate* → **overestimates** | E-01, E-02, E-04 |
+| Subject–verb agreement (orang ketiga tunggal) | the method *tell* → the method **tells** · it *give* → it **gives** · computation *duplicate* → **duplicates** · ERA5 *overestimate* → **overestimates** · this *cause* → this **causes** | E-01, E-02, E-04, E-05 |
 | Kata kerja "to be" hilang | something wrong with → something **is** wrong with | E-01 |
 | Pasif tidak lengkap | processes that applied → processes that **were** applied · what already calculated → what **was** already calculated | E-01, E-02 |
 | Ejaan | missleading → **misleading** | E-01 |
@@ -21,6 +21,8 @@ Perkiraan band hanya indikasi dari teks pendek, bukan skor resmi.
 | Kolokasi data vs wahana | *altimetry satellites* (wahananya) → **satellite altimetry** (datanya/metodenya) | E-03 |
 | Pasif negatif | *events dont recorded* → events **were not** recorded | E-04 |
 | Kalimat tanpa subjek setelah *Based on…* | *Based on …, shows that* → **A comparison of … shows that** | E-04 |
+| **Modal + bentuk dasar** (kebalikan pola +s) | it may *covers* → it may **cover** · this may *caused* → this may **cause** / may **have caused** | E-05 |
+| *depend* tanpa kata kerja bantu | *is very depend on* → **depends heavily on** | E-05 |
 
 ---
 
@@ -157,3 +159,37 @@ Perkiraan band hanya indikasi dari teks pendek, bukan skor resmi.
 
 **Versi band 7+:**
 > Both curves are derived from ERA5, so the figure does not compare the model with the buoy. Instead, it shows that the hours for which buoy data are available were calmer than the 30-year climate: at the 1% exceedance level, Hs was 1.08 m during the buoy period, compared with 1.23 m over 1995–2024. In other words, no extreme events comparable to those in the long-term record were captured by the buoy, so its data cannot be used to assess the model under storm conditions.
+
+---
+
+## E-05 · 2026-12-09 · Mengapa ERA5 meremehkan Hs di laut semi-tertutup?
+
+**Pertanyaan:** *Describe what the bias-per-class panel (right) shows, and explain why ERA5 might underestimate Hs in this semi-enclosed sea.*
+
+**Jawaban PI:**
+> Basically, ERA5 has approximately 55 km resolution for any sea region, and it may not covers the semi-enclosed sea such as Singapore strait, Malacca strait, Sunda strait, and region near coastal. And also the bathymetry used for ERA5 not as detailed like in the reality, and this may caused deviation for the result. Physically, semi-enclosed sea has limited fetch distance, this cause the wind has not enough time and distance to build high energy wave. Therefore the hindcasting wave is very depend on that calculation, its different with the observation that catch all wave type that may be travels and cross the region that has unique bathymetry and resulting in shoaling
+
+### Sains
+- ✗ **Bagian pertama tidak dijawab:** panel kanan belum dideskripsikan. Isinya: bias hampir 0 pada Hs < 0,5 m, lalu makin negatif seiring Hs naik, sampai ±−1,6 m pada Hs 3,5–4 m. Artinya ERA5 paling meleset justru pada gelombang besar, kondisi yang paling penting untuk desain teknik.
+- ✓ **Resolusi kasar** benar. Grid gelombang ERA5 0,5° ≈ 55 km arah utara–selatan (≈ 44 km arah timur–barat di 37°LU). Selat sempit, pulau, dan garis pantai tidak terwakili dengan baik.
+- ✓ **Batimetri kasar** benar sebagai salah satu penyebab.
+- ↻ **Argumen fetch perlu diluruskan.** Fetch yang terbatas juga membatasi gelombang **nyata**; buoy pun merasakannya. Jadi fetch pendek sendiri tidak membuat ERA5 lebih rendah dari buoy. Yang membuat ERA5 lebih rendah:
+  1. Di grid kasar, bentuk fetch dan medan angin dekat pantai tidak terwakili. Sel yang bercampur daratan "memotong" fetch lebih pendek dari kenyataan.
+  2. Angin ERA5 cenderung terlalu lemah saat angin kuat. Ini sejalan dengan alasan Campos dkk. (2022) mengoreksi angin ERA5 dengan quantile mapping; klaim ini perlu dicek ulang di naskahnya sebelum dikutip.
+  3. Gelombang tinggi berasal dari angin kencang, sehingga kesalahan angin paling terasa pada Hs tinggi. Itu cocok dengan pola di panel kanan.
+- ↻ **Shoaling bukan penjelasan utama.** Incheon berada di perairan ±30–50 m; untuk gelombang 1–4 m dengan periode 5–8 s, shoaling di kedalaman itu kecil. Selisih 30 % jauh lebih besar dari efek shoaling.
+
+### Bahasa
+- ✓ Jawaban terpanjang sejauh ini, dengan gagasan yang lebih kaya. Kosakata topik bagus: *semi-enclosed sea, limited fetch, hindcasting, shoaling*. ✓ *Therefore*, *Physically* sebagai penanda wacana.
+- ✗ **Pola baru: modal + bentuk dasar.** *it may **covers*** → *may **cover***; *this may **caused*** → *may **cause*** atau *may **have caused***. Setelah *may/can/will/should*, kata kerja **tidak** diberi -s atau -ed. Ini kebalikan dari pola +s; tandanya lu mulai sadar soal +s, tapi menerapkannya di tempat yang salah (*overcorrection*).
+- ✗ *this **cause** the wind* → *this **causes*** (pola +s masih muncul).
+- ✗ *the bathymetry used for ERA5 not as detailed like in the reality* → *the bathymetry used in ERA5 **is not as detailed as** in reality* (to be hilang; *as … as*, bukan *as … like*).
+- ✗ *has not enough time* → ***does not have** enough time*; *is very depend on* → ***depends heavily on***; *its different with* → ***it differs from***.
+- ✗ *catch all wave type that may be travels* → ***captures** all wave **types** that may **travel***.
+- ✗ **Kalimat terakhir terlalu panjang** (*run-on sentence*). Pecah jadi 2–3 kalimat.
+- ✗ Nama tempat: **the Singapore Strait, the Strait of Malacca, the Sunda Strait** (pakai *the*, huruf besar).
+
+**Perkiraan:** TR 5.5 (bagian pertama terlewat) · CC 6 · LR 6.5 · GRA 5.5–6.
+
+**Versi band 7+:**
+> The right-hand panel shows that the bias becomes increasingly negative as wave height increases: it is close to zero for waves below 0.5 m but reaches about −1.6 m for waves of 3.5–4 m. In other words, the larger the waves, the more ERA5 underestimates them. One likely reason is the coarse resolution of the ERA5 wave model (about 0.5°, or roughly 50 km), which cannot resolve the coastline, islands and narrow straits of a semi-enclosed sea, so the effective fetch and the near-coast wind field are misrepresented. In addition, ERA5 winds tend to be too weak during strong-wind events, and since high waves are generated by strong winds, the error is greatest for the largest waves.
