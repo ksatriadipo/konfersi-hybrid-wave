@@ -28,7 +28,7 @@ $$K = \frac{N_\text{jam valid}}{N_\text{jam kalender}}$$
 
 *English: despiking, plausibility checks*
 
-**Kenapa dipakai.** QC penyedia data tidak menangkap semua kesalahan (Hs 15,0 m dan 17,8 m lolos flag *good*). Ada dua jenis cek: statistik (membandingkan dengan tetangga: S1, S2, S5) dan fisik (memakai variabel buoy lain: S3, S4). Saringan dipilih dari kewajaran data, **bukan** dari efeknya pada skor validasi, dan ERA5 tidak dipakai untuk menyaring buoy (agar tidak melingkar).
+**Kenapa dipakai.** QC penyedia data tidak menangkap semua kesalahan (Hs 15,0 m dan 17,8 m lolos flag *good*). Ada dua jenis cek: statistik (membandingkan dengan tetangga: S1, S2, S5) dan fisik (memakai variabel buoy lain: S3, S4). Saringan dipilih dari kewajaran data, **bukan** dari efeknya pada skor validasi, dan ERA5 tidak dipakai untuk menyaring buoy (agar tidak melingkar). **Dipakai (DR-49, disetujui PI 2026-12-09): S1 + S4.** S1 termasuk keluarga *spike test* berbasis tetangga (median bergerak), S4 termasuk *plausibility/range test* fisik. Kedua kategori ini ada di manual QC gelombang U.S. IOOS QARTOD (2015), tetapi ambang 3 m, ±3 jam, dan 20 s adalah usulan AI untuk Laut Kuning, bukan dari manual itu (isinya belum dibaca).
 
 #### S1 · Median-absolut > 3 m
 

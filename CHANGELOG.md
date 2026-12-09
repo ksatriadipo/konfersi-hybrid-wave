@@ -16,6 +16,16 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.16.1] — 2026-12-09
+
+### Metode
+- **DR-49 APPROVED (PI: "Boleh S1 + S4")**: saringan buoy tambahan terdiri atas S1 (Hs menyimpang > 3 m dari median ±3 jam) dan S4 (jam dengan Tp ≥ 20 s).
+  - Hasil validasi selanjutnya dilaporkan dengan dan tanpa saringan.
+  - Hasil F1b-04 tanpa saringan tetap tercatat.
+- Matriks literatur: U.S. IOOS QARTOD (2015) ditambahkan dengan tingkat *metadata*.
+  - Manual ini memuat kategori uji spike dan uji rentang, tetapi isinya belum dibaca.
+  - Ambang kita bukan dari manual ini.
+
 ## [0.16.0] — 2026-12-09
 
 ### Ditambahkan

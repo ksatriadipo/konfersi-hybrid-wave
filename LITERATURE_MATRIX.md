@@ -6,6 +6,7 @@ Klaim yang bersandar pada rujukan bertingkat *dikutip* atau *metadata* belum bol
 
 | Rujukan | DOI | Tingkat | Mendukung keputusan | Tidak mendukung / berbeda | Catatan |
 |---|---|---|---|---|---|
+| U.S. IOOS (2015) Manual for Real-Time Quality Control of In-Situ Surface Wave Data, v2.0 (QARTOD) | — | metadata | DR-49 sebagian (kategori uji spike dan uji rentang ada di manual) | — | Keberadaan dokumen dan daftar uji dicek lewat penelusuran web 2026-12-09; isi dan ambangnya belum dibaca. Uji spike QARTOD ditujukan untuk deret elevasi mentah, bukan Hs per jam; ambang S1/S4 kita BUKAN dari manual ini. |
 | Camus, Mendez, Medina, Tomas & Izaguirre (2013) Coastal Eng. 72:56–68 | [10.1016/j.coastaleng.2012.09.002](https://doi.org/10.1016/j.coastaleng.2012.09.002) | penuh | DR-01, DR-10, DR-19–DR-23, DR-26, DR-34–DR-36 | DR-02–DR-05, DR-13, DR-14, DR-24 (C13 memakai M = 500), DR-27 | Kalibrasi pangkat a(θ)·Hs^b(θ); spektrum batas per node; 4 node angin; validasi buoy. |
 | Camus, Mendez & Medina (2011b) Coastal Eng. 58:851–862 | [10.1016/j.coastaleng.2011.05.007](https://doi.org/10.1016/j.coastaleng.2011.05.007) | abstrak | DR-01, DR-24 (galat kecil di M ≈ 100), DR-40 (banding SWAN penuh) | — | Naskah lengkap belum dibaca. |
 | Camus, Mendez, Medina & Cofiño (2011a) Coastal Eng. 58:453–462 | [10.1016/j.coastaleng.2011.02.003](https://doi.org/10.1016/j.coastaleng.2011.02.003) | abstrak | DR-23 (MDA menangkap tepi/ekstrem) | — | Naskah lengkap belum dibaca. |

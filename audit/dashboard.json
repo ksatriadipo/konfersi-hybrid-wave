@@ -185,8 +185,8 @@
    ],
    "paham_pi": "belum dikonfirmasi",
    "n_keputusan": 6,
-   "pending": 4,
-   "approved": 1,
+   "pending": 3,
+   "approved": 2,
    "eksperimen": 3,
    "unj": 2,
    "ai": 5
@@ -1009,7 +1009,7 @@
    "antrian": null
   },
   {
-   "status": "PENDING REVIEW",
+   "status": "APPROVED",
    "id": "DR-49",
    "komp": "K8",
    "judul": "Saringan spike data buoy selain QC CMEMS 1–2",
@@ -1022,7 +1022,7 @@
    "kode": "",
    "usulan_ai": "PENDING REVIEW — 5 kandidat dinilai dari kewajaran data, bukan skor (riset/spike.py, F1b-05, tab Calculation): S1 median-absolut, S2 Hampel (membuang puncak asli → tidak disarankan), S3 Hmax<Hs (efek pembulatan, kecil), S4 Tp ≥ 20 s (176 jam KOB163 Jul–Okt 2026, termasuk 17,8 m; sensor bermasalah), S5 terisolasi (hanya dihitung). Usulan AI: S1 + S4, laporkan dengan & tanpa saringan",
    "eksperimen": "tidak ada — pilihan berdasarkan kewajaran data; skor validasi tidak dipakai untuk memilih",
-   "catatan_pi": "",
+   "catatan_pi": "PI 2026-12-09: \"Boleh S1 + S4\" → buang Hs yang menyimpang > 3 m dari median ±3 jam (S1) dan jam dengan Tp ≥ 20 s (S4); dipilih dari kewajaran data, bukan skor; hasil validasi dilaporkan dengan & tanpa saringan.",
    "antrian": null
   }
  ],

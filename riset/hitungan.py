@@ -201,7 +201,10 @@ def bangun(D):
     spk = ent(id="spike", judul="Deteksi spike & cek kewajaran", en="despiking, plausibility checks",
               kenapa="QC penyedia data tidak menangkap semua kesalahan (Hs 15,0 m dan 17,8 m lolos flag <i>good</i>). Ada dua jenis cek: statistik "
                      "(membandingkan dengan tetangga: S1, S2, S5) dan fisik (memakai variabel buoy lain: S3, S4). Saringan dipilih dari kewajaran data, "
-                     "<b>bukan</b> dari efeknya pada skor validasi, dan ERA5 tidak dipakai untuk menyaring buoy (agar tidak melingkar).",
+                     "<b>bukan</b> dari efeknya pada skor validasi, dan ERA5 tidak dipakai untuk menyaring buoy (agar tidak melingkar). "
+                     "<b>Dipakai (DR-49, disetujui PI 2026-12-09): S1 + S4.</b> S1 termasuk keluarga <i>spike test</i> berbasis tetangga (median "
+                     "bergerak), S4 termasuk <i>plausibility/range test</i> fisik. Kedua kategori ini ada di manual QC gelombang U.S. IOOS QARTOD (2015), "
+                     "tetapi ambang 3 m, ±3 jam, dan 20 s adalah usulan AI untuk Laut Kuning, bukan dari manual itu (isinya belum dibaca).",
               batas="Saringan yang terlalu agresif membuang puncak asli, sehingga ekstrem tampak lebih kecil. Saringan yang terlalu longgar membiarkan "
                     "spike merusak P99. Dua badai asli (Incheon Nov 2023, KOB163 Jan 2026) dipakai sebagai cek: tidak ada kandidat yang membuangnya.",
               dipakai=[("F1b-05", "#penelitian"), ("DR-49", "#dr=DR-49")],
