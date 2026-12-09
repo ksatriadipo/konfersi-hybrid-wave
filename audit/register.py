@@ -192,9 +192,10 @@ KEPUTUSAN = [
       eksperimen="tidak ada — pilihan berdasarkan kewajaran data; skor validasi tidak dipakai untuk memilih"),
     D(id="DR-50", komp="K8", judul="Definisi Hs buoy KMA (H1/3 zero-crossing) vs Hm0 spektral model: dikonversi atau tidak",
       nilai="belum dikonversi (dibandingkan apa adanya)", asal=["AI", "UNJ"],
-      bukti="Kang dkk. (2015): Hs KMA = rata-rata sepertiga gelombang tertinggi (KMA 2014b). ERA5, WAVERYS, dan SWAN memakai Hm0 = 4√m0. "
-            "Di perairan dalam Hm0 ≈ 1,05 × H1/3 [AI, perlu rujukan]; di perairan dangkal rasionya berubah.", kode="",
-      usulan_ai="PENDING REVIEW — usulan: laporkan validasi dengan dan tanpa konversi; cari dokumen KMA 2014b dan spesifikasi buoy baru (2025)",
+      bukti="Sumber bertentangan: Kang dkk. (2015) menyebut Hs KMA = H1/3 zero-crossing (KMA 2014b); Choi dkk. (2022) menyebut buoy KMA Donghae "
+            "menghitung Hs dan Tp dari spektrum (FFT 1.024 sampel 1 Hz). Tp di berkas CMEMS bertangga (kelas frekuensi), ciri pengolahan spektral. "
+            "ERA5, WAVERYS, dan SWAN memakai Hm0 = 4√m0. Di perairan dalam Hm0 ≈ 1,05 × H1/3 [AI, perlu rujukan].", kode="",
+      usulan_ai="PENDING REVIEW — usulan: pastikan definisi per buoy (pedoman observasi KMA atau tanya KMA); sementara laporkan validasi dengan dan tanpa konversi",
       eksperimen="sensitivitas metrik F1b-03/04/07 terhadap konversi H1/3 → Hm0"),
 ]
 
@@ -234,8 +235,9 @@ LIT = [
          doi="10.17736/ijope.2022.hc26", tingkat="abstrak",
          mendukung="UJI_ANGIN: data buoy KMA berbeda ketinggian ukur dan periode rata-rata dari model, sehingga perlu konversi (profil angin NPD, DNV GL); DR-50: koreksi Hs untuk periode acuan berbeda",
          tidak="Uji angin kita belum mengoreksi periode rata-rata (buoy 10 menit vs ERA5 per jam)",
-         catatan="Metadata Crossref dan abstrak Semantic Scholar dicek 2026-12-09; teks lengkap berbayar (OnePetro 403). Klaim tinggi sensor 3,6–5,0 m "
-                 "dari teks yang ditempel PI tidak ada di abstrak; belum terverifikasi."),
+         catatan="Metadata Crossref dan abstrak dicek 2026-12-09; pendahuluan dibaca dari teks yang ditempel PI (OnePetro berbayar). Isi pendahuluan: "
+                 "buoy gelombang KMA Donghae memberi Hs 17 menit (1.024 sampel 1 Hz, transformasi Fourier → Hs dan Tp spektral) dan angin 10 menit "
+                 "di ±5 m dari draft; interval 30 menit atau 1 jam. Bertentangan dengan Kang dkk. (2015) soal definisi Hs (H1/3)."),
     dict(ref="Kang, Seuk, Bang & Kim (2015) Seasonal characteristics of sea surface winds and significant wave heights observed by marine meteorological buoys and lighthouse AWSs near the Korean Peninsula. J. Environ. Sci. Int. 24(3):291–302",
          doi="10.5322/JESI.2015.24.3.291", tingkat="abstrak",
          mendukung="UJI_ANGIN: tinggi sensor angin buoy KMA 4,3/3,6 m (Deokjeokdo, Chilbaldo, dst.) dan 4,4/3,9 m (Laut Timur, Jeju), sehingga asumsi 4 m tepat",

@@ -44,3 +44,5 @@ Tidak ada. Catatan setelah uji (2026-12-09): Kang dkk. (2015) melaporkan tinggi 
 
 
 Catatan kedua (2026-12-09): uji ini **tidak** mengoreksi perbedaan periode rata-rata. Angin buoy KMA adalah rata-rata 10 menit (Kang dkk. 2015), sedangkan ERA5 adalah nilai model per jam. Choi dkk. (2022) mengonversi keduanya dengan profil angin NPD (DNV GL). Koreksi ini kemungkinan sedikit mengurangi bias negatif ERA5 di angin kuat; besarnya belum dihitung.
+
+Catatan ketiga (2026-12-09): Choi dkk. (2022) melaporkan anemometer buoy KMA Donghae ±5 m dari draft. Nilai ini di batas atas rentang sensitivitas (3–5 m); urutan produk pada z = 5 m sama dengan pada z = 4 m, jadi kesimpulan tidak berubah.

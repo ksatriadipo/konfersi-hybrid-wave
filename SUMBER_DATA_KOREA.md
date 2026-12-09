@@ -65,3 +65,12 @@ Sumber: Kang dkk. (2015), J. Environ. Sci. Int. 24(3):291–302, doi:10.5322/JES
 - **Angin**: rata-rata vektor 10 menit sebelum jam tepat, dari sampel 1 detik.
 - **Hs KMA = H1/3**, yaitu rata-rata sepertiga gelombang tertinggi (zero-crossing), merujuk KMA 2014b. Ini menjawab pertanyaan terbuka di atas, setidaknya untuk buoy generasi itu. Model memakai Hm0 → keputusan **DR-50**.
 - Buoy yang dipasang 2015 ke atas (Incheon 22185, Pungdo, KOB163) tidak ada di tabel; spesifikasinya belum diketahui.
+
+## Pembaruan 2026-12-09: Choi dkk. (2022), pendahuluan (teks dari PI)
+
+Choi dkk. (2022), Int. J. Offshore Polar Eng. 32(1):97–106, doi:10.17736/ijope.2022.hc26, tentang buoy gelombang KMA di ladang gas Donghae (Laut Timur):
+- Hs dihitung untuk **17 menit**: 1.024 sampel pada 1 Hz dianalisis dengan transformasi Fourier → **Hs dan Tp spektral**.
+- Angin: rata-rata **10 menit** pada **±5 m** dari draft buoy; interval pencatatan 30 menit atau 1 jam.
+
+**Bertentangan dengan Kang dkk. (2015)** yang menyebut Hs KMA = H1/3 zero-crossing. Kemungkinan berbeda per jenis/generasi buoy, atau KMA
+menghitung keduanya. Status: belum terselesaikan (DR-50). Tinggi anemometer kini didukung dua sumber: 3,6–4,4 m (Kang 2015) dan ±5 m (Choi 2022).

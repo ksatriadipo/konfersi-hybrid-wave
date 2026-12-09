@@ -1036,9 +1036,9 @@
     "AI",
     "UNJ"
    ],
-   "bukti": "Kang dkk. (2015): Hs KMA = rata-rata sepertiga gelombang tertinggi (KMA 2014b). ERA5, WAVERYS, dan SWAN memakai Hm0 = 4√m0. Di perairan dalam Hm0 ≈ 1,05 × H1/3 [AI, perlu rujukan]; di perairan dangkal rasionya berubah.",
+   "bukti": "Sumber bertentangan: Kang dkk. (2015) menyebut Hs KMA = H1/3 zero-crossing (KMA 2014b); Choi dkk. (2022) menyebut buoy KMA Donghae menghitung Hs dan Tp dari spektrum (FFT 1.024 sampel 1 Hz). Tp di berkas CMEMS bertangga (kelas frekuensi), ciri pengolahan spektral. ERA5, WAVERYS, dan SWAN memakai Hm0 = 4√m0. Di perairan dalam Hm0 ≈ 1,05 × H1/3 [AI, perlu rujukan].",
    "kode": "",
-   "usulan_ai": "PENDING REVIEW — usulan: laporkan validasi dengan dan tanpa konversi; cari dokumen KMA 2014b dan spesifikasi buoy baru (2025)",
+   "usulan_ai": "PENDING REVIEW — usulan: pastikan definisi per buoy (pedoman observasi KMA atau tanya KMA); sementara laporkan validasi dengan dan tanpa konversi",
    "eksperimen": "sensitivitas metrik F1b-03/04/07 terhadap konversi H1/3 → Hm0",
    "catatan_pi": "",
    "antrian": null

@@ -16,6 +16,14 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.19.3] — 2026-12-09
+
+### Diubah
+- Pendahuluan Choi dkk. (2022) dari teks yang ditempel PI:
+  - Buoy KMA Donghae: anemometer ±5 m dan angin rata-rata 10 menit.
+  - **Hs dan Tp dihitung dari spektrum** (FFT 1.024 sampel 1 Hz). Ini bertentangan dengan Kang dkk. (2015), yang menyebut H1/3.
+  - Bukti DR-50 diperbarui; tetap PENDING. Tinggi 5 m terverifikasi dan berada dalam rentang sensitivitas uji angin, sehingga kesimpulannya tidak berubah.
+
 ## [0.19.2] — 2026-12-09
 
 ### Ditambahkan
