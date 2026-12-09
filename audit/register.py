@@ -224,6 +224,11 @@ for _d in KEPUTUSAN:
 # ---------------------------------------------------------------- matriks literatur
 # tingkat: "penuh" = naskah lengkap dibaca; "abstrak" = abstrak/metadata; "dikutip" = hanya lewat kutipan di naskah lain; "metadata" = Crossref saja
 LIT = [
+    dict(ref="Fanti, Ferreira, Kümmerer & Loureiro (2023) Improved estimates of extreme wave conditions in coastal areas from calibrated global reanalyses. Commun. Earth Environ.",
+         doi="10.1038/s43247-023-00819-0", tingkat="abstrak",
+         mendukung="F1b-03/F1b-04: ERA5 meremehkan Hs pada persentil tinggi di pesisir (dari ringkasan: 326 buoy pesisir, bias relatif negatif di atas P95 pada 78 % lokasi)",
+         tidak="Kalibrasinya memakai buoy in situ, bukan altimeter",
+         catatan="Metadata dicek Crossref 2026-12-09; isi dari ringkasan penelusuran web, naskah belum dibaca."),
     dict(ref="U.S. IOOS (2015) Manual for Real-Time Quality Control of In-Situ Surface Wave Data, v2.0 (QARTOD)", doi="", tingkat="penuh",
          mendukung="DR-49: S1 sejalan dengan Test 20 Rate of Change (wajib; |Hs(n) − Hs(n−1)| > MAXHSDIFF, contoh 2 m, 'can also be considered a spike test'); "
                    "S4 sejalan dengan Test 18 Low-Frequency Energy (wajib) dan Test 19 rentang periode (contoh MAXWP 16 s)",

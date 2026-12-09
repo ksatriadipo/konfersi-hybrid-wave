@@ -16,6 +16,14 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.17.1] — 2026-12-09
+
+### Ditambahkan
+- Penelusuran awal literatur kalibrasi ERA5 dengan altimeter IMOS (`RESEARCH_GAP_CANDIDATES.md`). Matriks literatur: + Fanti dkk. (2023), tingkat abstrak, metadata dicek di Crossref.
+- Temuan yang perlu diverifikasi:
+  - IMOS dikalibrasi terhadap buoy > 50 km dari pantai.
+  - ERA5 mengasimilasi Hs altimeter.
+
 ## [0.17.0] — 2026-12-09
 
 ### Metode

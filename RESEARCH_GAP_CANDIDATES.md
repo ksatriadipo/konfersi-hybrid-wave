@@ -34,3 +34,17 @@ Tingkat bukti mengikuti [LITERATURE_MATRIX](LITERATURE_MATRIX.md): [naskah] diba
 - G-04 sampai G-07, G-09, dan G-10 kemungkinan besar **bukan kebaruan ilmiah**, melainkan langkah mendekatkan model ke praktik yang sudah mapan. Nilainya ada pada mutu model, bukan pada klaim kebaruan.
 - Kandidat yang paling mungkin menjadi kontribusi ilmiah adalah G-01 sampai G-03. Ketiganya masih AI HYPOTHESIS dan bisa gugur setelah penelusuran literatur.
 - Tidak ada kandidat yang boleh dikerjakan sebelum keputusan terkait di [register](METHODOLOGICAL_DECISION_REGISTER.md) ditinjau PI.
+
+## Penelusuran awal 2026-12-09 (belum sistematis)
+
+Pertanyaan PI: adakah penelitian yang mengkalibrasi ERA5 dengan IMOS, dan bagaimana hasilnya?
+
+| Penelitian | Tingkat baca | Isi yang relevan |
+|---|---|---|
+| Campos dkk. (2022) | naskah | Mengkalibrasi **angin** ERA5 dengan altimeter dan scatterometer IMOS; buoy disisakan untuk penilaian akhir, desain yang sama dengan kita. LR baik untuk angin lemah–sedang, QM lebih baik untuk persentil atas (> 15 m/s). |
+| Lodise dkk. (2024) | naskah | **Menilai** (bukan mengkalibrasi) Hs dan angin ERA5 dengan altimeter IMOS dalam siklon ekstratropis: Hs dan angin diremehkan di pusat badai (bias hingga 8 % untuk Hs dan 45 % untuk angin); sumber galat utama adalah angin. |
+| Fanti dkk. (2023) | abstrak | ERA5 meremehkan Hs ekstrem di 326 buoy pesisir; kalibrasi memakai buoy. |
+| Ribal & Young (2019) | ringkasan penelusuran | Kalibrasi tiap misi altimeter memakai buoy yang berjarak **> 50 km dari pantai**, sehingga kalibrasi IMOS belum tentu berlaku di laut semi-tertutup. |
+| ERA5 mengasimilasi Hs altimeter | ringkasan penelusuran | ERA5 dan IMOS tidak sepenuhnya independen. Perlu dicek di Hersbach dkk. (2020). |
+
+**Belum ditemukan** studi yang mengkalibrasi **Hs** ERA5 dengan IMOS di laut semi-tertutup lalu memvalidasinya dengan buoy independen. Ini mendukung G-01/G-02 sebagai kandidat, tetapi **belum** membuktikan kebaruan: penelusurannya hanya dua kueri web, belum Scopus/WoS.
