@@ -15,6 +15,8 @@ if (S / "dashboard_section.html").exists():
     sec = sec.replace("<!--DASHBOARD-->", (S / "dashboard_section.html").read_text(encoding="utf-8"))
 if (S / "docs_section.html").exists():
     sec = sec.replace("<!--DOKUMEN-->", (S / "docs_section.html").read_text(encoding="utf-8"))
+if (S / "calc_section.html").exists():
+    sec = sec.replace("<!--CALC-->", (S / "calc_section.html").read_text(encoding="utf-8"))
 css = (S / "metode.css").read_text(encoding="utf-8")
 
 a = t.index("<!-- ================================================================ METODE KONFERSI WAVE -->")

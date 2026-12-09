@@ -8,6 +8,7 @@ HTML mandiri, [`index.html`](index.html).
 | **Teori Gelombang** | Sejarah 1687–2011, dasar hidrodinamika (Navier–Stokes → Laplace), teori linear Airy, dispersi, energi, shoaling dan pecah, refraksi, gelombang nonlinear, statistik gelombang acak, pembangkitan oleh angin, dan model numerik (CFL). Setiap bagian punya animasi atau kalkulator, soal cek pemahaman, dan sumber. |
 | **Metode Konfersi Wave** | Rantai ERA5 → kalibrasi QM → PCA → MDA → SWAN stasioner → RBF → peta dan statistik → validasi. Setiap tahap dijelaskan dengan intuisi, animasi, demo interaktif, dan rumus lengkap. |
 | **Dashboard Riset** | Research Phase 0: status komponen, pemahaman PI, verifikasi, dan register 47 keputusan metodologis (semua PENDING REVIEW). |
+| **Calculation** | Setiap metode hitung riset (bab → metode → turunan): kenapa dipakai, rumus, dan contoh hitungan nyata dari data buoy/ERA5/satelit; tautan `#calc=rmse`. Metode baru ditambahkan di `riset/hitungan.py` sebelum dipakai di analisis. |
 | **Dokumen** | Semua dokumen Markdown repo (brief dan deliverable Phase 0, alur, batasan, log) dibaca langsung di halaman; tautan `#doc=NAMA`. |
 | **Ringkasan riset, Silsilah, Peta kata kunci, Bibliografi, Peneliti** | Riset yang menurunkan metode hibrida Camus dkk. (2011) sampai 2026, dihimpun dari OpenAlex dan dikurasi. |
 
@@ -29,6 +30,7 @@ Rumus dirender dengan KaTeX dari cdnjs, jadi butuh internet. Tanpa internet, rum
 python audit/worked.py               # kalkulasi manual vs kode → WORKED_CALCULATIONS.md
 python audit/register.py             # register keputusan → *_REGISTER.md, LITERATURE_MATRIX.md, dashboard.json
 python audit/dashboard_html.py       # tab Dashboard Riset
+python riset/hitungan.py             # tab Calculation + CALCULATION.md (butuh cache riset/)
 python audit/docs_html.py            # tab Dokumen (jalankan setelah semua .md diperbarui)
 python riset/peta.py                 # gambar penelitian → riset/gambar/ + PENELITIAN.md (unduh data ke riset/cache)
 python src/galeri.py src .           # galeri tab Penelitian dari manifest gambar

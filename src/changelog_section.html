@@ -1,3 +1,30 @@
+<h3>[0.15.0] — 2026-12-09</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+<b>Tab Calculation</b> (<code>riset/hitungan.py</code> → <code>src/calc_section.html</code>, versi teks <code>CALCULATION.md</code>), atas permintaan PI.
+<ul><li>
+Halaman khusus berisi setiap metode hitung yang dipakai riset, tersusun bertingkat: <b>bab → metode → turunan</b>.
+</li><li>
+Empat bab:
+<ul><li>
+*Data &amp; Quality Control*: quality flag, kelengkapan, deteksi spike, kolokasi per jam dan kolokasi satelit.
+</li><li>
+*Distribution Statistics*: persentil, peluang terlampaui, declustering, representativitas, Q–Q.
+</li><li>
+*Calibration*: QM linear → menaksir a dan b, per sektor arah, regresi vs QM; uji silang genap → ganjil.
+</li><li>
+*Validation Metrics*: bias, RMSE, SI, r, rasio P99, bias per kelas Hs.
+</li></ul>
+</li><li>
+Setiap entri memuat: kenapa dipakai, rumus, variabel, <b>contoh hitungan nyata langkah demi langkah dari data kita</b>, hasil untuk seluruh data, batasan, dan tautan ke kode/MF/keputusan. Contoh yang dipakai: 6 jam badai Incheon 27 Nov 2024, lintasan CFOSAT saat badai yang sama, dan spike nyata Chilbaldo 2011.
+</li><li>
+Angka &quot;seluruh data&quot; dihitung ulang dan dicocokkan otomatis (assert) dengan <code>riset/uji_kalibrasi_A.json</code>.
+</li><li>
+Istilah Inggris dicantumkan untuk latihan IELTS.
+</li></ul>
+</li><li>
+<code>riset/uji_kalibrasi.py</code> kini juga menyimpan pasangan kolokasi (<code>riset/kolokasi_titik_incheon.csv</code>) dan satu contoh lintasan. Hasil uji tidak berubah.
+</li></ul>
 <h3>[0.14.0] — 2026-12-09</h3>
 <h4>Metode</h4>
 <ul><li>

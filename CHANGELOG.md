@@ -16,6 +16,21 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.15.0] — 2026-12-09
+
+### Ditambahkan
+- **Tab Calculation** (`riset/hitungan.py` → `src/calc_section.html`, versi teks `CALCULATION.md`), atas permintaan PI.
+  - Halaman khusus berisi setiap metode hitung yang dipakai riset, tersusun bertingkat: **bab → metode → turunan**.
+  - Empat bab:
+    - *Data & Quality Control*: quality flag, kelengkapan, deteksi spike, kolokasi per jam dan kolokasi satelit.
+    - *Distribution Statistics*: persentil, peluang terlampaui, declustering, representativitas, Q–Q.
+    - *Calibration*: QM linear → menaksir a dan b, per sektor arah, regresi vs QM; uji silang genap → ganjil.
+    - *Validation Metrics*: bias, RMSE, SI, r, rasio P99, bias per kelas Hs.
+  - Setiap entri memuat: kenapa dipakai, rumus, variabel, **contoh hitungan nyata langkah demi langkah dari data kita**, hasil untuk seluruh data, batasan, dan tautan ke kode/MF/keputusan. Contoh yang dipakai: 6 jam badai Incheon 27 Nov 2024, lintasan CFOSAT saat badai yang sama, dan spike nyata Chilbaldo 2011.
+  - Angka "seluruh data" dihitung ulang dan dicocokkan otomatis (assert) dengan `riset/uji_kalibrasi_A.json`.
+  - Istilah Inggris dicantumkan untuk latihan IELTS.
+- `riset/uji_kalibrasi.py` kini juga menyimpan pasangan kolokasi (`riset/kolokasi_titik_incheon.csv`) dan satu contoh lintasan. Hasil uji tidak berubah.
+
 ## [0.14.0] — 2026-12-09
 
 ### Metode

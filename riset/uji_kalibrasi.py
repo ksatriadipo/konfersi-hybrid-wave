@@ -69,6 +69,16 @@ def kalibrasi(df):
         return None, dict(n=len(col), catatan="< 60 lintasan: kalibrasi dilewati (perilaku v0.1)")
     col["dir"] = df["dir"].reindex(col.time.dt.round("h")).values
     col = col.dropna()
+    # disimpan untuk contoh hitungan di tab Calculation (tidak memengaruhi kalibrasi)
+    col.to_csv(R / "kolokasi_titik_incheon.csv", index=False)
+    d = np.hypot((alt.lon - lon) * np.cos(np.deg2rad(lat)), alt.lat - lat) * calib.KM_PER_DEG
+    a = alt[(d <= 50) & (alt.distance_to_coast >= syarat_pantai * 1000) & alt.swh_adjusted.notna()].copy()
+    a["d_km"] = d[a.index]
+    a["pass"] = calib.passes(a)
+    t_contoh = col.loc[col.obs.idxmax(), "time"]  # lintasan dengan Hs satelit tertinggi (kondisi badai)
+    g = a[a["pass"] == a.loc[(a.time - t_contoh).abs().idxmin(), "pass"]]
+    g.assign(w=np.clip(1 - g.d_km / 50, 1e-3, None))[["time", "satellite", "lon", "lat", "d_km", "w", "swh_adjusted"]] \
+        .to_csv(R / "contoh_lintasan_incheon.csv", index=False)
     ev = col.time.dt.year % 2 == 0
     pdir = calib.fit_directional(col[ev].model.values, col[ev].obs.values, col[ev].dir.values)
     n_ok = sum(not v["fallback"] for v in pdir["sectors"].values())
