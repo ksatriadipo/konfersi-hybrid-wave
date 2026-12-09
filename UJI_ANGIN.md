@@ -41,3 +41,6 @@ Rasio P99 dan hasil sensitivitas tinggi anemometer dilaporkan. Bila urutan produ
 ## Penyimpangan
 
 Tidak ada. Catatan setelah uji (2026-12-09): Kang dkk. (2015) melaporkan tinggi sensor angin buoy KMA 3,6–4,4 m, sehingga asumsi 4 m dan rentang sensitivitas 3–5 m terdukung. Buoy 2015 ke atas (Incheon, Pungdo, KOB163) tidak tercakup tabel itu.
+
+
+Catatan kedua (2026-12-09): uji ini **tidak** mengoreksi perbedaan periode rata-rata. Angin buoy KMA adalah rata-rata 10 menit (Kang dkk. 2015), sedangkan ERA5 adalah nilai model per jam. Choi dkk. (2022) mengonversi keduanya dengan profil angin NPD (DNV GL). Koreksi ini kemungkinan sedikit mengurangi bias negatif ERA5 di angin kuat; besarnya belum dihitung.

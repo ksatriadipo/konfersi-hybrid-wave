@@ -16,6 +16,14 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.19.2] — 2026-12-09
+
+### Ditambahkan
+- Matriks literatur: + Choi dkk. (2022), IJOPE, doi:10.17736/ijope.2022.hc26, tingkat abstrak (teks lengkap berbayar).
+  - Makalah ini mengonversi angin dan gelombang buoy KMA ke periode acuan dan ketinggian berbeda dengan profil NPD (DNV GL).
+  - Klaim tinggi sensor 5,0 m dari teks yang ditempel PI belum terverifikasi.
+- `UJI_ANGIN.md`: batasan baru. Periode rata-rata (buoy 10 menit vs ERA5 per jam) belum dikoreksi.
+
 ## [0.19.1] — 2026-12-09
 
 ### Ditambahkan

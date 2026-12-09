@@ -230,6 +230,12 @@ for _d in KEPUTUSAN:
 # ---------------------------------------------------------------- matriks literatur
 # tingkat: "penuh" = naskah lengkap dibaca; "abstrak" = abstrak/metadata; "dikutip" = hanya lewat kutipan di naskah lain; "metadata" = Crossref saja
 LIT = [
+    dict(ref="Choi, Kim, Lee & Yuck (2022) Conversion of wind and waves with reference periods for the Donghae gas field. Int. J. Offshore Polar Eng. 32(1):97–106",
+         doi="10.17736/ijope.2022.hc26", tingkat="abstrak",
+         mendukung="UJI_ANGIN: data buoy KMA berbeda ketinggian ukur dan periode rata-rata dari model, sehingga perlu konversi (profil angin NPD, DNV GL); DR-50: koreksi Hs untuk periode acuan berbeda",
+         tidak="Uji angin kita belum mengoreksi periode rata-rata (buoy 10 menit vs ERA5 per jam)",
+         catatan="Metadata Crossref dan abstrak Semantic Scholar dicek 2026-12-09; teks lengkap berbayar (OnePetro 403). Klaim tinggi sensor 3,6–5,0 m "
+                 "dari teks yang ditempel PI tidak ada di abstrak; belum terverifikasi."),
     dict(ref="Kang, Seuk, Bang & Kim (2015) Seasonal characteristics of sea surface winds and significant wave heights observed by marine meteorological buoys and lighthouse AWSs near the Korean Peninsula. J. Environ. Sci. Int. 24(3):291–302",
          doi="10.5322/JESI.2015.24.3.291", tingkat="abstrak",
          mendukung="UJI_ANGIN: tinggi sensor angin buoy KMA 4,3/3,6 m (Deokjeokdo, Chilbaldo, dst.) dan 4,4/3,9 m (Laut Timur, Jeju), sehingga asumsi 4 m tepat",
