@@ -57,6 +57,8 @@ def baca_buoy(kode, lon, lat):
         nama = str(d.attrs.get("platform_name", "")).strip()
     df = df[np.isfinite(df.hs) & df.qc.isin([1, 2]) & (df.index <= pd.Timestamp(T_END))]
     df = df[~df.index.duplicated()]
+    if len(df) < 2:  # tidak ada data valid: dikeluarkan oleh aturan 3, tanpa saringan
+        return df, dict(var=var, nama=nama, s1=0, s4=0, s4_dipakai=laut_kuning(lon, lat))
     # DR-49: S1 di semua buoy; S4 hanya Laut Kuning
     n3 = spike.tetangga(df.hs, 3)
     with np.errstate(all="ignore"):
@@ -84,6 +86,26 @@ def era5(lon, lat):
     tn = "valid_time" if "valid_time" in ds else "time"
     df = pd.DataFrame({"hs": ds["swh"].values.ravel(), "dir": ds["mwd"].values.ravel()}, index=pd.to_datetime(ds[tn].values)).dropna()
     return df, (float(ds.longitude), float(ds.latitude))
+
+
+def era5_laut(lon, lat):
+    """Sel ERA5 terdekat; bila daratan (Hs kosong), sel laut terdekat dalam ≤ 1° (langkah grid gelombang 0,5°).
+    Penyimpangan pra-registrasi (dicatat di UJI_MULTIBUOY.md), setara aturan v0.1 yang menggeser titik batas ke laut (batasan #2)."""
+    e5, titik = era5(lon, lat)
+    if len(e5):
+        return e5, titik, 0.0
+    cand = sorted(((dx, dy) for dx in (-1, -0.5, 0, 0.5, 1) for dy in (-1, -0.5, 0, 0.5, 1) if (dx, dy) != (0, 0)),
+                  key=lambda v: np.hypot(v[0] * np.cos(np.radians(lat)), v[1]))
+    coba = set()
+    for dx, dy in cand:
+        tx, ty = round((titik[0] + dx) * 2) / 2, round((titik[1] + dy) * 2) / 2
+        if (tx, ty) in coba:
+            continue
+        coba.add((tx, ty))
+        e5, t2 = era5(tx, ty)
+        if len(e5):
+            return e5, t2, round(float(111.32 * np.hypot((t2[0] - lon) * np.cos(np.radians(lat)), t2[1] - lat)), 1)
+    return e5, titik, None
 
 
 def kalibrasi(df, lon, lat):
@@ -124,10 +146,22 @@ def satu(row):
         if len(bdf) < 8766:
             r["status"] = "dikeluarkan: < 1 tahun data valid"
         else:
-            e5, titik = era5(row.lon, row.lat)
+            e5, titik, jarak_e5 = era5_laut(row.lon, row.lat)
+            if not len(e5):
+                raise_status = "dikeluarkan: ERA5 kosong dalam 1° (daratan)"
+                r["status"] = raise_status
+                OUT.mkdir(parents=True, exist_ok=True)
+                f.write_text(json.dumps(r, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+                return r
+            r["jarak_era5_km"] = jarak_e5
             prm, kinfo = kalibrasi(e5, *titik)
             wv, sel_wv, jw = W.waverys(row.lon, row.lat)
             j = bdf.index.intersection(e5.index).intersection(wv.dropna().index)
+            if len(j) < 8766:
+                r["status"] = f"dikeluarkan: < 1 tahun jam bersama buoy–ERA5–WAVERYS ({len(j)})"
+                OUT.mkdir(parents=True, exist_ok=True)
+                f.write_text(json.dumps(r, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+                return r
             o = bdf.hs[j].values
             prod = {"ERA5 asli": W.m(o, e5.hs[j].values), "WAVERYS": W.m(o, wv[j].values)}
             if prm is not None:

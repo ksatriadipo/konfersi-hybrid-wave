@@ -44,4 +44,13 @@ bukti untuk antrian 3 (DR-13/14) dan DR-02. Tidak ada parameter yang disetel.
 
 ## Penyimpangan
 
-(Diisi bila ada, dengan alasan.)
+1. **Sel ERA5 daratan (2026-12-09).** Di 52121 Albatross Bay (Weipa), sel ERA5 gelombang terdekat (142,0°BT; 13,0°LS) adalah daratan
+   (Hs kosong), sehingga uji gagal dengan error. Diperbaiki dengan memakai **sel ERA5 laut terdekat dalam ≤ 1°** (langkah 0,5°), dan
+   jaraknya dicatat per buoy (`jarak_era5_km`). Bila tidak ada, buoy dikeluarkan ("ERA5 kosong"). Ini setara aturan v0.1 yang menggeser
+   titik batas ke laut (batasan #2). Perbaikan dibuat **sebelum** hasil buoy-buoy itu dilihat (sebelumnya hanya error).
+2. **Jam bersama < 1 tahun.** Aturan 3 kini juga diterapkan pada jam bersama buoy–ERA5–WAVERYS, bukan hanya data buoy. Buoy dengan
+   kurang dari 8.766 jam bersama dikeluarkan dengan alasan tercatat.
+3. **Buoy tanpa data valid** (mis. 4804181) dikeluarkan oleh aturan 3; sebelumnya memicu error di saringan spike.
+
+Hasil buoy yang sudah selesai sebelum perbaikan (40 buoy pertama yang diuji atau dikeluarkan) tidak dihitung ulang, karena perbaikan
+tidak mengubah jalur mereka. Empat hasil "gagal" dihapus dan dijalankan ulang.
