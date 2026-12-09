@@ -118,7 +118,7 @@ def bangun(D):
     win = [(t2[i], b2["hs"][i], b2["qc"][i]) for i in range(i2 - 3, i2 + 4)]
     tet = [h for k, (_, h, _q) in enumerate(win) if k != 3 and np.isfinite(h)]
     med = float(np.median(tet))
-    spk = ent(id="spike", judul="Deteksi spike", en="spike, outlier, despiking",
+    s1 = ent(id="spike-median", judul="S1 · Median-absolut > 3 m", en="median filter, absolute threshold",
               kenapa="Gelombang tidak bisa melonjak dari 0,2 m ke 15 m lalu kembali dalam satu jam. Lonjakan satu titik seperti itu hampir pasti galat "
                      "sensor/transmisi. Bila ikut dihitung, satu spike bisa merusak P99 dan bias kelas Hs besar.",
               rumus=[r"\text{spike}_i \iff \left| H_i - \operatorname{median}(H_{i-3},\dots,H_{i+3}) \right| > 3\ \text{m}"],
@@ -130,6 +130,82 @@ def bangun(D):
               batas="Aturan ini hanya bisa menilai titik yang punya tetangga. Spike yang terisolasi (mis. 17,8 m di KOB163, tetangganya kosong) lolos. "
                     "Ambang 3 m adalah usulan AI dan <b>belum diputuskan PI</b> (DR-49), jadi saat ini spike hanya dihitung, tidak dibuang.",
               dipakai=[("F1b-03", "#penelitian"), ("riset/validasi_era5.py", REPO + "riset/validasi_era5.py"), ("DR-49", "#dr=DR-49")])
+
+    # kandidat saringan lain (DR-49), contoh nyata dari riset/spike.py
+    import spike as SP
+    dA, fA, xA = {}, {}, {}
+    for kode in ("2200101", "2200303", "2200307"):
+        dA[kode], _ = SP.baca(kode)
+        fA[kode], xA[kode] = SP.tandai(dA[kode])
+    sj = json.loads((R / "spike_A.json").read_text(encoding="utf-8"))["hasil"]
+    hit = lambda key: ", ".join(f"{r['nama']} {r[key]}" for r in sj)  # noqa: E731
+
+    d1, x1 = dA["2200101"], xA["2200101"]
+    i = int(np.where(d1.index == pd.Timestamp("2023-10-21 07:00"))[0][0])
+    thr = max(3 * 1.4826 * x1["mad6"][i], 0.5)
+    s2 = ent(id="spike-hampel", judul="S2 · Hampel (median ± 3 MAD)", en="Hampel filter, median absolute deviation",
+             kenapa="Versi yang menyesuaikan diri dengan variasi lokal: ambang bukan angka tetap, tetapi kelipatan sebaran tetangga (MAD). "
+                    "Populer untuk deret waktu karena tidak terpengaruh nilai ekstrem.",
+             rumus=[r"\text{MAD} = \operatorname{median}\big|H_j - \operatorname{median}(H)\big|,\quad j \in \pm 6\ \text{jam}",
+                    r"\text{spike}_i \iff |H_i - \operatorname{median}| > \max\big(3 \times 1{,}4826 \times \text{MAD},\ 0{,}5\ \text{m}\big)"],
+             var=[("MAD", "simpangan absolut median tetangga", "m"), ("1,4826", "pengali agar MAD setara simpangan baku untuk data normal", "—")],
+             contoh=f"<p>Deokjeokdo, {str(d1.index[i])[:16]}: Hs ±3 jam = {', '.join(f(v, 1) for v in d1.hs.iloc[i - 3:i + 4])} m; Hmax = {f(d1.hmax.iloc[i], 1)} m.</p>"
+                    rf"$$\text{{median}}_{{\pm 6}} = {fl(x1['med6'][i], 2)},\ \text{{MAD}} = {fl(x1['mad6'][i], 2)},\ \text{{ambang}} = {fl(thr, 2)}\ \text{{m}},\quad "
+                    rf"|{fl(d1.hs.iloc[i], 1)} - {fl(x1['med6'][i], 2)}| = {fl(abs(d1.hs.iloc[i] - x1['med6'][i]), 2)} > {fl(thr, 2)} \Rightarrow \text{{ditandai}}$$"
+                    f"<p>Padahal naik-turunnya mulus dan Hmax/Hs = {f(d1.hmax.iloc[i] / d1.hs.iloc[i], 2)} wajar: ini <b>puncak asli</b>, bukan spike.</p>",
+             penuh=f"Jumlah ditandai di domain A: {hit('S2')}.",
+             batas="Hs buoy dibulatkan ke 0,1 m, sehingga MAD sering 0–0,1 m dan perubahan wajar pun dianggap menyimpang. Saringan ini cenderung "
+                   "<b>membuang puncak asli</b>, sehingga ekstrem tampak lebih kecil. Tidak disarankan.",
+             dipakai=[("riset/spike.py", REPO + "riset/spike.py"), ("DR-49", "#dr=DR-49")])
+
+    d3 = dA["2200303"]
+    i3 = int(np.where(fA["2200303"]["S3"])[0][0])
+    s3 = ent(id="spike-hmax", judul="S3 · Konsistensi Hmax dan Hs", en="Hmax/Hs ratio, Rayleigh distribution",
+             kenapa="Buoy juga mencatat gelombang tunggal tertinggi (Hmax). Menurut teori Rayleigh (Longuet-Higgins 1952), dalam rekaman ±200 gelombang "
+                    "Hmax ≈ 1,6 × Hs. Jadi Hmax lebih kecil dari Hs mustahil, dan rasio yang terlalu besar mencurigakan. Ini cek fisik yang memakai data buoy sendiri.",
+             rumus=[r"\frac{H_\text{max}}{H_s} \approx \sqrt{\frac{\ln N}{2}},\qquad N = 200 \Rightarrow \sqrt{\frac{5{,}30}{2}} = 1{,}63",
+                    r"\text{ditandai} \iff H_\text{max} < H_s"],
+             var=[("N", "jumlah gelombang dalam satu rekaman (±20 menit / ±6 s)", "—"), ("Hmax", "gelombang tunggal tertinggi (VZMX)", "m")],
+             contoh=f"<p>Median rasio Hmax/Hs di domain A = 1,50–1,54, dekat teori 1,63. Titik yang ditandai, Pungdo {str(d3.index[i3])[:16]}: "
+                    f"Hs = {f(d3.hs.iloc[i3], 1)} m, Hmax = {f(d3.hmax.iloc[i3], 1)} m.</p>",
+             penuh=f"Jumlah ditandai: {hit('S3')}. Semuanya di laut tenang (Hs 0,2–0,4 m).",
+             batas="Pada gelombang kecil, pembulatan 0,1 m bisa membuat Hmax < Hs tanpa ada kerusakan. Cek ini benar secara fisika, tetapi dampaknya kecil.",
+             dipakai=[("riset/spike.py", REPO + "riset/spike.py")])
+
+    d7 = dA["2200307"]
+    i7 = int(np.where(d7.index == pd.Timestamp("2026-10-18 16:00"))[0][0])
+    s7 = fA["2200307"]["S4"]
+    s4 = ent(id="spike-tp", judul="S4 · Tp di kelas frekuensi terendah", en="low-frequency noise, spectral peak period",
+             kenapa="Tp buoy dihitung dari frekuensi puncak spektrum, yang terbagi dalam kelas-kelas (0,035; 0,040; 0,045 Hz; …). Bila puncak jatuh di kelas "
+                    "paling rendah (Tp 20–28,6 s), yang terukur biasanya derau sensor frekuensi rendah, bukan gelombang, karena Laut Kuning yang dangkal dan "
+                    "semi-tertutup tidak menghasilkan periode setinggi itu. Energi derau itu juga ikut menaikkan Hs.",
+             rumus=[r"T_p = \frac{1}{f_p},\qquad f_p \le 0{,}05\ \text{Hz} \iff T_p \ge 20\ \text{s}",
+                    r"H_s = 4\sqrt{m_0} = 4\sqrt{\int E(f)\,df}\quad(\text{derau di } f \text{ rendah ikut menambah } m_0)"],
+             var=[("f_p", "frekuensi puncak spektrum", "Hz"), ("m_0", "momen ke-0 spektrum (luas di bawah kurva energi)", "m²")],
+             contoh=f"<p>KOB163, {str(d7.index[i7])[:16]}: Hs = {f(d7.hs.iloc[i7], 1)} m, Tp = {f(d7.tp.iloc[i7], 1)} s → f_p = 1/{f(d7.tp.iloc[i7], 1)} = "
+                    f"{f(1 / d7.tp.iloc[i7], 3)} Hz (kelas terendah). Di KOB163 ada {int(s7.sum())} jam seperti ini, seluruhnya Juli–Oktober 2026; "
+                    f"pada jam ber-Tp normal, Hs tertinggi KOB163 hanya {f(d7.hs[np.isfinite(d7.tp) & ~s7].max(), 1)} m.</p>",
+             penuh=f"Jumlah ditandai: {hit('S4')}. Di Pungdo semuanya pada laut sangat tenang (Hs 0,1–0,2 m): di situ yang rusak Tp-nya, bukan Hs-nya.",
+             batas="Tp baru tersedia sejak 20 Nov 2025, jadi cek ini tidak bisa dipakai untuk data sebelumnya. Ambang 20 s adalah usulan AI untuk Laut Kuning; "
+                   "perairan yang menerima swell samudra butuh ambang lain.",
+             dipakai=[("riset/spike.py", REPO + "riset/spike.py"), ("F1b-05", "#penelitian"), ("DR-49", "#dr=DR-49")])
+
+    s5 = ent(id="spike-isolasi", judul="S5 · Titik terisolasi", en="isolated record, unverifiable data point",
+             kenapa="Titik tanpa data lain dalam ±3 jam tidak bisa dicek dengan cara S1 atau S2. Menghitungnya menunjukkan seberapa besar bagian data yang tidak terverifikasi.",
+             rumus=[r"\text{terisolasi}_i \iff \#\{j \ne i : |t_j - t_i| \le 3\ \text{jam}\} = 0"],
+             var=[("t_i", "waktu catatan i", "jam")],
+             contoh="<p>KOB163 2026-08-08 16:00: Hs 7,2 m tanpa satu pun data dalam ±3 jam (dan Tp 22,2 s). KOB163 2026-10-18 16:00: Hs 17,8 m, juga terisolasi.</p>",
+             penuh=f"Jumlah: {hit('S5')}.",
+             batas="Terisolasi bukan bukti salah. Membuang semua titik terisolasi juga membuang data sah yang kebetulan sendirian.",
+             dipakai=[("riset/spike.py", REPO + "riset/spike.py")])
+    spk = ent(id="spike", judul="Deteksi spike & cek kewajaran", en="despiking, plausibility checks",
+              kenapa="QC penyedia data tidak menangkap semua kesalahan (Hs 15,0 m dan 17,8 m lolos flag <i>good</i>). Ada dua jenis cek: statistik "
+                     "(membandingkan dengan tetangga: S1, S2, S5) dan fisik (memakai variabel buoy lain: S3, S4). Saringan dipilih dari kewajaran data, "
+                     "<b>bukan</b> dari efeknya pada skor validasi, dan ERA5 tidak dipakai untuk menyaring buoy (agar tidak melingkar).",
+              batas="Saringan yang terlalu agresif membuang puncak asli, sehingga ekstrem tampak lebih kecil. Saringan yang terlalu longgar membiarkan "
+                    "spike merusak P99. Dua badai asli (Incheon Nov 2023, KOB163 Jan 2026) dipakai sebagai cek: tidak ada kandidat yang membuangnya.",
+              dipakai=[("F1b-05", "#penelitian"), ("DR-49", "#dr=DR-49")],
+              anak=[s1, s2, s3, s4, s5])
 
     # kolokasi jam
     raw_t = pd.to_datetime(D["bb"]["t"])

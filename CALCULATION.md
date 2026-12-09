@@ -24,13 +24,57 @@ $$\text{dipakai} \iff \text{QC} \in \{1, 2\}$$
 
 $$K = \frac{N_\text{jam valid}}{N_\text{jam kalender}}$$
 
-### Deteksi spike
+### Deteksi spike & cek kewajaran
 
-*English: spike, outlier, despiking*
+*English: despiking, plausibility checks*
+
+**Kenapa dipakai.** QC penyedia data tidak menangkap semua kesalahan (Hs 15,0 m dan 17,8 m lolos flag *good*). Ada dua jenis cek: statistik (membandingkan dengan tetangga: S1, S2, S5) dan fisik (memakai variabel buoy lain: S3, S4). Saringan dipilih dari kewajaran data, **bukan** dari efeknya pada skor validasi, dan ERA5 tidak dipakai untuk menyaring buoy (agar tidak melingkar).
+
+#### S1 · Median-absolut > 3 m
+
+*English: median filter, absolute threshold*
 
 **Kenapa dipakai.** Gelombang tidak bisa melonjak dari 0,2 m ke 15 m lalu kembali dalam satu jam. Lonjakan satu titik seperti itu hampir pasti galat sensor/transmisi. Bila ikut dihitung, satu spike bisa merusak P99 dan bias kelas Hs besar.
 
 $$\text{spike}_i \iff \left| H_i - \operatorname{median}(H_{i-3},\dots,H_{i+3}) \right| > 3\ \text{m}$$
+
+#### S2 · Hampel (median ± 3 MAD)
+
+*English: Hampel filter, median absolute deviation*
+
+**Kenapa dipakai.** Versi yang menyesuaikan diri dengan variasi lokal: ambang bukan angka tetap, tetapi kelipatan sebaran tetangga (MAD). Populer untuk deret waktu karena tidak terpengaruh nilai ekstrem.
+
+$$\text{MAD} = \operatorname{median}\big|H_j - \operatorname{median}(H)\big|,\quad j \in \pm 6\ \text{jam}$$
+
+$$\text{spike}_i \iff |H_i - \operatorname{median}| > \max\big(3 \times 1{,}4826 \times \text{MAD},\ 0{,}5\ \text{m}\big)$$
+
+#### S3 · Konsistensi Hmax dan Hs
+
+*English: Hmax/Hs ratio, Rayleigh distribution*
+
+**Kenapa dipakai.** Buoy juga mencatat gelombang tunggal tertinggi (Hmax). Menurut teori Rayleigh (Longuet-Higgins 1952), dalam rekaman ±200 gelombang Hmax ≈ 1,6 × Hs. Jadi Hmax lebih kecil dari Hs mustahil, dan rasio yang terlalu besar mencurigakan. Ini cek fisik yang memakai data buoy sendiri.
+
+$$\frac{H_\text{max}}{H_s} \approx \sqrt{\frac{\ln N}{2}},\qquad N = 200 \Rightarrow \sqrt{\frac{5{,}30}{2}} = 1{,}63$$
+
+$$\text{ditandai} \iff H_\text{max} < H_s$$
+
+#### S4 · Tp di kelas frekuensi terendah
+
+*English: low-frequency noise, spectral peak period*
+
+**Kenapa dipakai.** Tp buoy dihitung dari frekuensi puncak spektrum, yang terbagi dalam kelas-kelas (0,035; 0,040; 0,045 Hz; …). Bila puncak jatuh di kelas paling rendah (Tp 20–28,6 s), yang terukur biasanya derau sensor frekuensi rendah, bukan gelombang, karena Laut Kuning yang dangkal dan semi-tertutup tidak menghasilkan periode setinggi itu. Energi derau itu juga ikut menaikkan Hs.
+
+$$T_p = \frac{1}{f_p},\qquad f_p \le 0{,}05\ \text{Hz} \iff T_p \ge 20\ \text{s}$$
+
+$$H_s = 4\sqrt{m_0} = 4\sqrt{\int E(f)\,df}\quad(\text{derau di } f \text{ rendah ikut menambah } m_0)$$
+
+#### S5 · Titik terisolasi
+
+*English: isolated record, unverifiable data point*
+
+**Kenapa dipakai.** Titik tanpa data lain dalam ±3 jam tidak bisa dicek dengan cara S1 atau S2. Menghitungnya menunjukkan seberapa besar bagian data yang tidak terverifikasi.
+
+$$\text{terisolasi}_i \iff \#\{j \ne i : |t_j - t_i| \le 3\ \text{jam}\} = 0$$
 
 ### Kolokasi (pemasangan data)
 

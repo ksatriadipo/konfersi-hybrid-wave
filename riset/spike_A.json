@@ -1,0 +1,75 @@
+{
+ "kandidat": {
+  "S1": "median-absolut > 3 m",
+  "S2": "Hampel 3·MAD",
+  "S3": "Hmax < Hs",
+  "S4": "Tp ≥ 20 s",
+  "S5": "terisolasi ±3 jam"
+ },
+ "hasil": [
+  {
+   "kode": "2200101",
+   "nama": "Deokjeokdo",
+   "n": 23944,
+   "S1": 0,
+   "S2": 23,
+   "S3": 0,
+   "S4": 0,
+   "S5": 72,
+   "gabungan_S3_S4": 0,
+   "gabungan_semua": 95
+  },
+  {
+   "kode": "2200303",
+   "nama": "Pungdo",
+   "n": 13296,
+   "S1": 0,
+   "S2": 5,
+   "S3": 6,
+   "S4": 9,
+   "S5": 0,
+   "gabungan_S3_S4": 15,
+   "gabungan_semua": 20
+  },
+  {
+   "kode": "2200185",
+   "nama": "Incheon",
+   "n": 24838,
+   "S1": 0,
+   "S2": 3,
+   "S3": 0,
+   "S4": 0,
+   "S5": 40,
+   "gabungan_S3_S4": 0,
+   "gabungan_semua": 43,
+   "badai_asli": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 0
+   },
+   "badai_asli_jam": 57
+  },
+  {
+   "kode": "2200307",
+   "nama": "KOB163",
+   "n": 6731,
+   "S1": 1,
+   "S2": 11,
+   "S3": 1,
+   "S4": 176,
+   "S5": 10,
+   "gabungan_S3_S4": 177,
+   "gabungan_semua": 189,
+   "badai_asli": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 0
+   },
+   "badai_asli_jam": 70
+  }
+ ]
+}

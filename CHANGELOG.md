@@ -16,6 +16,18 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.16.0] — 2026-12-09
+
+### Ditambahkan
+- **DR-49: lima kandidat saringan data buoy** (`riset/spike.py`, `riset/spike_A.json`, gambar F1b-05), dievaluasi di buoy domain A.
+  - Kandidat dinilai dari **kewajaran data buoy sendiri, bukan dari efeknya pada skor validasi**, dan ERA5 tidak dipakai (agar tidak melingkar).
+  - Temuan:
+    - Hampel (S2) menandai puncak asli karena Hs dibulatkan 0,1 m.
+    - Hmax < Hs (S3) hanya terjadi di laut tenang, akibat pembulatan.
+    - **Tp ≥ 20 s (S4) menandai 176 jam KOB163, seluruhnya Juli–Oktober 2026**, termasuk Hs 17,8 m dan 8–9 m. Pada jam ber-Tp normal, Hs tertinggi KOB163 5,1 m. Kesimpulan: kemungkinan derau sensor frekuensi rendah.
+    - Dua badai asli (Incheon 6 Nov 2023, KOB163 10 Jan 2026) tidak ditandai oleh kandidat mana pun.
+- Tab Calculation: "Deteksi spike" kini punya lima turunan (S1–S5) dengan contoh nyata. Termasuk rasio Hmax/Hs teori Rayleigh (≈ 1,63; median terukur 1,50–1,54) dan Tp dari kelas frekuensi spektrum.
+
 ## [0.15.0] — 2026-12-09
 
 ### Ditambahkan

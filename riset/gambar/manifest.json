@@ -60,6 +60,44 @@
   }
  },
  {
+  "id": "F1b-05",
+  "tahap": "F1b · Validasi dengan buoy KMA",
+  "judul": "Kandidat saringan data buoy (DR-49)",
+  "keterangan": "Lima kandidat saringan diterapkan ke buoy domain A, dinilai dari kewajaran data buoy sendiri (bukan skor validasi). Dua badai asli dipakai sebagai cek: saringan yang baik tidak membuangnya.",
+  "file": "riset/gambar/f1b_05_kandidat_saringan.png",
+  "dibuat": "2026-12-09",
+  "ringkasan": {
+   "2200101": {
+    "S1": 0,
+    "S2": 23,
+    "S3": 0,
+    "S4": 0,
+    "S5": 72
+   },
+   "2200303": {
+    "S1": 0,
+    "S2": 5,
+    "S3": 6,
+    "S4": 9,
+    "S5": 0
+   },
+   "2200185": {
+    "S1": 0,
+    "S2": 3,
+    "S3": 0,
+    "S4": 0,
+    "S5": 40
+   },
+   "2200307": {
+    "S1": 1,
+    "S2": 11,
+    "S3": 1,
+    "S4": 176,
+    "S5": 10
+   }
+  }
+ },
+ {
   "id": "S1-01",
   "tahap": "S1 · Lokasi studi Laut Kuning",
   "judul": "Peta regional lokasi studi",

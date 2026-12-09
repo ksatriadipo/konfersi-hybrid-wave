@@ -185,8 +185,11 @@ KEPUTUSAN = [
     D(id="DR-49", komp="K8", judul="Saringan spike data buoy selain QC CMEMS 1–2",
       nilai="belum ada (hanya QC CMEMS)", asal=["AI", "UNJ"],
       bukti="F1b-01: Hs 15,0 m (2200102) dan 17,8 m (2200307) lolos QC good padahal jam di sekitarnya 0,2–0,4 m.", kode="",
-      usulan_ai="PENDING REVIEW — usulan: tandai titik yang menyimpang > 3 m dari median ±3 jam; laporkan hasil dengan & tanpa saringan",
-      eksperimen="sensitivitas metrik validasi terhadap saringan"),
+      usulan_ai="PENDING REVIEW — 5 kandidat dinilai dari kewajaran data, bukan skor (riset/spike.py, F1b-05, tab Calculation): "
+                "S1 median-absolut, S2 Hampel (membuang puncak asli → tidak disarankan), S3 Hmax<Hs (efek pembulatan, kecil), "
+                "S4 Tp ≥ 20 s (176 jam KOB163 Jul–Okt 2026, termasuk 17,8 m; sensor bermasalah), S5 terisolasi (hanya dihitung). "
+                "Usulan AI: S1 + S4, laporkan dengan & tanpa saringan",
+      eksperimen="tidak ada — pilihan berdasarkan kewajaran data; skor validasi tidak dipakai untuk memilih"),
 ]
 
 # ---------------------------------------------------------------- tinjauan PI

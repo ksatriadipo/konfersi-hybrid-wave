@@ -38,6 +38,14 @@ Kalibrasi QM linear per sektor dari altimeter IMOS (kode v0.1 apa adanya) dinila
 
 _Dibuat 2026-12-09._
 
+### F1b-05 · Kandidat saringan data buoy (DR-49)
+
+![Kandidat saringan data buoy (DR-49)](riset/gambar/f1b_05_kandidat_saringan.png)
+
+Lima kandidat saringan diterapkan ke buoy domain A, dinilai dari kewajaran data buoy sendiri (bukan skor validasi). Dua badai asli dipakai sebagai cek: saringan yang baik tidak membuangnya.
+
+_Dibuat 2026-12-09._
+
 ## S1 · Lokasi studi Laut Kuning
 
 ### S1-01 · Peta regional lokasi studi
