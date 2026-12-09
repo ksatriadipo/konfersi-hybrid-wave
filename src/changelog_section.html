@@ -1,3 +1,32 @@
+<h3>[0.20.0] — 2026-12-09</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+<b>Uji homogenitas sambungan CMEMS L4 012_006</b> (<code>riset/homogenitas.py</code>, <code>riset/homogenitas_L4.json</code>, gambar F1b-09). Ini syarat DR-15; pra-registrasi <code>UJI_HOMOGENITAS.md</code> (c867155).
+<ul><li>
+Uji 1 (tumpang tindih 2007–2009) lulus di 4/4 titik: bias −0,13 … +0,07 m/s, rasio P99 0,98–1,00.
+</li><li>
+Δ lompatan (2008–2020 vs 1995–2007) ≤ 0,10 m/s di semua titik; lulus.
+</li><li>
+Uji Pettitt menemukan patahan signifikan dalam ±12 bulan dari sambungan di Deokjeokdo (2008-08) dan Pungdo (2007-03).
+</li><li>
+<b>Kesimpulan menurut aturan: tidak homogen (2/4), diserahkan ke PI.</b>
+</li></ul>
+</li><li>
+Tab Calculation: entri <b>uji titik patah Pettitt</b>, contoh Deokjeokdo.
+</li></ul>
+<h4>Diubah</h4>
+<ul><li>
+<b>Riwayat repo ditulis ulang atas persetujuan PI</b> untuk menghapus cache IMOS (<code>data/</code>, ±550 MB) yang ikut ter-commit sejak a96a472.
+<ul><li>
+Pembersihan dengan <code>git filter-repo</code>; repo kini 5,8 MB.
+</li><li>
+Backup lengkap sebelum penulisan ulang: <code>konfersi-hybrid-wave_backup_2026-12-09.bundle</code> di folder induk (lokal).
+</li><li>
+Hash commit sejak a96a472 berubah. Tag <code>phase0-start</code> tidak berubah.
+</li><li>
+Codespace lama perlu <code>git fetch &amp;&amp; git reset --hard origin/main</code> atau dibuat ulang.
+</li></ul>
+</li></ul>
 <h3>[0.19.4] — 2026-12-09</h3>
 <h4>Metode</h4>
 <ul><li>

@@ -16,6 +16,23 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.20.0] — 2026-12-09
+
+### Ditambahkan
+- **Uji homogenitas sambungan CMEMS L4 012_006** (`riset/homogenitas.py`, `riset/homogenitas_L4.json`, gambar F1b-09). Ini syarat DR-15; pra-registrasi `UJI_HOMOGENITAS.md` (c867155).
+  - Uji 1 (tumpang tindih 2007–2009) lulus di 4/4 titik: bias −0,13 … +0,07 m/s, rasio P99 0,98–1,00.
+  - Δ lompatan (2008–2020 vs 1995–2007) ≤ 0,10 m/s di semua titik; lulus.
+  - Uji Pettitt menemukan patahan signifikan dalam ±12 bulan dari sambungan di Deokjeokdo (2008-08) dan Pungdo (2007-03).
+  - **Kesimpulan menurut aturan: tidak homogen (2/4), diserahkan ke PI.**
+- Tab Calculation: entri **uji titik patah Pettitt**, contoh Deokjeokdo.
+
+### Diubah
+- **Riwayat repo ditulis ulang atas persetujuan PI** untuk menghapus cache IMOS (`data/`, ±550 MB) yang ikut ter-commit sejak a96a472.
+  - Pembersihan dengan `git filter-repo`; repo kini 5,8 MB.
+  - Backup lengkap sebelum penulisan ulang: `konfersi-hybrid-wave_backup_2026-12-09.bundle` di folder induk (lokal).
+  - Hash commit sejak a96a472 berubah. Tag `phase0-start` tidak berubah.
+  - Codespace lama perlu `git fetch && git reset --hard origin/main` atau dibuat ulang.
+
 ## [0.19.4] — 2026-12-09
 
 ### Metode

@@ -29,6 +29,7 @@ GRUP = [
         ("CALCULATION", "Calculation (teks)"),
         ("UJI_MULTIBUOY", "Pra-registrasi uji multi-buoy"),
         ("UJI_ANGIN", "Pra-registrasi uji angin"),
+        ("UJI_HOMOGENITAS", "Pra-registrasi uji homogenitas"),
         ("SUMBER_DATA_KOREA", "Sumber data buoy Korea"),
         ("CHANGELOG", "Log perubahan"),
         ("README", "README"),

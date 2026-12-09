@@ -154,6 +154,19 @@
   }
  },
  {
+  "id": "F1b-09",
+  "tahap": "F1b · Validasi dengan buoy KMA",
+  "judul": "Homogenitas sambungan angin CMEMS L4 012_006",
+  "keterangan": "Tumpang tindih 0,25° vs 0,125° (2007–2009) dan lompatan L4 − ERA5 di sambungan 2008 (Δ dan uji Pettitt) di titik buoy domain A. Syarat DR-15; pra-registrasi UJI_HOMOGENITAS.md.",
+  "file": "riset/gambar/f1b_09_homogenitas_l4.png",
+  "dibuat": "2026-12-09",
+  "ringkasan": {
+   "titik_homogen": 2,
+   "titik_total": 4,
+   "kesimpulan": "tidak homogen (diserahkan ke PI)"
+  }
+ },
+ {
   "id": "S1-01",
   "tahap": "S1 · Lokasi studi Laut Kuning",
   "judul": "Peta regional lokasi studi",

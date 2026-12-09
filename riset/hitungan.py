@@ -380,9 +380,31 @@ def bangun(D):
                     [[f(x, 1), f(np.percentile(o, x), 2), f(np.percentile(m, x), 2), f(np.percentile(mc, x), 2)] for x in p]),
              batas="Q–Q bisa sempurna walau tiap jamnya meleset (urutan waktu diabaikan). Selalu dibaca bersama bias dan r.",
              dipakai=[("F1b-03, F1b-04", "#penelitian")])
+    hj = json.loads((R / "homogenitas_L4.json").read_text(encoding="utf-8"))
+    hd = next(x for x in hj["titik"] if x["kode"] == "2200101")
+    n_bul = 312
+    pt = ent(id="pettitt", judul="Uji titik patah Pettitt", en="Pettitt change-point test, homogeneity",
+             kenapa="Deret panjang yang dirangkai dari dua sumber (misalnya dua versi produk angin) bisa punya lompatan buatan di titik sambung. "
+                    "Uji Pettitt mencari satu titik waktu di mana data sebelum dan sesudahnya paling berbeda, tanpa mengasumsikan sebaran normal. "
+                    "Diuji pada selisih terhadap pembanding yang konsisten (ERA5), supaya variasi cuaca alami saling meniadakan.",
+             rumus=[r"U_t = \sum_{i=1}^{t}\sum_{j=t+1}^{n}\operatorname{sgn}(x_j - x_i),\qquad K = \max_t |U_t|",
+                    r"p \approx 2\exp\!\left(\frac{-6K^2}{n^3 + n^2}\right)"],
+             var=[("x", "anomali bulanan (L4 − ERA5) dikurangi rata-rata bulan kalendernya", "m/s"), ("t", "kandidat titik patah", "bulan"),
+                  ("K", "statistik uji; makin besar makin kuat bukti patahan", "—"), ("n", "jumlah bulan", "—")],
+             contoh=f"<p>Titik Deokjeokdo, 1995–2020 (n = {n_bul} bulan): patahan paling kuat di {hd['uji2']['pettitt']['patahan']}, "
+                    f"K = {f(hd['uji2']['pettitt']['K'], 0)}.</p>"
+                    rf"$$p \approx 2\exp\!\left(\frac{{-6 \times {fl(hd['uji2']['pettitt']['K'], 0)}^2}}{{{n_bul}^3 + {n_bul}^2}}\right) = "
+                    rf"2\exp({fl(-6 * hd['uji2']['pettitt']['K'] ** 2 / (n_bul ** 3 + n_bul ** 2), 1)}) \approx {fl(hd['uji2']['pettitt']['p'], 4)}$$"
+                    f"<p>Patahan ini {hd['uji2']['pettitt']['jarak_dari_sambung_bulan']} bulan dari sambungan 2008-01, padahal lompatan rata-ratanya "
+                    f"(Δ) hanya {f(hd['uji2']['delta'], 2)} m/s.</p>",
+             batas="Dengan ratusan bulan data, Pettitt bisa menyatakan lompatan yang sangat kecil sebagai signifikan. <b>Signifikan secara statistik "
+                   "belum tentu penting secara praktis</b>: selalu dibaca bersama besar lompatannya (Δ). Pettitt juga hanya mencari satu patahan, dan "
+                   "patahan bisa berasal dari pembandingnya (ERA5), bukan dari data yang diuji.",
+             dipakai=[("riset/homogenitas.py", REPO + "riset/homogenitas.py"), ("UJI_HOMOGENITAS.md", "#doc=UJI_HOMOGENITAS"), ("F1b-09", "#penelitian")])
+
     E.append(ent(id="sebaran", judul="Distribution Statistics", en="distribution statistics", bab=True,
                  kenapa="Untuk iklim gelombang dan desain teknik yang penting bukan hanya rata-rata, tetapi seluruh sebaran, terutama ekornya.",
-                 anak=[pers, exc, dec, rep_, qq]))
+                 anak=[pers, exc, dec, rep_, qq, pt]))
 
     # ============================================================ BAB 3 — kalibrasi
     col = D["col"]

@@ -1,0 +1,206 @@
+{
+ "pra_registrasi": "c867155",
+ "target": {
+  "bias": 0.2,
+  "p99": [
+   0.97,
+   1.03
+  ],
+  "bias_kuat": 0.3,
+  "delta": 0.2,
+  "delta_kuat": 0.3,
+  "pettitt_bulan": 12,
+  "alpha": 0.05
+ },
+ "ringkasan": {
+  "titik_homogen": 2,
+  "titik_total": 4,
+  "kesimpulan": "tidak homogen (diserahkan ke PI)"
+ },
+ "titik": [
+  {
+   "kode": "2200101",
+   "nama": "Deokjeokdo",
+   "sel_025": [
+    126.125,
+    37.125
+   ],
+   "sel_0125": [
+    126.0625,
+    37.1875
+   ],
+   "titik_era5": [
+    126.0,
+    37.25
+   ],
+   "uji1": {
+    "n": 24600,
+    "bias": 0.072,
+    "sd": 0.229,
+    "p99_rasio": 0.996,
+    "n_kuat": 2489,
+    "bias_kuat": 0.024,
+    "lulus": {
+     "bias": true,
+     "p99": true,
+     "bias_kuat": true
+    }
+   },
+   "uji2": {
+    "delta": 0.1,
+    "delta_kuat": 0.089,
+    "n_sebelum": 113952,
+    "n_sesudah": 113976,
+    "pettitt": {
+     "patahan": "2008-08",
+     "K": 10697.0,
+     "p": 0.0,
+     "jarak_dari_sambung_bulan": 7
+    },
+    "lulus": {
+     "delta": true,
+     "delta_kuat": true,
+     "pettitt": false
+    }
+   }
+  },
+  {
+   "kode": "2200303",
+   "nama": "Pungdo",
+   "sel_025": [
+    126.375,
+    37.125
+   ],
+   "sel_0125": [
+    126.4375,
+    37.1875
+   ],
+   "titik_era5": [
+    126.5,
+    37.25
+   ],
+   "uji1": {
+    "n": 24600,
+    "bias": -0.022,
+    "sd": 0.23,
+    "p99_rasio": 1.0001,
+    "n_kuat": 2023,
+    "bias_kuat": -0.022,
+    "lulus": {
+     "bias": true,
+     "p99": true,
+     "bias_kuat": true
+    }
+   },
+   "uji2": {
+    "delta": 0.052,
+    "delta_kuat": -0.026,
+    "n_sebelum": 113952,
+    "n_sesudah": 113976,
+    "pettitt": {
+     "patahan": "2007-03",
+     "K": 6480.0,
+     "p": 0.0005,
+     "jarak_dari_sambung_bulan": 10
+    },
+    "lulus": {
+     "delta": true,
+     "delta_kuat": true,
+     "pettitt": false
+    }
+   }
+  },
+  {
+   "kode": "2200185",
+   "nama": "Incheon",
+   "sel_025": [
+    125.375,
+    37.125
+   ],
+   "sel_0125": [
+    125.4375,
+    37.0625
+   ],
+   "titik_era5": [
+    125.5,
+    37.0
+   ],
+   "uji1": {
+    "n": 24600,
+    "bias": -0.128,
+    "sd": 0.475,
+    "p99_rasio": 0.9813,
+    "n_kuat": 2726,
+    "bias_kuat": -0.221,
+    "lulus": {
+     "bias": true,
+     "p99": true,
+     "bias_kuat": true
+    }
+   },
+   "uji2": {
+    "delta": -0.07,
+    "delta_kuat": -0.116,
+    "n_sebelum": 113952,
+    "n_sesudah": 113976,
+    "pettitt": {
+     "patahan": "2003-08",
+     "K": 6937.0,
+     "p": 0.0002,
+     "jarak_dari_sambung_bulan": 53
+    },
+    "lulus": {
+     "delta": true,
+     "delta_kuat": true,
+     "pettitt": true
+    }
+   }
+  },
+  {
+   "kode": "2200307",
+   "nama": "KOB163",
+   "sel_025": [
+    125.625,
+    36.625
+   ],
+   "sel_0125": [
+    125.5625,
+    36.6875
+   ],
+   "titik_era5": [
+    125.5,
+    36.75
+   ],
+   "uji1": {
+    "n": 24600,
+    "bias": -0.047,
+    "sd": 0.45,
+    "p99_rasio": 0.9842,
+    "n_kuat": 2817,
+    "bias_kuat": -0.112,
+    "lulus": {
+     "bias": true,
+     "p99": true,
+     "bias_kuat": true
+    }
+   },
+   "uji2": {
+    "delta": -0.017,
+    "delta_kuat": -0.069,
+    "n_sebelum": 113952,
+    "n_sesudah": 113976,
+    "pettitt": {
+     "patahan": "2003-12",
+     "K": 2757.0,
+     "p": 0.4477,
+     "jarak_dari_sambung_bulan": 49
+    },
+    "lulus": {
+     "delta": true,
+     "delta_kuat": true,
+     "pettitt": true
+    }
+   }
+  }
+ ]
+}

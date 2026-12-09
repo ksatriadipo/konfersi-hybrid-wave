@@ -62,6 +62,14 @@ ERA5 asli, ERA5 + koreksi angin v0.1, dan CMEMS L4 012_006 dibandingkan dengan a
 
 _Dibuat 2026-12-09._
 
+### F1b-09 · Homogenitas sambungan angin CMEMS L4 012_006
+
+![Homogenitas sambungan angin CMEMS L4 012_006](riset/gambar/f1b_09_homogenitas_l4.png)
+
+Tumpang tindih 0,25° vs 0,125° (2007–2009) dan lompatan L4 − ERA5 di sambungan 2008 (Δ dan uji Pettitt) di titik buoy domain A. Syarat DR-15; pra-registrasi UJI_HOMOGENITAS.md.
+
+_Dibuat 2026-12-09._
+
 ## S1 · Lokasi studi Laut Kuning
 
 ### S1-01 · Peta regional lokasi studi

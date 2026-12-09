@@ -162,6 +162,16 @@ $$\Delta P_{99} = P_{99}^\text{jam buoy} - P_{99}^\text{iklim},\qquad \text{rasi
 
 $$\big(Q_p^\text{obs},\ Q_p^\text{model}\big),\quad p = 1, \dots, 99{,}9\ \%$$
 
+### Uji titik patah Pettitt
+
+*English: Pettitt change-point test, homogeneity*
+
+**Kenapa dipakai.** Deret panjang yang dirangkai dari dua sumber (misalnya dua versi produk angin) bisa punya lompatan buatan di titik sambung. Uji Pettitt mencari satu titik waktu di mana data sebelum dan sesudahnya paling berbeda, tanpa mengasumsikan sebaran normal. Diuji pada selisih terhadap pembanding yang konsisten (ERA5), supaya variasi cuaca alami saling meniadakan.
+
+$$U_t = \sum_{i=1}^{t}\sum_{j=t+1}^{n}\operatorname{sgn}(x_j - x_i),\qquad K = \max_t |U_t|$$
+
+$$p \approx 2\exp\!\left(\frac{-6K^2}{n^3 + n^2}\right)$$
+
 ## Calibration
 
 *English: bias correction of ERA5 wave height*

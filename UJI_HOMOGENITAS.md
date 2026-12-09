@@ -37,6 +37,19 @@ Selisih per jam d = L4₀,₁₂₅ − L4₀,₂₅ pada jam yang sama. Target 
 - ERA5 sendiri bisa punya ketidakhomogenan karena perubahan data asimilasi.
 - L4 0,25° juga berganti sumber di dalamnya (ERS → QuikSCAT, 1999–2001). Patahan di luar 2008 dilaporkan, tetapi tidak dinilai lulus/gagal.
 
+## Hasil (2026-12-09, menurut aturan di atas)
+
+| Titik | Uji 1 (bias / P99 / kuat) | Δ / Δ kuat | Pettitt | Homogen? |
+|---|---|---|---|---|
+| Deokjeokdo | +0,07 / 0,996 / +0,02 ✓ | +0,10 / +0,09 ✓ | 2008-08, p < 0,001, 7 bln dari sambung ✗ | tidak |
+| Pungdo | −0,02 / 1,000 / −0,02 ✓ | +0,05 / −0,03 ✓ | 2007-03, p = 0,0005, 10 bln ✗ | tidak |
+| Incheon | −0,13 / 0,981 / −0,22 ✓ | −0,07 / −0,12 ✓ | 2003-08, p = 0,0002, 53 bln (di luar jendela) ✓ | ya |
+| KOB163 | −0,05 / 0,984 / −0,11 ✓ | −0,02 / −0,07 ✓ | 2003-12, p = 0,45 ✓ | ya |
+
+**Kesimpulan menurut aturan: tidak homogen (2 dari 4 titik), diserahkan ke PI.** Semua target besaran lulus. Kegagalan hanya dari uji
+Pettitt di dua titik dekat pantai, dengan lompatan rata-rata ≤ 0,10 m/s. Patahan Pungdo (2007-03) terjadi sebelum sambungan, saat deret
+masih memakai 0,25°.
+
 ## Penyimpangan
 
-(Diisi bila ada, dengan alasan.)
+Tidak ada.

@@ -462,7 +462,7 @@
    "kode": "pipeline.py L214–245|https://github.com/ksatriadipo/hybrid-wave/blob/v0.1-exploratory-prototype/swan_hybrid/pipeline.py#L214-L245",
    "usulan_ai": "REVISE: kolokasi di titik angin",
    "eksperimen": "",
-   "catatan_pi": "PI 2026-12-09: \"Yes bisa kita catat untuk itu, tetep perlu uji homogenitas sambungan 2007-2009\" → kandidat angin = CMEMS L4 012_006 (F1b-08: lebih baik dari ERA5 asli untuk angin kuat di 4/4 buoy, tersedia di dekat pantai). Syarat sebelum dipakai: (1) uji homogenitas sambungan dataset 0,25° (1994–2009) dan 0,125° (2007–2026); (2) uji angin di lebih banyak buoy.",
+   "catatan_pi": "PI 2026-12-09: \"Yes bisa kita catat untuk itu, tetep perlu uji homogenitas sambungan 2007-2009\" → kandidat angin = CMEMS L4 012_006 (F1b-08: lebih baik dari ERA5 asli untuk angin kuat di 4/4 buoy, tersedia di dekat pantai). Syarat sebelum dipakai: (1) uji homogenitas sambungan dataset 0,25° (1994–2009) dan 0,125° (2007–2026); (2) uji angin di lebih banyak buoy. Hasil (1), F1b-09: menurut aturan tidak homogen (2/4 titik; Pettitt signifikan di dua titik dekat pantai), tetapi semua lompatan ≤ 0,10 m/s; menunggu keputusan PI.",
    "antrian": null
   },
   {
