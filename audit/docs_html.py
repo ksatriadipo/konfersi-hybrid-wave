@@ -11,6 +11,7 @@ R = Path(__file__).resolve().parent.parent
 GRUP = [
     ("Research Phase 0", [
         ("BRIEF_PHASE0", "Brief Phase 0"),
+        ("HIPOTESIS", "Hipotesis (draf)"),
         ("RESEARCH_PROGRESS_DASHBOARD", "Dashboard"),
         ("METHODOLOGY_AUDIT", "Audit metodologi"),
         ("MODEL_ARCHITECTURE", "Arsitektur model"),
