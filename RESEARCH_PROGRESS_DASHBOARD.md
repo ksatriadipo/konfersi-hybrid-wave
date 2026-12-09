@@ -11,7 +11,7 @@ Versi teks dashboard; versi interaktif ada di tab **Dashboard Riset** halaman. D
 | K5 Propagasi SWAN stasioner | belum dikonfirmasi | W07 ✓, W08 ✓ (rasio 0,90 hanya untuk γ = 3,3) | 8 | 8 | 7 | 3 | 5 |
 | K6 Rekonstruksi RBF titik | belum dikonfirmasi | W09 ✓, W10 ✓ (Rippa eksak), W11 ✓ | 4 | 4 | 2 | 0 | 1 |
 | K7 RBF 2D, koefisien transfer & statistik | belum dikonfirmasi | W12 ✗ (kuantil atas terpotong — perilaku kode) | 2 | 2 | 2 | 1 | 1 |
-| K8 Validasi | belum dikonfirmasi | W13 ✓, W14 ✗ (dua definisi SI), W15 ✓ | 6 | 3 | 5 | 2 | 3 |
+| K8 Validasi | belum dikonfirmasi | W13 ✓, W14 ✗ (dua definisi SI), W15 ✓ | 7 | 4 | 6 | 3 | 4 |
 | K9 Lokasi & desain studi | belum dikonfirmasi | peta S1-01–S1-03 (tab Penelitian) | 4 | 2 | 2 | 1 | 1 |
 
 Pemahaman PI diisi oleh PI di `audit/register.py` (KOMPONEN → paham_pi).

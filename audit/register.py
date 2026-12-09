@@ -46,7 +46,7 @@ KOMPONEN = [
     dict(id="K7", nama="RBF 2D, koefisien transfer & statistik", kode=[k("pipeline.py", 520, 627)],
          verifikasi="W12 ✗ (kuantil atas terpotong — perilaku kode)", keputusan=["DR-38", "DR-39"], paham_pi="belum dikonfirmasi"),
     dict(id="K8", nama="Validasi", kode=[k("pipeline.py", 465, 483), k("altval.py", 32, 92), k("valstats.py", 18, 93), k("report.py", 15, 60)],
-         verifikasi="W13 ✓, W14 ✗ (dua definisi SI), W15 ✓", keputusan=["DR-40", "DR-41", "DR-42", "DR-43", "DR-48", "DR-49"], paham_pi="belum dikonfirmasi"),
+         verifikasi="W13 ✓, W14 ✗ (dua definisi SI), W15 ✓", keputusan=["DR-40", "DR-41", "DR-42", "DR-43", "DR-48", "DR-49", "DR-50"], paham_pi="belum dikonfirmasi"),
     dict(id="K9", nama="Lokasi & desain studi", kode=[], verifikasi="peta S1-01–S1-03 (tab Penelitian)", keputusan=["DR-44", "DR-45", "DR-46", "DR-47"],
          paham_pi="belum dikonfirmasi"),
 ]
@@ -190,6 +190,12 @@ KEPUTUSAN = [
                 "S4 Tp ≥ 20 s (176 jam KOB163 Jul–Okt 2026, termasuk 17,8 m; sensor bermasalah), S5 terisolasi (hanya dihitung). "
                 "Usulan AI: S1 + S4, laporkan dengan & tanpa saringan",
       eksperimen="tidak ada — pilihan berdasarkan kewajaran data; skor validasi tidak dipakai untuk memilih"),
+    D(id="DR-50", komp="K8", judul="Definisi Hs buoy KMA (H1/3 zero-crossing) vs Hm0 spektral model: dikonversi atau tidak",
+      nilai="belum dikonversi (dibandingkan apa adanya)", asal=["AI", "UNJ"],
+      bukti="Kang dkk. (2015): Hs KMA = rata-rata sepertiga gelombang tertinggi (KMA 2014b). ERA5, WAVERYS, dan SWAN memakai Hm0 = 4√m0. "
+            "Di perairan dalam Hm0 ≈ 1,05 × H1/3 [AI, perlu rujukan]; di perairan dangkal rasionya berubah.", kode="",
+      usulan_ai="PENDING REVIEW — usulan: laporkan validasi dengan dan tanpa konversi; cari dokumen KMA 2014b dan spesifikasi buoy baru (2025)",
+      eksperimen="sensitivitas metrik F1b-03/04/07 terhadap konversi H1/3 → Hm0"),
 ]
 
 # ---------------------------------------------------------------- tinjauan PI
@@ -224,6 +230,11 @@ for _d in KEPUTUSAN:
 # ---------------------------------------------------------------- matriks literatur
 # tingkat: "penuh" = naskah lengkap dibaca; "abstrak" = abstrak/metadata; "dikutip" = hanya lewat kutipan di naskah lain; "metadata" = Crossref saja
 LIT = [
+    dict(ref="Kang, Seuk, Bang & Kim (2015) Seasonal characteristics of sea surface winds and significant wave heights observed by marine meteorological buoys and lighthouse AWSs near the Korean Peninsula. J. Environ. Sci. Int. 24(3):291–302",
+         doi="10.5322/JESI.2015.24.3.291", tingkat="abstrak",
+         mendukung="UJI_ANGIN: tinggi sensor angin buoy KMA 4,3/3,6 m (Deokjeokdo, Chilbaldo, dst.) dan 4,4/3,9 m (Laut Timur, Jeju), sehingga asumsi 4 m tepat",
+         tidak="Validasi Hs: KMA mendefinisikan Hs sebagai H1/3 (zero-crossing; merujuk KMA 2014b), sedangkan ERA5/WAVERYS/SWAN memakai Hm0 (DR-50)",
+         catatan="Dibaca: abstrak, Tabel 1, dan paragraf metode (2026-12-09). Buoy 2015 ke atas (Incheon, Pungdo, KOB163) tidak ada di tabel."),
     dict(ref="Fanti, Ferreira, Kümmerer & Loureiro (2023) Improved estimates of extreme wave conditions in coastal areas from calibrated global reanalyses. Commun. Earth Environ.",
          doi="10.1038/s43247-023-00819-0", tingkat="abstrak",
          mendukung="F1b-03/F1b-04: ERA5 meremehkan Hs pada persentil tinggi di pesisir (dari ringkasan: 326 buoy pesisir, bias relatif negatif di atas P95 pada 78 % lokasi)",

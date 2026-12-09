@@ -16,6 +16,15 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.19.1] — 2026-12-09
+
+### Ditambahkan
+- **Spesifikasi buoy KMA** dari Kang dkk. (2015), J. Environ. Sci. Int., doi:10.5322/JESI.2015.24.3.291:
+  - Tinggi sensor angin 3,6–4,4 m, sehingga asumsi 4 m di uji angin terdukung.
+  - **Hs KMA didefinisikan sebagai H1/3 (zero-crossing)**, bukan Hm0 spektral seperti model.
+- **DR-50 baru (PENDING REVIEW)**: apakah Hs buoy dikonversi ke Hm0 sebelum validasi.
+- Matriks literatur: + Kang dkk. (2015). `SUMBER_DATA_KOREA.md` dan `UJI_ANGIN.md` diperbarui.
+
 ## [0.19.0] — 2026-12-09
 
 ### Ditambahkan

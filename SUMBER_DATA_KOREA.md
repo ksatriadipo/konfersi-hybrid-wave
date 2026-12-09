@@ -56,3 +56,12 @@ Langkah ini butuh akun atas nama PI. AI tidak membuat akun dan tidak menyimpan k
 
 - Apakah data KMA sebelum 2023 sudah melewati QC yang setara dengan QC CMEMS? Perlu dibandingkan pada periode yang tumpang-tindih (2023–2026).
 - Hs KMA itu Hm0 (spektral) atau H1/3 (zero-crossing)? Jawabannya menentukan cara membandingkan dengan Hs ERA5 dan SWAN, yang keduanya spektral (Hm0).
+
+## Pembaruan 2026-12-09: spesifikasi buoy dari Kang dkk. (2015)
+
+Sumber: Kang dkk. (2015), J. Environ. Sci. Int. 24(3):291–302, doi:10.5322/JESI.2015.24.3.291, Tabel 1 dan bagian metode.
+
+- **Tinggi sensor angin buoy KMA**: 4,3/3,6 m (Deokjeokdo, Oeyeondo, Chilbaldo, Geomundo, Geojedo) dan 4,4/3,9 m (Pohang, Donghae, Ulleungdo, Marado). Ada dua sensor; yang disalurkan CMEMS belum diketahui.
+- **Angin**: rata-rata vektor 10 menit sebelum jam tepat, dari sampel 1 detik.
+- **Hs KMA = H1/3**, yaitu rata-rata sepertiga gelombang tertinggi (zero-crossing), merujuk KMA 2014b. Ini menjawab pertanyaan terbuka di atas, setidaknya untuk buoy generasi itu. Model memakai Hm0 → keputusan **DR-50**.
+- Buoy yang dipasang 2015 ke atas (Incheon 22185, Pungdo, KOB163) tidak ada di tabel; spesifikasinya belum diketahui.

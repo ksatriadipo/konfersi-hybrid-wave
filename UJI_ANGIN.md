@@ -40,4 +40,4 @@ Rasio P99 dan hasil sensitivitas tinggi anemometer dilaporkan. Bila urutan produ
 
 ## Penyimpangan
 
-(Diisi bila ada, dengan alasan.)
+Tidak ada. Catatan setelah uji (2026-12-09): Kang dkk. (2015) melaporkan tinggi sensor angin buoy KMA 3,6–4,4 m, sehingga asumsi 4 m dan rentang sensitivitas 3–5 m terdukung. Buoy 2015 ke atas (Incheon, Pungdo, KOB163) tidak tercakup tabel itu.

@@ -181,15 +181,16 @@
     "DR-42",
     "DR-43",
     "DR-48",
-    "DR-49"
+    "DR-49",
+    "DR-50"
    ],
    "paham_pi": "belum dikonfirmasi",
-   "n_keputusan": 6,
-   "pending": 3,
+   "n_keputusan": 7,
+   "pending": 4,
    "approved": 2,
-   "eksperimen": 3,
-   "unj": 2,
-   "ai": 5
+   "eksperimen": 4,
+   "unj": 3,
+   "ai": 6
   },
   {
    "id": "K9",
@@ -1023,6 +1024,23 @@
    "usulan_ai": "PENDING REVIEW — 5 kandidat dinilai dari kewajaran data, bukan skor (riset/spike.py, F1b-05, tab Calculation): S1 median-absolut, S2 Hampel (membuang puncak asli → tidak disarankan), S3 Hmax<Hs (efek pembulatan, kecil), S4 Tp ≥ 20 s (176 jam KOB163 Jul–Okt 2026, termasuk 17,8 m; sensor bermasalah), S5 terisolasi (hanya dihitung). Usulan AI: S1 + S4, laporkan dengan & tanpa saringan",
    "eksperimen": "tidak ada — pilihan berdasarkan kewajaran data; skor validasi tidak dipakai untuk memilih",
    "catatan_pi": "PI 2026-12-09: \"Boleh S1 + S4\" → buang Hs yang menyimpang > 3 m dari median ±3 jam (S1) dan jam dengan Tp ≥ 20 s (S4); dipilih dari kewajaran data, bukan skor; hasil validasi dilaporkan dengan & tanpa saringan.",
+   "antrian": null
+  },
+  {
+   "status": "PENDING REVIEW",
+   "id": "DR-50",
+   "komp": "K8",
+   "judul": "Definisi Hs buoy KMA (H1/3 zero-crossing) vs Hm0 spektral model: dikonversi atau tidak",
+   "nilai": "belum dikonversi (dibandingkan apa adanya)",
+   "asal": [
+    "AI",
+    "UNJ"
+   ],
+   "bukti": "Kang dkk. (2015): Hs KMA = rata-rata sepertiga gelombang tertinggi (KMA 2014b). ERA5, WAVERYS, dan SWAN memakai Hm0 = 4√m0. Di perairan dalam Hm0 ≈ 1,05 × H1/3 [AI, perlu rujukan]; di perairan dangkal rasionya berubah.",
+   "kode": "",
+   "usulan_ai": "PENDING REVIEW — usulan: laporkan validasi dengan dan tanpa konversi; cari dokumen KMA 2014b dan spesifikasi buoy baru (2025)",
+   "eksperimen": "sensitivitas metrik F1b-03/04/07 terhadap konversi H1/3 → Hm0",
+   "catatan_pi": "",
    "antrian": null
   }
  ],
