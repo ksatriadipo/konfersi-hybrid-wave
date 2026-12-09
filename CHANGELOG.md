@@ -16,6 +16,15 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.13.1] — 2026-12-09
+
+### Metode
+- **Target uji kalibrasi dikunci sebelum hasil dilihat** (pra-registrasi, kartu F1b):
+  - Ruang lingkup: kalibrasi v0.1 diuji di buoy lepas pantai domain A (2200185, 2200307).
+  - Target: |bias| ≤ 0,05 m; rasio P99 kalibrasi/buoy 0,95–1,05; |bias| pada Hs ≥ 3 m ≤ 0,3 m.
+  - Kode kalibrasi dipakai apa adanya dari tag `v0.1-exploratory-prototype`, tanpa penyetelan. Hasil dilaporkan apa pun angkanya (permintaan PI).
+  - Commit ini dibuat sebelum uji dijalankan.
+
 ## [0.13.0] — 2026-12-09
 
 ### Metode
