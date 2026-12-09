@@ -4,6 +4,52 @@ Dihasilkan dari `src/batasan.py`; ubah butir di sana, bukan di berkas ini.
 
 36 butir: 10 dari daftar awal (2 Des 2026), 26 tambahan hasil telaah kode.
 
+# Tinjauan status 2026-12-09
+
+Status tiap batasan setelah pindah ke Laut Kuning dan setelah uji F1b. Kolom *Laut Kuning* = apakah batasan ini lebih/kurang penting di domain baru dibanding Selat Singapura. Kolom *Sebelum run* = perlu dicek sebelum run acuan domain A.
+
+Ringkasan: ada bukti baru 5, sedang dikerjakan 2, antrian PI 3, belum disentuh 26; perlu dicek sebelum run acuan: 12 (no. 1, 6, 8, 11, 17, 18, 20, 21, 29, 34, 35, 36).
+
+| No | Batasan | Status | Laut Kuning | Sebelum run | Kaitan | Catatan |
+|---|---|---|---|---|---|---|
+| 1 | Batas dari reanalisis kasar | ada bukti baru | lebih relevan | ✓ | DR-02, T-14, F1b-03 | Terbukti: grid gelombang ERA5 0,5° (bukan 0,25°); ERA5 meremehkan Hs lepas pantai ±30 %, makin besar pada Hs tinggi. |
+| 2 | Satu titik ERA5 per sisi, seragam sepanjang sisi | belum disentuh | sama | — | DR-03 | Domain A ±75 km per sisi; satu titik per sisi masih wajar, tetapi belum diuji. |
+| 3 | Kalibrasi tidak tersedia bila lintasan altimeter kurang | ada bukti baru | kurang relevan | — | DR-17, F1b-04 | Di titik Incheon ada 1.233 lintasan dari 11 misi, jauh di atas ambang 60. |
+| 4 | Hanya Hs dan U10 yang dikalibrasi | ada bukti baru | sama | — | F1c, F1b-01 | Tp buoy KMA baru ada sejak 20 Nov 2025 (±1 tahun); validasi Tp terbatas. |
+| 5 | Kalibrasi angin di titik batas, diterapkan di titik angin | belum disentuh | sama | — | T-11, DR-15, F0f | — |
+| 6 | Koreksi linear, bias diasumsikan tetap sepanjang periode | ada bukti baru | lebih relevan | ✓ | DR-13, DR-14, antrian 3, F1b-04 | Terbukti: koreksi linear lulus bias rata-rata tetapi gagal di ekor (rasio P99 0,946; bias Hs ≥ 3 m −0,54 m). |
+| 7 | Validasi satelit tidak independen dari kalibrasi | sedang dikerjakan | sama | — | DR-11, DR-41, T-12, antrian 1, F1b/F1d | Buoy sudah dipakai sebagai penilai independen (F1b-04); F1d (antar misi) belum diputuskan. |
+| 8 | Hasil bergantung versi data | belum disentuh | sama | ✓ | F0b | Perlu dicatat sebelum run acuan agar hasilnya bisa diulang. |
+| 9 | Angin dan muka air seragam | belum disentuh | lebih relevan | — | DR-04, DR-05, F3b | Teluk Gyeonggi berpulau banyak; angin seragam bisa kurang mewakili. |
+| 10 | Muka air hanya pasut astronomis | belum disentuh | lebih relevan | — | F3a | Laut Kuning makrotidal dan kena surge topan/musim dingin; muka air pasut saja lebih berisiko dibanding Selat Singapura. |
+| 11 | Stasioneritas | belum disentuh | sama | ✓ | T-19, DR-26, F0d | Domain A ±75 × 78 km: waktu tempuh grup perlu dihitung sebelum run. |
+| 12 | Tanpa arus, tanpa difraksi dan refleksi | belum disentuh | lebih relevan | — | — | Arus pasut Teluk Gyeonggi kuat; interaksi gelombang–arus diabaikan. |
+| 13 | Tp diturunkan dari Tm−1,0 dengan rasio tetap | belum disentuh | sama | — | DR-28, W08 | Rasio 0,90 hanya tepat untuk γ 3,3 (W08). Tp buoy 1 tahun bisa dipakai untuk menguji. |
+| 14 | Bentuk spektrum batas tetap | antrian PI | sama | — | DR-27, DR-29, antrian 4, F2a | — |
+| 15 | Parameter fisika SWAN tidak dikalibrasi lokal | belum disentuh | lebih relevan | — | DR-31 | Dataran lumpur pasang surut Gyeonggi: gesekan dasar bawaan bisa tidak cocok. |
+| 16 | Rentang frekuensi 0,03–1 Hz | belum disentuh | kurang relevan | — | — | Relevan untuk pelabuhan, bukan untuk iklim gelombang domain ini. |
+| 17 | Konvergensi SWAN per kasus tidak diperiksa | antrian PI | sama | ✓ | DR-33, T-05, antrian 2, F0c | Kasus gagal bisa masuk RBF sebagai Hs = 0; perlu dicek sebelum hasil run dipercaya. |
+| 18 | Mutu batimetri | belum disentuh | lebih relevan | ✓ | DR-06 | Di Korea tidak ada BATNAS: hanya GEBCO. Perlu dicek mutunya di dataran pasang surut. |
+| 19 | Resolusi 1 km seragam tanpa nesting | belum disentuh | lebih relevan | — | DR-08 | Banyak pulau kecil dan alur di Teluk Gyeonggi. |
+| 20 | Perairan sangat dangkal tanpa hasil | belum disentuh | lebih relevan | ✓ | — | Dataran pasang surut luas: banyak sel kering-basah; buoy Pungdo/Deokjeokdo harus jatuh di sel basah. |
+| 21 | Ukuran domain tidak dicek terhadap asumsi stasioner | belum disentuh | sama | ✓ | T-19, F0d | Sama dengan no. 11. |
+| 22 | Ekstrapolasi RBF di luar kasus | belum disentuh | lebih relevan | — | — | Topan besar (ERA5 maks 9,5–11,3 m di tepi domain C) bisa berada di luar awan kasus. |
+| 23 | Semua komponen PCA berbobot setara | belum disentuh | sama | — | T-07, DR-22 | — |
+| 24 | Jumlah kasus tetap tanpa uji konvergensi | antrian PI | sama | — | DR-24, T-09, antrian 5, F0g | — |
+| 25 | Satu parameter bentuk untuk seluruh peta | belum disentuh | sama | — | DR-38, T-04 | — |
+| 26 | Tp dan arah bimodal dihaluskan | belum disentuh | sama | — | — | — |
+| 27 | Kasus uji sedikit | belum disentuh | sama | — | DR-25, F0g | — |
+| 28 | Ekstrem dan siklon tropis | ada bukti baru | lebih relevan | — | F1b-02, F4b | Periode buoy domain A lebih tenang dari iklim (badai/tahun 8,9 → 6,7); ekstrem belum teruji. |
+| 29 | Persentil peta dari histogram 0,02 m × 250 kelas | belum disentuh | lebih relevan | ✓ | T-08, F0e | Buoy Incheon mencatat Hs 5,8 m: batas histogram 4,98 m bisa terlampaui di domain ini. |
+| 30 | Tidak ada validasi nearshore | sedang dikerjakan | kurang relevan | — | F1b | Laut Kuning punya buoy di dalam domain (Deokjeokdo, Pungdo): validasi pantai bisa dilakukan setelah run. |
+| 31 | Tanpa ketidakpastian pada hasil | belum disentuh | sama | — | — | — |
+| 32 | Produk statistik terbatas | belum disentuh | sama | — | F4a | — |
+| 33 | Iklim diasumsikan stasioner | belum disentuh | sama | — | — | — |
+| 34 | Tanpa pemulihan otomatis saat memori habis | belum disentuh | sama | ✓ | — | Run berat ±70 menit; jangan paralel dengan run lain. |
+| 35 | Run acuan tidak tersedia lagi | belum disentuh | sama | ✓ | F0a | Run acuan domain A akan menjadi acuan baru. |
+| 36 | Cakupan data regional | belum disentuh | lebih relevan | ✓ | DR-06, DR-07 | Korea di luar cakupan cache FES regional dan garis pantai BIG: cache dan garis pantai harus dibangun dulu. |
+
+
 ## Forcing & kalibrasi
 
 | No | Batasan | Keterangan & dampak | Arah perbaikan | Asal |

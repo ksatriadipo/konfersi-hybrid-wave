@@ -259,11 +259,85 @@ REFS = [
 ]
 
 
+# ---------------------------------------------------------------- tinjauan status (diperbarui tiap tinjauan; tanggal di judul)
+TANGGAL_TINJAU = "2026-12-09"
+# status: bukti = ada bukti baru dari data Laut Kuning · jalan = sedang dikerjakan · antrian = masuk antrian PI · belum = belum disentuh
+# lk: relevansi untuk Laut Kuning (naik / sama / turun) · prarun: perlu dicek sebelum run acuan domain A
+TINJAU = {
+    1: ("bukti", "naik", True, "DR-02, T-14, F1b-03", "Terbukti: grid gelombang ERA5 0,5° (bukan 0,25°); ERA5 meremehkan Hs lepas pantai ±30 %, makin besar pada Hs tinggi."),
+    2: ("belum", "sama", False, "DR-03", "Domain A ±75 km per sisi; satu titik per sisi masih wajar, tetapi belum diuji."),
+    3: ("bukti", "turun", False, "DR-17, F1b-04", "Di titik Incheon ada 1.233 lintasan dari 11 misi, jauh di atas ambang 60."),
+    4: ("bukti", "sama", False, "F1c, F1b-01", "Tp buoy KMA baru ada sejak 20 Nov 2025 (±1 tahun); validasi Tp terbatas."),
+    5: ("belum", "sama", False, "T-11, DR-15, F0f", "—"),
+    6: ("bukti", "naik", True, "DR-13, DR-14, antrian 3, F1b-04", "Terbukti: koreksi linear lulus bias rata-rata tetapi gagal di ekor (rasio P99 0,946; bias Hs ≥ 3 m −0,54 m)."),
+    7: ("jalan", "sama", False, "DR-11, DR-41, T-12, antrian 1, F1b/F1d", "Buoy sudah dipakai sebagai penilai independen (F1b-04); F1d (antar misi) belum diputuskan."),
+    8: ("belum", "sama", True, "F0b", "Perlu dicatat sebelum run acuan agar hasilnya bisa diulang."),
+    9: ("belum", "naik", False, "DR-04, DR-05, F3b", "Teluk Gyeonggi berpulau banyak; angin seragam bisa kurang mewakili."),
+    10: ("belum", "naik", False, "F3a", "Laut Kuning makrotidal dan kena surge topan/musim dingin; muka air pasut saja lebih berisiko dibanding Selat Singapura."),
+    11: ("belum", "sama", True, "T-19, DR-26, F0d", "Domain A ±75 × 78 km: waktu tempuh grup perlu dihitung sebelum run."),
+    12: ("belum", "naik", False, "—", "Arus pasut Teluk Gyeonggi kuat; interaksi gelombang–arus diabaikan."),
+    13: ("belum", "sama", False, "DR-28, W08", "Rasio 0,90 hanya tepat untuk γ 3,3 (W08). Tp buoy 1 tahun bisa dipakai untuk menguji."),
+    14: ("antrian", "sama", False, "DR-27, DR-29, antrian 4, F2a", "—"),
+    15: ("belum", "naik", False, "DR-31", "Dataran lumpur pasang surut Gyeonggi: gesekan dasar bawaan bisa tidak cocok."),
+    16: ("belum", "turun", False, "—", "Relevan untuk pelabuhan, bukan untuk iklim gelombang domain ini."),
+    17: ("antrian", "sama", True, "DR-33, T-05, antrian 2, F0c", "Kasus gagal bisa masuk RBF sebagai Hs = 0; perlu dicek sebelum hasil run dipercaya."),
+    18: ("belum", "naik", True, "DR-06", "Di Korea tidak ada BATNAS: hanya GEBCO. Perlu dicek mutunya di dataran pasang surut."),
+    19: ("belum", "naik", False, "DR-08", "Banyak pulau kecil dan alur di Teluk Gyeonggi."),
+    20: ("belum", "naik", True, "—", "Dataran pasang surut luas: banyak sel kering-basah; buoy Pungdo/Deokjeokdo harus jatuh di sel basah."),
+    21: ("belum", "sama", True, "T-19, F0d", "Sama dengan no. 11."),
+    22: ("belum", "naik", False, "—", "Topan besar (ERA5 maks 9,5–11,3 m di tepi domain C) bisa berada di luar awan kasus."),
+    23: ("belum", "sama", False, "T-07, DR-22", "—"),
+    24: ("antrian", "sama", False, "DR-24, T-09, antrian 5, F0g", "—"),
+    25: ("belum", "sama", False, "DR-38, T-04", "—"),
+    26: ("belum", "sama", False, "—", "—"),
+    27: ("belum", "sama", False, "DR-25, F0g", "—"),
+    28: ("bukti", "naik", False, "F1b-02, F4b", "Periode buoy domain A lebih tenang dari iklim (badai/tahun 8,9 → 6,7); ekstrem belum teruji."),
+    29: ("belum", "naik", True, "T-08, F0e", "Buoy Incheon mencatat Hs 5,8 m: batas histogram 4,98 m bisa terlampaui di domain ini."),
+    30: ("jalan", "turun", False, "F1b", "Laut Kuning punya buoy di dalam domain (Deokjeokdo, Pungdo): validasi pantai bisa dilakukan setelah run."),
+    31: ("belum", "sama", False, "—", "—"),
+    32: ("belum", "sama", False, "F4a", "—"),
+    33: ("belum", "sama", False, "—", "—"),
+    34: ("belum", "sama", True, "—", "Run berat ±70 menit; jangan paralel dengan run lain."),
+    35: ("belum", "sama", True, "F0a", "Run acuan domain A akan menjadi acuan baru."),
+    36: ("belum", "naik", True, "DR-06, DR-07", "Korea di luar cakupan cache FES regional dan garis pantai BIG: cache dan garis pantai harus dibangun dulu."),
+}
+STATUS_LABEL = {"bukti": "ada bukti baru", "jalan": "sedang dikerjakan", "antrian": "antrian PI", "belum": "belum disentuh"}
+LK_LABEL = {"naik": "lebih relevan", "sama": "sama", "turun": "kurang relevan"}
+
+
+def md_tinjau() -> str:
+    from collections import Counter
+    c = Counter(v[0] for v in TINJAU.values())
+    pre = [k for k, v in TINJAU.items() if v[2]]
+    out = [f"# Tinjauan status {TANGGAL_TINJAU}", "",
+           "Status tiap batasan setelah pindah ke Laut Kuning dan setelah uji F1b. Kolom *Laut Kuning* = apakah batasan ini lebih/kurang penting "
+           "di domain baru dibanding Selat Singapura. Kolom *Sebelum run* = perlu dicek sebelum run acuan domain A.", "",
+           "Ringkasan: " + ", ".join(f"{STATUS_LABEL[k]} {c[k]}" for k in STATUS_LABEL if c[k]) + f"; perlu dicek sebelum run acuan: {len(pre)} "
+           f"(no. {', '.join(map(str, pre))}).", "",
+           "| No | Batasan | Status | Laut Kuning | Sebelum run | Kaitan | Catatan |", "|---|---|---|---|---|---|---|"]
+    for i, (s, lk, pr, kt, cat) in TINJAU.items():
+        out.append(f"| {i} | {B[i - 1][1]} | {STATUS_LABEL[s]} | {LK_LABEL[lk]} | {'✓' if pr else '—'} | {kt} | {cat} |")
+    return "\n".join(out) + "\n\n"
+
+
+def html_tinjau() -> str:
+    e = html.escape
+    sc = {"bukti": "pr-hi", "jalan": "pr-md", "antrian": "pr-md", "belum": ""}
+    rows = "".join(
+        f'<tr><td class="n">{i}</td><td><b>{e(B[i - 1][1])}</b></td><td><span class="badge {sc[s]}">{e(STATUS_LABEL[s])}</span></td>'
+        f'<td>{e(LK_LABEL[lk])}</td><td>{"✓" if pr else "—"}</td><td>{e(kt)}</td><td>{e(cat)}</td></tr>'
+        for i, (s, lk, pr, kt, cat) in TINJAU.items())
+    return (f'<h4 id="m-tinjau" style="scroll-margin-top:130px">Tinjauan status {TANGGAL_TINJAU}</h4>'
+            '<p class="count">Status tiap batasan setelah pindah ke Laut Kuning dan uji F1b. "Sebelum run" = perlu dicek sebelum run acuan domain A.</p>'
+            '<div class="tscroll"><table class="t bt"><tr><th>No</th><th>Batasan</th><th>Status</th><th>Laut Kuning</th><th>Sebelum run</th><th>Kaitan</th><th>Catatan</th></tr>'
+            + rows + "</table></div>")
+
+
 def md() -> str:
     out = ["# Register asumsi & batasan Konfersi Wave", "",
            "Dihasilkan dari `src/batasan.py`; ubah butir di sana, bukan di berkas ini.", "",
            f"{len(B)} butir: {sum(b[4].startswith('awal') for b in B)} dari daftar awal (2 Des 2026), "
-           f"{sum(b[4] == 'tambahan' for b in B)} tambahan hasil telaah kode.", ""]
+           f"{sum(b[4] == 'tambahan' for b in B)} tambahan hasil telaah kode.", "", md_tinjau()]
     cat = None
     for i, (k, t, d, f, a) in enumerate(B, 1):
         if k != cat:
@@ -313,7 +387,7 @@ def table() -> str:
            '<details class="deep"><summary>Rujukan tabel solusi (DOI)</summary>'
            + "".join(f'<p class="apa">{e(n)}{link(d)}</p>' for n, d in REFS)
            + "</details>")
-    return reg + sol
+    return html_tinjau() + reg + sol
 
 
 if __name__ == "__main__":
