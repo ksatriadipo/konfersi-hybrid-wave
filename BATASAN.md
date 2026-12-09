@@ -21,7 +21,7 @@ Ringkasan: ada bukti baru 5, sedang dikerjakan 2, antrian PI 3, belum disentuh 2
 | 7 | Validasi satelit tidak independen dari kalibrasi | sedang dikerjakan | sama | — | DR-11, DR-41, T-12, antrian 1, F1b/F1d | Buoy sudah dipakai sebagai penilai independen (F1b-04); F1d (antar misi) belum diputuskan. |
 | 8 | Hasil bergantung versi data | belum disentuh | sama | ✓ | F0b | Perlu dicatat sebelum run acuan agar hasilnya bisa diulang. |
 | 9 | Angin dan muka air seragam | belum disentuh | lebih relevan | — | DR-04, DR-05, F3b | Teluk Gyeonggi berpulau banyak; angin seragam bisa kurang mewakili. |
-| 10 | Muka air hanya pasut astronomis | belum disentuh | lebih relevan | — | F3a | Laut Kuning makrotidal dan kena surge topan/musim dingin; muka air pasut saja lebih berisiko dibanding Selat Singapura. |
+| 10 | Muka air hanya pasut astronomis | belum disentuh | lebih relevan | — | F3a | Laut Kuning makrotidal dan kena surge topan/musim dingin; muka air pasut saja lebih berisiko dibanding Selat Singapura. PI 2026-12-09: surge di luar cakupan untuk sekarang, fokus gelombang dulu; L4 tidak memuat surge. |
 | 11 | Stasioneritas | belum disentuh | sama | ✓ | T-19, DR-26, F0d | Domain A ±75 × 78 km: waktu tempuh grup perlu dihitung sebelum run. |
 | 12 | Tanpa arus, tanpa difraksi dan refleksi | belum disentuh | lebih relevan | — | — | Arus pasut Teluk Gyeonggi kuat; interaksi gelombang–arus diabaikan. |
 | 13 | Tp diturunkan dari Tm−1,0 dengan rasio tetap | belum disentuh | sama | — | DR-28, W08 | Rasio 0,90 hanya tepat untuk γ 3,3 (W08). Tp buoy 1 tahun bisa dipakai untuk menguji. |

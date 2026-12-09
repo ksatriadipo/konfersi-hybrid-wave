@@ -273,7 +273,7 @@ TINJAU = {
     7: ("jalan", "sama", False, "DR-11, DR-41, T-12, antrian 1, F1b/F1d", "Buoy sudah dipakai sebagai penilai independen (F1b-04); F1d (antar misi) belum diputuskan."),
     8: ("belum", "sama", True, "F0b", "Perlu dicatat sebelum run acuan agar hasilnya bisa diulang."),
     9: ("belum", "naik", False, "DR-04, DR-05, F3b", "Teluk Gyeonggi berpulau banyak; angin seragam bisa kurang mewakili."),
-    10: ("belum", "naik", False, "F3a", "Laut Kuning makrotidal dan kena surge topan/musim dingin; muka air pasut saja lebih berisiko dibanding Selat Singapura."),
+    10: ("belum", "naik", False, "F3a", "Laut Kuning makrotidal dan kena surge topan/musim dingin; muka air pasut saja lebih berisiko dibanding Selat Singapura. PI 2026-12-09: surge di luar cakupan untuk sekarang, fokus gelombang dulu; L4 tidak memuat surge."),
     11: ("belum", "sama", True, "T-19, DR-26, F0d", "Domain A ±75 × 78 km: waktu tempuh grup perlu dihitung sebelum run."),
     12: ("belum", "naik", False, "—", "Arus pasut Teluk Gyeonggi kuat; interaksi gelombang–arus diabaikan."),
     13: ("belum", "sama", False, "DR-28, W08", "Rasio 0,90 hanya tepat untuk γ 3,3 (W08). Tp buoy 1 tahun bisa dipakai untuk menguji."),
