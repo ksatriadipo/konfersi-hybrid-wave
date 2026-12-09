@@ -68,6 +68,13 @@ def tandai(df):
     return f, dict(med3=med3, med6=med6, mad6=mad6, c3=c3, c6=c6)
 
 
+def saring(kode):
+    """Jam (bulat) yang dibuang saringan terpilih DR-49 (disetujui PI 2026-12-09): S1 median-absolut ∪ S4 Tp ≥ 20 s."""
+    df, _ = baca(kode)
+    f, _ = tandai(df)
+    return df.index[f["S1"] | f["S4"]]
+
+
 def gambar(path, data):
     plt = peta.plt
     fig, axs = plt.subplots(3, 1, figsize=(11.5, 8.6))

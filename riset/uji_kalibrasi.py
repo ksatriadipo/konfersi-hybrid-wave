@@ -21,6 +21,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import buoy  # noqa: E402
 import peta  # noqa: E402
+import spike as saringan  # noqa: E402
 
 R = peta.R
 SRC = Path(os.environ.get("HYBRID_WAVE_SRC", peta.ROOT.parent / "UI Simulation" / "swan_hybrid"))
@@ -152,9 +153,11 @@ def main():
         o, mr, d = sb[j].values, df.loc[j, "hs"].values, df.loc[j, "dir"].values
         mc = calib.apply(mr, prm, d if "sectors" in prm else None) if prm else mr
         h = dict(kode=kode, nama=bb["nama"], asli=nilai(o, mr), terkalibrasi=nilai(o, mc))
+        keep = ~j.isin(saringan.saring(kode))  # DR-49: S1 + S4 (disetujui PI 2026-12-09)
+        h["dengan_saringan_S1_S4"] = dict(n_dibuang=int((~keep).sum()), asli=nilai(o[keep], mr[keep]), terkalibrasi=nilai(o[keep], mc[keep]))
         h["_o"], h["_raw"], h["_cal"] = o.tolist(), mr.tolist(), np.asarray(mc).tolist()
         hasil.append(h)
-        print(kode, "asli", h["asli"], "\n        kalibrasi", h["terkalibrasi"], flush=True)
+        print(kode, "asli", h["asli"], "\n        kalibrasi", h["terkalibrasi"], "\n        saringan", h["dengan_saringan_S1_S4"], flush=True)
     (R / "uji_kalibrasi_A.json").write_text(json.dumps(dict(target=TARGET, target_commit="6866d3d", titik_era5=TITIK, kalibrasi=info,
                                                             hasil=[{k: v for k, v in h.items() if not k.startswith("_")} for h in hasil]),
                                                        ensure_ascii=False, indent=1, default=float), encoding="utf-8")

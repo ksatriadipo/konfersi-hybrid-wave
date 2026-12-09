@@ -1,3 +1,36 @@
+<h3>[0.17.0] — 2026-12-09</h3>
+<h4>Metode</h4>
+<ul><li>
+<b>Validasi ERA5 dan uji kalibrasi diulang dengan saringan DR-49 (S1 + S4)</b>. Versi tanpa saringan tetap tercatat; target tidak berubah (commit 6866d3d).
+</li></ul>
+<p>| Buoy | Jam dibuang | Kalibrasi: bias | RMSE | r | Rasio P99 (0,95–1,05) | Bias Hs ≥ 3 m (±0,3) | |---|---|---|---|---|---|---| | Incheon, tanpa / dengan saringan | 0 | +0,003 / +0,003 ✓ | 0,22 / 0,22 | 0,94 / 0,94 | 0,946 / 0,946 ✗ | −0,54 / −0,54 ✗ | | KOB163, tanpa / dengan saringan | 176 (2,6 %) | −0,015 / +0,007 ✓ | 0,42 / <b>0,25</b> | 0,84 / <b>0,94</b> | 0,881 / 0,912 ✗ | −1,34 / <b>−0,55</b> ✗ |</p>
+<ul><li>
+<ul><li>
+Sesudah saringan, KOB163 berperilaku sama dengan Incheon. Hasil KOB163 yang lebih buruk sebelumnya berasal dari periode sensor bermasalah (Jul–Okt 2026).
+</li><li>
+Kegagalan ekor (P99 dan Hs ≥ 3 m) tetap ada di kedua buoy. Penyebabnya bentuk koreksi linear (antrian 3, DR-13/14), bukan spike.
+</li></ul>
+</li></ul>
+<h4>Ditambahkan</h4>
+<ul><li>
+<b>Manual QARTOD gelombang (U.S. IOOS 2015, PDF dari PI) dibaca</b> untuk bagian uji LT (Test 14–21). Matriks literatur naik ke tingkat *penuh*.
+<ul><li>
+S1 sejalan dengan Test 20 *Rate of Change* (wajib; contoh ambang 2 m antar-rekaman).
+</li><li>
+S4 sejalan dengan Test 18 *Low-Frequency Energy* (wajib) dan Test 19 rentang periode (contoh Tp maks 16 s).
+</li><li>
+<b>Perbedaan:</b>
+<ul><li>
+QARTOD hanya memberi flag *suspect* pada Tp yang di luar rentang. Kita membuang seluruh jam, termasuk Hs.
+</li><li>
+Uji wajib Test 16 *Flat Line* dan Test 19 rentang Hs belum kita pakai.
+</li><li>
+Hitungan cepat (tidak dipakai): Flat Line akan menandai ribuan jam karena Hs dibulatkan 0,1 m, sehingga EPS harus dipilih hati-hati seperti peringatan manual. Hs &gt; 8 m hanya 4 jam, seluruhnya di KOB163.
+</li></ul>
+</li><li>
+Semua ambang di manual bersifat *operator-defined, location dependent*.
+</li></ul>
+</li></ul>
 <h3>[0.16.1] — 2026-12-09</h3>
 <h4>Metode</h4>
 <ul><li>

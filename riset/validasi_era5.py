@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import buoy  # noqa: E402
 import peta  # noqa: E402
 import representatif  # noqa: E402
+import spike as saringan  # noqa: E402
 
 R = peta.R
 DOMAIN = "A"
@@ -100,8 +101,8 @@ def gambar(path, res, utama):
         ax.tick_params(labelsize=7.5)
     fig.suptitle("Validasi Hs ERA5 terhadap buoy KMA, domain A saja (domain C disimpan untuk uji independen)", fontsize=11.5,
                  fontweight="bold", x=0.01, ha="left")
-    fig.text(0.01, 0.01, "Buoy QC 1–2 (CMEMS); ERA5 titik grid terdekat (0,5°), jam yang sama. × = calon spike (> 3 m dari median ±3 jam; "
-             f"belum dibuang, DR-49). SI = RMSE / rata-rata buoy. Dibuat {peta.HARI_INI} oleh riset/validasi_era5.py.",
+    fig.text(0.01, 0.01, "Buoy QC 1–2 (CMEMS); ERA5 titik grid terdekat (0,5°), jam yang sama. × = jam yang dibuang saringan S1 + S4 (DR-49); "
+             f"metrik di panel = tanpa saringan, versi dengan saringan di riset/validasi_era5_A.json. SI = RMSE / rata-rata buoy. Dibuat {peta.HARI_INI} oleh riset/validasi_era5.py.",
              fontsize=6.5, color="#444", wrap=True)
     fig.tight_layout(rect=(0, 0.05, 1, 0.93)); fig.savefig(path, dpi=150); plt.close(fig)
 
@@ -111,10 +112,10 @@ def main():
     res = []
     for b in inv:
         t, o, m, titik, jarak = pasangan(b)
-        sp = spike(t, o)
+        sp = np.isin(t.astype("datetime64[h]"), saringan.saring(b["kode"]).values.astype("datetime64[h]"))  # DR-49: S1 + S4
         r = dict(kode=b["kode"], nama=b["nama"], peran=b["peran"], titik_era5=titik, jarak_km=jarak,
-                 periode=f"{str(t[0])[:10]} – {str(t[-1])[:10]}", semua=metrik(o, m), n_spike=int(sp.sum()),
-                 tanpa_spike=metrik(o[~sp], m[~sp]),
+                 periode=f"{str(t[0])[:10]} – {str(t[-1])[:10]}", semua=metrik(o, m), n_dibuang_S1_S4=int(sp.sum()),
+                 dengan_saringan=metrik(o[~sp], m[~sp]),
                  spike=[dict(waktu=str(x)[:13], buoy=float(y), era5=round(float(z), 2)) for x, y, z in zip(t[sp], o[sp], m[sp])])
         r["_o"], r["_m"], r["_spike"] = o.tolist(), m.tolist(), list(zip(o[sp].tolist(), m[sp].tolist()))
         res.append(r)

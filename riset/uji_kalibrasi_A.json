@@ -95,6 +95,37 @@
      "p99": false,
      "bias_besar": false
     }
+   },
+   "dengan_saringan_S1_S4": {
+    "n_dibuang": 0,
+    "asli": {
+     "n": 24838,
+     "bias": -0.262,
+     "rmse": 0.401,
+     "r": 0.937,
+     "p99_rasio": 0.648,
+     "n_besar": 333,
+     "bias_besar": -1.519,
+     "lulus": {
+      "bias": false,
+      "p99": false,
+      "bias_besar": false
+     }
+    },
+    "terkalibrasi": {
+     "n": 24838,
+     "bias": 0.003,
+     "rmse": 0.221,
+     "r": 0.943,
+     "p99_rasio": 0.946,
+     "n_besar": 333,
+     "bias_besar": -0.538,
+     "lulus": {
+      "bias": true,
+      "p99": false,
+      "bias_besar": false
+     }
+    }
    }
   },
   {
@@ -126,6 +157,37 @@
      "bias": true,
      "p99": false,
      "bias_besar": false
+    }
+   },
+   "dengan_saringan_S1_S4": {
+    "n_dibuang": 176,
+    "asli": {
+     "n": 6555,
+     "bias": -0.268,
+     "rmse": 0.421,
+     "r": 0.938,
+     "p99_rasio": 0.634,
+     "n_besar": 91,
+     "bias_besar": -1.421,
+     "lulus": {
+      "bias": false,
+      "p99": false,
+      "bias_besar": false
+     }
+    },
+    "terkalibrasi": {
+     "n": 6555,
+     "bias": 0.007,
+     "rmse": 0.246,
+     "r": 0.936,
+     "p99_rasio": 0.912,
+     "n_besar": 91,
+     "bias_besar": -0.547,
+     "lulus": {
+      "bias": true,
+      "p99": false,
+      "bias_besar": false
+     }
     }
    }
   }

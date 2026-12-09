@@ -224,10 +224,15 @@ for _d in KEPUTUSAN:
 # ---------------------------------------------------------------- matriks literatur
 # tingkat: "penuh" = naskah lengkap dibaca; "abstrak" = abstrak/metadata; "dikutip" = hanya lewat kutipan di naskah lain; "metadata" = Crossref saja
 LIT = [
-    dict(ref="U.S. IOOS (2015) Manual for Real-Time Quality Control of In-Situ Surface Wave Data, v2.0 (QARTOD)", doi="", tingkat="metadata",
-         mendukung="DR-49 sebagian (kategori uji spike dan uji rentang ada di manual)", tidak="—",
-         catatan="Keberadaan dokumen dan daftar uji dicek lewat penelusuran web 2026-12-09; isi dan ambangnya belum dibaca. Uji spike QARTOD "
-                 "ditujukan untuk deret elevasi mentah, bukan Hs per jam; ambang S1/S4 kita BUKAN dari manual ini."),
+    dict(ref="U.S. IOOS (2015) Manual for Real-Time Quality Control of In-Situ Surface Wave Data, v2.0 (QARTOD)", doi="", tingkat="penuh",
+         mendukung="DR-49: S1 sejalan dengan Test 20 Rate of Change (wajib; |Hs(n) − Hs(n−1)| > MAXHSDIFF, contoh 2 m, 'can also be considered a spike test'); "
+                   "S4 sejalan dengan Test 18 Low-Frequency Energy (wajib) dan Test 19 rentang periode (contoh MAXWP 16 s)",
+         tidak="DR-49 S4: QARTOD hanya memberi flag 'suspect' pada parameter periode bila Tp di luar rentang, dan menolak seluruh rekaman hanya bila Hs "
+               "di luar rentang; kita membuang seluruh jam (lebih ketat). Uji wajib yang BELUM kita pakai: Test 16 Flat Line, Test 19 rentang Hs "
+               "(contoh MAXWH 8 m), Test 20 antar-jam berurutan",
+         catatan="PDF dari PI, dibaca 2026-12-09 (bagian 3.3.3, Test 14–21). Semua ambang di manual 'operator-defined, location dependent'; angka contoh "
+                 "bukan standar. Test 1–13 untuk data mentah (tidak berlaku untuk produk CMEMS per jam). Test 21 Neighbor Check (disarankan) "
+                 "relevan untuk Incheon–KOB163."),
     dict(ref="Camus, Mendez, Medina, Tomas & Izaguirre (2013) Coastal Eng. 72:56–68", doi="10.1016/j.coastaleng.2012.09.002", tingkat="penuh",
          mendukung="DR-01, DR-10, DR-19–DR-23, DR-26, DR-34–DR-36", tidak="DR-02–DR-05, DR-13, DR-14, DR-24 (C13 memakai M = 500), DR-27",
          catatan="Kalibrasi pangkat a(θ)·Hs^b(θ); spektrum batas per node; 4 node angin; validasi buoy."),
