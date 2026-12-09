@@ -54,6 +54,14 @@ Pembanding diagnostik: WAVERYS (0,2°) dan ERA5 (asli & terkalibrasi) terhadap b
 
 _Dibuat 2026-12-09._
 
+### F1b-08 · Uji data angin terhadap buoy domain A
+
+![Uji data angin terhadap buoy domain A](riset/gambar/f1b_08_angin.png)
+
+ERA5 asli, ERA5 + koreksi angin v0.1, dan CMEMS L4 012_006 dibandingkan dengan angin buoy KMA domain A (tinggi anemometer diasumsikan 4 m, sensitivitas 3–5 m). Pra-registrasi UJI_ANGIN.md.
+
+_Dibuat 2026-12-09._
+
 ## S1 · Lokasi studi Laut Kuning
 
 ### S1-01 · Peta regional lokasi studi

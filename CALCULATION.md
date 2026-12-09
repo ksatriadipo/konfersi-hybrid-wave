@@ -76,6 +76,14 @@ $$H_s = 4\sqrt{m_0} = 4\sqrt{\int E(f)\,df}\quad(\text{derau di } f \text{ renda
 
 $$\text{terisolasi}_i \iff \#\{j \ne i : |t_j - t_i| \le 3\ \text{jam}\} = 0$$
 
+### Penyetaraan tinggi angin (profil log)
+
+*English: wind height adjustment, logarithmic wind profile*
+
+**Kenapa dipakai.** Angin melemah mendekati permukaan laut karena gesekan. ERA5 dan produk satelit memberi angin di 10 m, sedangkan anemometer buoy terpasang lebih rendah. Tanpa penyetaraan, produk akan tampak terlalu tinggi padahal yang beda hanya ketinggiannya.
+
+$$U(z) = \frac{u_*}{\kappa}\ln\frac{z}{z_0}\quad\Rightarrow\quad U_{10} = U_z\,\frac{\ln(10/z_0)}{\ln(z/z_0)}$$
+
 ### Kolokasi (pemasangan data)
 
 *English: collocation*

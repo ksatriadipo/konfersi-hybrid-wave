@@ -1,3 +1,29 @@
+<h3>[0.19.0] — 2026-12-09</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+<b>Uji data angin terhadap buoy domain A</b> (<code>riset/angin.py</code>, <code>riset/angin_A.json</code>, gambar F1b-08), mengikuti pra-registrasi <code>UJI_ANGIN.md</code> (commit 10845ff).
+<ul><li>
+Produk yang diuji: ERA5 asli, ERA5 + koreksi angin v0.1 (dari angin altimeter IMOS), dan CMEMS L4 012_006.
+</li><li>
+Bias pada angin kuat (U10 buoy ≥ 10 m/s), dengan anemometer diasumsikan setinggi 4 m:
+</li></ul>
+</li></ul>
+<p>| Buoy | ERA5 asli | ERA5 + koreksi v0.1 | L4 012_006 | |---|---|---|---| | Incheon | −1,18 | −0,85 | <b>−0,64</b> | | KOB163 | −1,03 | <b>−0,27</b> | −0,56 | | Deokjeokdo | −1,02 | tidak tersedia (0 pasangan) | <b>−0,03</b> | | Pungdo | −1,60 | tidak tersedia (0 pasangan) | <b>−0,61</b> |</p>
+<ul><li>
+<ul><li>
+Semua produk meremehkan angin kuat. <b>ERA5 asli paling buruk di keempat buoy.</b> Urutannya sama untuk z = 3 m dan 5 m.
+</li><li>
+<b>L4 vs koreksi v0.1: tidak tegas</b> (aturan pra-registrasi): L4 lebih baik di Incheon, v0.1 lebih baik di KOB163.
+</li><li>
+Koreksi v0.1 tidak tersedia di dua buoy dekat pantai, karena tidak ada pasangan altimeter ≥ 20 km dari pantai dalam 25 km. L4 tersedia di semua titik.
+</li><li>
+RMSE keseluruhan justru terkecil pada ERA5 asli (selisih ≤ 0,15 m/s). Koreksi memperbaiki angin kuat dengan sedikit menambah sebaran.
+</li><li>
+<b>Tinggi anemometer tidak tercatat</b> dan pengaruhnya sebesar selisih antarproduk. Tanpa penyetaraan, bias angin kuat ERA5 asli di Incheon −0,18 m/s; dengan z = 4 m, −1,18 m/s. Spesifikasi buoy KMA perlu dicari.
+</li></ul>
+</li><li>
+Tab Calculation: entri <b>penyetaraan tinggi angin (profil log)</b> dengan contoh buoy Incheon saat badai 27 Nov 2024. Tab Dokumen: kedua pra-registrasi.
+</li></ul>
 <h3>[0.18.0] — 2026-12-09</h3>
 <h4>Ditambahkan</h4>
 <ul><li>

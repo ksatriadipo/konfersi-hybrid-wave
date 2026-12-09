@@ -126,6 +126,34 @@
   }
  },
  {
+  "id": "F1b-08",
+  "tahap": "F1b · Validasi dengan buoy KMA",
+  "judul": "Uji data angin terhadap buoy domain A",
+  "keterangan": "ERA5 asli, ERA5 + koreksi angin v0.1, dan CMEMS L4 012_006 dibandingkan dengan angin buoy KMA domain A (tinggi anemometer diasumsikan 4 m, sensitivitas 3–5 m). Pra-registrasi UJI_ANGIN.md.",
+  "file": "riset/gambar/f1b_08_angin.png",
+  "dibuat": "2026-12-09",
+  "ringkasan": {
+   "Deokjeokdo": {
+    "ERA5 asli": "RMSE 1.605, bias kuat -1.015",
+    "L4 012_006": "RMSE 1.749, bias kuat -0.034"
+   },
+   "Pungdo": {
+    "ERA5 asli": "RMSE 1.621, bias kuat -1.602",
+    "L4 012_006": "RMSE 1.761, bias kuat -0.606"
+   },
+   "Incheon": {
+    "ERA5 asli": "RMSE 1.437, bias kuat -1.179",
+    "L4 012_006": "RMSE 1.526, bias kuat -0.64",
+    "ERA5 + koreksi v0.1": "RMSE 1.494, bias kuat -0.848"
+   },
+   "KOB163": {
+    "ERA5 asli": "RMSE 1.402, bias kuat -1.029",
+    "L4 012_006": "RMSE 1.517, bias kuat -0.562",
+    "ERA5 + koreksi v0.1": "RMSE 1.454, bias kuat -0.268"
+   }
+  }
+ },
+ {
   "id": "S1-01",
   "tahap": "S1 · Lokasi studi Laut Kuning",
   "judul": "Peta regional lokasi studi",

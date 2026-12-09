@@ -272,6 +272,29 @@ def bangun(D):
                         "Efek ini kecil dibanding selisih WAVERYS–buoy (±30 %), tetapi tetap dicatat.",
                   dipakai=[("riset/waverys.py", REPO + "riset/waverys.py"), ("F1b-06", "#penelitian")])
 
+    # penyetaraan tinggi angin (profil log), contoh nyata buoy Incheon saat badai
+    import angin as AG
+    wb, _ = AG.buoy_angin("2200185")
+    t_ang = pd.Timestamp("2024-11-27 10:00")
+    uz = float(wb.get(t_ang, np.nan))
+    aj = json.loads((R / "angin_A.json").read_text(encoding="utf-8"))
+    hb = next(x for x in aj["buoy"] if x["kode"] == "2200185")["hasil"]
+    ang = ent(id="angin-tinggi", judul="Penyetaraan tinggi angin (profil log)", en="wind height adjustment, logarithmic wind profile",
+              kenapa="Angin melemah mendekati permukaan laut karena gesekan. ERA5 dan produk satelit memberi angin di 10 m, sedangkan anemometer buoy "
+                     "terpasang lebih rendah. Tanpa penyetaraan, produk akan tampak terlalu tinggi padahal yang beda hanya ketinggiannya.",
+              rumus=[r"U(z) = \frac{u_*}{\kappa}\ln\frac{z}{z_0}\quad\Rightarrow\quad U_{10} = U_z\,\frac{\ln(10/z_0)}{\ln(z/z_0)}"],
+              var=[("z", "tinggi anemometer (tidak tercatat di berkas CMEMS; diasumsikan 4 m)", "m"), ("z_0", "kekasaran permukaan laut, 0,0002", "m"),
+                   ("u_*, κ", "kecepatan gesek dan konstanta von Kármán (saling meniadakan dalam rasio)", "m/s, —")],
+              contoh=rf"$$\frac{{\ln(10/0{{,}}0002)}}{{\ln(4/0{{,}}0002)}} = \frac{{{fl(np.log(10 / 0.0002))}}}{{{fl(np.log(4 / 0.0002))}}} = {fl(AG.faktor(4.0), 4)}$$"
+                     f"<p>Buoy Incheon, {str(t_ang)[:16]} UTC (badai): U pada 4 m = {f(uz, 1)} m/s → U10 = {f(uz, 1)} × {f(AG.faktor(4.0), 4)} = "
+                     f"{f(uz * AG.faktor(4.0), 2)} m/s. Untuk z = 3 m faktornya {f(AG.faktor(3.0), 4)}, untuk z = 5 m {f(AG.faktor(5.0), 4)}.</p>",
+              penuh=f"Pengaruhnya pada bias angin kuat ERA5 asli di Incheon: z 3 m {f(hb['z3']['produk']['ERA5 asli']['bias_kuat'], 2)}, z 4 m "
+                    f"{f(hb['z4']['produk']['ERA5 asli']['bias_kuat'], 2)}, z 5 m {f(hb['z5']['produk']['ERA5 asli']['bias_kuat'], 2)}, tanpa penyetaraan "
+                    f"{f(hb['tanpa']['produk']['ERA5 asli']['bias_kuat'], 2)} m/s. Ketidakpastian tinggi anemometer sebesar ini setara dengan selisih antarproduk.",
+              batas="Profil log netral mengabaikan stabilitas atmosfer (udara dingin di atas laut hangat atau sebaliknya) dan pengaruh gelombang. "
+                    "Tinggi anemometer sebenarnya perlu didapat dari spesifikasi buoy KMA.",
+              dipakai=[("riset/angin.py", REPO + "riset/angin.py"), ("UJI_ANGIN.md", "#doc=UJI_ANGIN"), ("F1b-08", "#penelitian")])
+
     kol = ent(id="kolokasi", judul="Kolokasi (pemasangan data)", en="collocation",
               kenapa="Model dan pengamatan tidak pernah berada di titik dan waktu yang persis sama. Kolokasi adalah aturan memasangkan keduanya. "
                      "Aturan ini menentukan apa yang sebenarnya dibandingkan, jadi harus dicatat dan dipakai konsisten.",
@@ -279,7 +302,7 @@ def bangun(D):
     E.append(ent(id="data", judul="Data & Quality Control", en="data preparation & quality control", bab=True,
                  kenapa="Sebelum menghitung apa pun, pastikan angka yang masuk layak dipakai dan dipasangkan dengan benar. Kesalahan di tahap ini "
                         "tidak bisa diperbaiki oleh metode secanggih apa pun (<i>garbage in, garbage out</i>).",
-                 anak=[qc, leng, spk, kol]))
+                 anak=[qc, leng, spk, ang, kol]))
 
     # ============================================================ BAB 2 — statistik sebaran
     n10 = so.size

@@ -27,6 +27,8 @@ GRUP = [
         ("BATASAN", "Batasan"),
         ("PENELITIAN", "Gambar penelitian"),
         ("CALCULATION", "Calculation (teks)"),
+        ("UJI_MULTIBUOY", "Pra-registrasi uji multi-buoy"),
+        ("UJI_ANGIN", "Pra-registrasi uji angin"),
         ("SUMBER_DATA_KOREA", "Sumber data buoy Korea"),
         ("CHANGELOG", "Log perubahan"),
         ("README", "README"),

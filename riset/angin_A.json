@@ -1,0 +1,612 @@
+{
+ "pra_registrasi": "10845ff",
+ "z0": 0.0002,
+ "buoy": [
+  {
+   "kode": "2200101",
+   "nama": "Deokjeokdo",
+   "titik_era5": [
+    126.0,
+    37.25
+   ],
+   "sel_l4": [
+    126.0625,
+    37.1875
+   ],
+   "jarak_l4_km": 6.7,
+   "koreksi_v01": {
+    "n": 0,
+    "catatan": "< 60 pasangan: koreksi tidak tersedia (perilaku v0.1)"
+   },
+   "n_jam": 27662,
+   "periode": "2023-01-01 – 2026-07-21",
+   "hasil": {
+    "z4": {
+     "faktor": 1.0925,
+     "produk": {
+      "ERA5 asli": {
+       "n": 27662,
+       "bias": 0.391,
+       "rmse": 1.605,
+       "r": 0.869,
+       "p99_rasio": 0.938,
+       "n_kuat": 2155,
+       "bias_kuat": -1.015,
+       "n_sangat_kuat": 83,
+       "bias_sangat_kuat": -2.305
+      },
+      "L4 012_006": {
+       "n": 27662,
+       "bias": 0.653,
+       "rmse": 1.749,
+       "r": 0.871,
+       "p99_rasio": 1.035,
+       "n_kuat": 2155,
+       "bias_kuat": -0.034,
+       "n_sangat_kuat": 83,
+       "bias_sangat_kuat": -1.355
+      }
+     }
+    },
+    "z3": {
+     "faktor": 1.1252,
+     "produk": {
+      "ERA5 asli": {
+       "n": 27662,
+       "bias": 0.243,
+       "rmse": 1.616,
+       "r": 0.869,
+       "p99_rasio": 0.91,
+       "n_kuat": 2709,
+       "bias_kuat": -1.223,
+       "n_sangat_kuat": 118,
+       "bias_sangat_kuat": -2.722
+      },
+      "L4 012_006": {
+       "n": 27662,
+       "bias": 0.505,
+       "rmse": 1.719,
+       "r": 0.871,
+       "p99_rasio": 1.005,
+       "n_kuat": 2709,
+       "bias_kuat": -0.282,
+       "n_sangat_kuat": 118,
+       "bias_sangat_kuat": -1.651
+      }
+     }
+    },
+    "z5": {
+     "faktor": 1.0684,
+     "produk": {
+      "ERA5 asli": {
+       "n": 27662,
+       "bias": 0.501,
+       "rmse": 1.61,
+       "r": 0.869,
+       "p99_rasio": 0.959,
+       "n_kuat": 2005,
+       "bias_kuat": -0.791,
+       "n_sangat_kuat": 65,
+       "bias_sangat_kuat": -2.115
+      },
+      "L4 012_006": {
+       "n": 27662,
+       "bias": 0.763,
+       "rmse": 1.782,
+       "r": 0.871,
+       "p99_rasio": 1.058,
+       "n_kuat": 2005,
+       "bias_kuat": 0.209,
+       "n_sangat_kuat": 65,
+       "bias_sangat_kuat": -1.166
+      }
+     }
+    },
+    "tanpa": {
+     "faktor": 1.0,
+     "produk": {
+      "ERA5 asli": {
+       "n": 27662,
+       "bias": 0.811,
+       "rmse": 1.679,
+       "r": 0.869,
+       "p99_rasio": 1.024,
+       "n_kuat": 1558,
+       "bias_kuat": -0.102,
+       "n_sangat_kuat": 23,
+       "bias_sangat_kuat": null
+      },
+      "L4 012_006": {
+       "n": 27662,
+       "bias": 1.073,
+       "rmse": 1.921,
+       "r": 0.871,
+       "p99_rasio": 1.131,
+       "n_kuat": 1558,
+       "bias_kuat": 0.928,
+       "n_sangat_kuat": 23,
+       "bias_sangat_kuat": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "kode": "2200303",
+   "nama": "Pungdo",
+   "titik_era5": [
+    126.5,
+    37.25
+   ],
+   "sel_l4": [
+    126.4375,
+    37.1875
+   ],
+   "jarak_l4_km": 4.1,
+   "koreksi_v01": {
+    "n": 0,
+    "catatan": "< 60 pasangan: koreksi tidak tersedia (perilaku v0.1)"
+   },
+   "n_jam": 10209,
+   "periode": "2025-04-03 – 2026-07-21",
+   "hasil": {
+    "z4": {
+     "faktor": 1.0925,
+     "produk": {
+      "ERA5 asli": {
+       "n": 10209,
+       "bias": 0.15,
+       "rmse": 1.621,
+       "r": 0.808,
+       "p99_rasio": 0.919,
+       "n_kuat": 433,
+       "bias_kuat": -1.602,
+       "n_sangat_kuat": 7,
+       "bias_sangat_kuat": null
+      },
+      "L4 012_006": {
+       "n": 10209,
+       "bias": 0.48,
+       "rmse": 1.761,
+       "r": 0.808,
+       "p99_rasio": 1.035,
+       "n_kuat": 433,
+       "bias_kuat": -0.606,
+       "n_sangat_kuat": 7,
+       "bias_sangat_kuat": null
+      }
+     }
+    },
+    "z3": {
+     "faktor": 1.1252,
+     "produk": {
+      "ERA5 asli": {
+       "n": 10209,
+       "bias": 0.016,
+       "rmse": 1.654,
+       "r": 0.808,
+       "p99_rasio": 0.892,
+       "n_kuat": 508,
+       "bias_kuat": -1.857,
+       "n_sangat_kuat": 10,
+       "bias_sangat_kuat": null
+      },
+      "L4 012_006": {
+       "n": 10209,
+       "bias": 0.346,
+       "rmse": 1.754,
+       "r": 0.808,
+       "p99_rasio": 1.005,
+       "n_kuat": 508,
+       "bias_kuat": -0.861,
+       "n_sangat_kuat": 10,
+       "bias_sangat_kuat": null
+      }
+     }
+    },
+    "z5": {
+     "faktor": 1.0684,
+     "produk": {
+      "ERA5 asli": {
+       "n": 10209,
+       "bias": 0.248,
+       "rmse": 1.606,
+       "r": 0.808,
+       "p99_rasio": 0.939,
+       "n_kuat": 386,
+       "bias_kuat": -1.4,
+       "n_sangat_kuat": 6,
+       "bias_sangat_kuat": null
+      },
+      "L4 012_006": {
+       "n": 10209,
+       "bias": 0.578,
+       "rmse": 1.775,
+       "r": 0.808,
+       "p99_rasio": 1.058,
+       "n_kuat": 386,
+       "bias_kuat": -0.401,
+       "n_sangat_kuat": 6,
+       "bias_sangat_kuat": null
+      }
+     }
+    },
+    "tanpa": {
+     "faktor": 1.0,
+     "produk": {
+      "ERA5 asli": {
+       "n": 10209,
+       "bias": 0.528,
+       "rmse": 1.608,
+       "r": 0.808,
+       "p99_rasio": 1.004,
+       "n_kuat": 254,
+       "bias_kuat": -0.764,
+       "n_sangat_kuat": 2,
+       "bias_sangat_kuat": null
+      },
+      "L4 012_006": {
+       "n": 10209,
+       "bias": 0.859,
+       "rmse": 1.853,
+       "r": 0.808,
+       "p99_rasio": 1.131,
+       "n_kuat": 254,
+       "bias_kuat": 0.273,
+       "n_sangat_kuat": 2,
+       "bias_sangat_kuat": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "kode": "2200185",
+   "nama": "Incheon",
+   "titik_era5": [
+    125.5,
+    37.0
+   ],
+   "sel_l4": [
+    125.4375,
+    37.0625
+   ],
+   "jarak_l4_km": 3.3,
+   "koreksi_v01": {
+    "n": 578,
+    "a": 1.107,
+    "b": -0.845
+   },
+   "n_jam": 28251,
+   "periode": "2023-01-18 – 2026-07-21",
+   "hasil": {
+    "z4": {
+     "faktor": 1.0925,
+     "produk": {
+      "ERA5 asli": {
+       "n": 28251,
+       "bias": 0.002,
+       "rmse": 1.437,
+       "r": 0.902,
+       "p99_rasio": 0.913,
+       "n_kuat": 3242,
+       "bias_kuat": -1.179,
+       "n_sangat_kuat": 258,
+       "bias_sangat_kuat": -2.018
+      },
+      "L4 012_006": {
+       "n": 28251,
+       "bias": 0.103,
+       "rmse": 1.526,
+       "r": 0.894,
+       "p99_rasio": 0.961,
+       "n_kuat": 3242,
+       "bias_kuat": -0.64,
+       "n_sangat_kuat": 258,
+       "bias_sangat_kuat": -1.476
+      },
+      "ERA5 + koreksi v0.1": {
+       "n": 28251,
+       "bias": -0.245,
+       "rmse": 1.494,
+       "r": 0.903,
+       "p99_rasio": 0.954,
+       "n_kuat": 3242,
+       "bias_kuat": -0.848,
+       "n_sangat_kuat": 258,
+       "bias_sangat_kuat": -1.379
+      }
+     }
+    },
+    "z3": {
+     "faktor": 1.1252,
+     "produk": {
+      "ERA5 asli": {
+       "n": 28251,
+       "bias": -0.164,
+       "rmse": 1.49,
+       "r": 0.902,
+       "p99_rasio": 0.887,
+       "n_kuat": 3768,
+       "bias_kuat": -1.46,
+       "n_sangat_kuat": 328,
+       "bias_sangat_kuat": -2.386
+      },
+      "L4 012_006": {
+       "n": 28251,
+       "bias": -0.063,
+       "rmse": 1.553,
+       "r": 0.894,
+       "p99_rasio": 0.933,
+       "n_kuat": 3768,
+       "bias_kuat": -0.949,
+       "n_sangat_kuat": 328,
+       "bias_sangat_kuat": -1.846
+      },
+      "ERA5 + koreksi v0.1": {
+       "n": 28251,
+       "bias": -0.411,
+       "rmse": 1.553,
+       "r": 0.903,
+       "p99_rasio": 0.926,
+       "n_kuat": 3768,
+       "bias_kuat": -1.155,
+       "n_sangat_kuat": 328,
+       "bias_sangat_kuat": -1.762
+      }
+     }
+    },
+    "z5": {
+     "faktor": 1.0684,
+     "produk": {
+      "ERA5 asli": {
+       "n": 28251,
+       "bias": 0.124,
+       "rmse": 1.413,
+       "r": 0.902,
+       "p99_rasio": 0.934,
+       "n_kuat": 3053,
+       "bias_kuat": -0.93,
+       "n_sangat_kuat": 171,
+       "bias_sangat_kuat": -1.739
+      },
+      "L4 012_006": {
+       "n": 28251,
+       "bias": 0.226,
+       "rmse": 1.521,
+       "r": 0.894,
+       "p99_rasio": 0.983,
+       "n_kuat": 3053,
+       "bias_kuat": -0.384,
+       "n_sangat_kuat": 171,
+       "bias_sangat_kuat": -1.232
+      },
+      "ERA5 + koreksi v0.1": {
+       "n": 28251,
+       "bias": -0.122,
+       "rmse": 1.466,
+       "r": 0.903,
+       "p99_rasio": 0.975,
+       "n_kuat": 3053,
+       "bias_kuat": -0.586,
+       "n_sangat_kuat": 171,
+       "bias_sangat_kuat": -1.072
+      }
+     }
+    },
+    "tanpa": {
+     "faktor": 1.0,
+     "produk": {
+      "ERA5 asli": {
+       "n": 28251,
+       "bias": 0.472,
+       "rmse": 1.425,
+       "r": 0.902,
+       "p99_rasio": 0.998,
+       "n_kuat": 2553,
+       "bias_kuat": -0.184,
+       "n_sangat_kuat": 72,
+       "bias_sangat_kuat": -0.82
+      },
+      "L4 012_006": {
+       "n": 28251,
+       "bias": 0.574,
+       "rmse": 1.58,
+       "r": 0.894,
+       "p99_rasio": 1.05,
+       "n_kuat": 2553,
+       "bias_kuat": 0.353,
+       "n_sangat_kuat": 72,
+       "bias_sangat_kuat": -0.404
+      },
+      "ERA5 + koreksi v0.1": {
+       "n": 28251,
+       "bias": 0.226,
+       "rmse": 1.46,
+       "r": 0.903,
+       "p99_rasio": 1.042,
+       "n_kuat": 2553,
+       "bias_kuat": 0.191,
+       "n_sangat_kuat": 72,
+       "bias_sangat_kuat": -0.102
+      }
+     }
+    }
+   }
+  },
+  {
+   "kode": "2200307",
+   "nama": "KOB163",
+   "titik_era5": [
+    125.5,
+    36.75
+   ],
+   "sel_l4": [
+    125.5625,
+    36.6875
+   ],
+   "jarak_l4_km": 8.1,
+   "koreksi_v01": {
+    "n": 409,
+    "a": 1.152,
+    "b": -0.909
+   },
+   "n_jam": 5874,
+   "periode": "2025-10-31 – 2026-07-21",
+   "hasil": {
+    "z4": {
+     "faktor": 1.0925,
+     "produk": {
+      "ERA5 asli": {
+       "n": 5874,
+       "bias": 0.083,
+       "rmse": 1.402,
+       "r": 0.912,
+       "p99_rasio": 0.925,
+       "n_kuat": 745,
+       "bias_kuat": -1.029,
+       "n_sangat_kuat": 44,
+       "bias_sangat_kuat": -1.923
+      },
+      "L4 012_006": {
+       "n": 5874,
+       "bias": 0.195,
+       "rmse": 1.517,
+       "r": 0.901,
+       "p99_rasio": 0.953,
+       "n_kuat": 745,
+       "bias_kuat": -0.562,
+       "n_sangat_kuat": 44,
+       "bias_sangat_kuat": -1.267
+      },
+      "ERA5 + koreksi v0.1": {
+       "n": 5874,
+       "bias": 0.031,
+       "rmse": 1.454,
+       "r": 0.913,
+       "p99_rasio": 1.003,
+       "n_kuat": 745,
+       "bias_kuat": -0.268,
+       "n_sangat_kuat": 44,
+       "bias_sangat_kuat": -0.704
+      }
+     }
+    },
+    "z3": {
+     "faktor": 1.1252,
+     "produk": {
+      "ERA5 asli": {
+       "n": 5874,
+       "bias": -0.082,
+       "rmse": 1.45,
+       "r": 0.912,
+       "p99_rasio": 0.898,
+       "n_kuat": 837,
+       "bias_kuat": -1.382,
+       "n_sangat_kuat": 58,
+       "bias_sangat_kuat": -2.376
+      },
+      "L4 012_006": {
+       "n": 5874,
+       "bias": 0.03,
+       "rmse": 1.535,
+       "r": 0.901,
+       "p99_rasio": 0.926,
+       "n_kuat": 837,
+       "bias_kuat": -0.903,
+       "n_sangat_kuat": 58,
+       "bias_sangat_kuat": -1.789
+      },
+      "ERA5 + koreksi v0.1": {
+       "n": 5874,
+       "bias": -0.134,
+       "rmse": 1.477,
+       "r": 0.913,
+       "p99_rasio": 0.974,
+       "n_kuat": 837,
+       "bias_kuat": -0.657,
+       "n_sangat_kuat": 58,
+       "bias_sangat_kuat": -1.195
+      }
+     }
+    },
+    "z5": {
+     "faktor": 1.0684,
+     "produk": {
+      "ERA5 asli": {
+       "n": 5874,
+       "bias": 0.204,
+       "rmse": 1.383,
+       "r": 0.912,
+       "p99_rasio": 0.946,
+       "n_kuat": 689,
+       "bias_kuat": -0.791,
+       "n_sangat_kuat": 32,
+       "bias_sangat_kuat": -1.581
+      },
+      "L4 012_006": {
+       "n": 5874,
+       "bias": 0.317,
+       "rmse": 1.519,
+       "r": 0.901,
+       "p99_rasio": 0.975,
+       "n_kuat": 689,
+       "bias_kuat": -0.327,
+       "n_sangat_kuat": 32,
+       "bias_sangat_kuat": -0.925
+      },
+      "ERA5 + koreksi v0.1": {
+       "n": 5874,
+       "bias": 0.152,
+       "rmse": 1.453,
+       "r": 0.913,
+       "p99_rasio": 1.026,
+       "n_kuat": 689,
+       "bias_kuat": -0.012,
+       "n_sangat_kuat": 32,
+       "bias_sangat_kuat": -0.325
+      }
+     }
+    },
+    "tanpa": {
+     "faktor": 1.0,
+     "produk": {
+      "ERA5 asli": {
+       "n": 5874,
+       "bias": 0.549,
+       "rmse": 1.41,
+       "r": 0.912,
+       "p99_rasio": 1.01,
+       "n_kuat": 532,
+       "bias_kuat": -0.071,
+       "n_sangat_kuat": 8,
+       "bias_sangat_kuat": null
+      },
+      "L4 012_006": {
+       "n": 5874,
+       "bias": 0.662,
+       "rmse": 1.596,
+       "r": 0.901,
+       "p99_rasio": 1.042,
+       "n_kuat": 532,
+       "bias_kuat": 0.416,
+       "n_sangat_kuat": 8,
+       "bias_sangat_kuat": null
+      },
+      "ERA5 + koreksi v0.1": {
+       "n": 5874,
+       "bias": 0.498,
+       "rmse": 1.526,
+       "r": 0.913,
+       "p99_rasio": 1.096,
+       "n_kuat": 532,
+       "bias_kuat": 0.769,
+       "n_sangat_kuat": 8,
+       "bias_sangat_kuat": null
+      }
+     }
+    }
+   }
+  }
+ ]
+}
