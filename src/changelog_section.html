@@ -1,3 +1,25 @@
+<h3>[0.18.0] — 2026-12-09</h3>
+<h4>Ditambahkan</h4>
+<ul><li>
+<b>Pembanding WAVERYS vs ERA5</b> (<code>riset/waverys.py</code>, <code>riset/waverys_A.json</code>, gambar F1b-06), atas permintaan PI. Ini diagnostik, bukan uji lulus/gagal.
+<ul><li>
+WAVERYS = CMEMS GLOBAL_MULTIYEAR_WAV_001_032 (0,2°, tiap 3 jam), diinterpolasi ke per jam.
+</li><li>
+Buoy domain A dengan saringan S1 + S4; IMOS pada 1.233 pasangan kolokasi titik Incheon.
+</li></ul>
+</li></ul>
+<p>| Terhadap | ERA5 asli (RMSE / r) | WAVERYS (RMSE / r) | ERA5 terkalibrasi (RMSE / r) | |---|---|---|---| | Buoy Incheon | 0,39 / 0,94 | 0,45 / 0,94 | <b>0,22 / 0,94</b> | | Buoy KOB163 | 0,40 / 0,94 | 0,52 / 0,92 | <b>0,23 / 0,94</b> | | Buoy Deokjeokdo | <b>0,20</b> / 0,89 | 0,22 / 0,87 | — | | Buoy Pungdo | <b>0,12</b> / 0,81 | 0,13 / 0,80 | — | | IMOS (tidak independen) | 0,46 / 0,88 | 0,40 / 0,91 | 0,32 / 0,89 (in-sample) |</p>
+<ul><li>
+<ul><li>
+<b>WAVERYS, walau gridnya lebih halus (0,2° vs 0,5°), tidak lebih baik dari ERA5 terhadap buoy.</b> Di buoy lepas pantai WAVERYS malah lebih rendah: rasio P99 0,57 (Incheon) vs ERA5 0,65.
+</li><li>
+Terhadap IMOS, WAVERYS sedikit lebih baik dari ERA5 asli. Ini wajar karena keduanya mengasimilasi altimeter, jadi bukan bukti independen.
+</li><li>
+ERA5 terkalibrasi tetap terbaik di buoy lepas pantai.
+</li></ul>
+</li><li>
+Tab Calculation: entri <b>interpolasi waktu (3-jam → per jam)</b> dengan contoh WAVERYS saat badai 27 Nov 2024.
+</li></ul>
 <h3>[0.17.1] — 2026-12-09</h3>
 <h4>Ditambahkan</h4>
 <ul><li>

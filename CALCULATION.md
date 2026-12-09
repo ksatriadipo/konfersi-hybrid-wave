@@ -100,6 +100,14 @@ $$d_i = 111{,}32\sqrt{\big((\lambda_i-\lambda_0)\cos\varphi_0\big)^2 + (\varphi_
 
 $$w_i = \max\!\Big(1 - \frac{d_i}{R},\ 10^{-3}\Big),\qquad \bar H_\text{sat} = \frac{\sum_i w_i H_i}{\sum_i w_i}$$
 
+#### Interpolasi waktu (3-jam → per jam)
+
+*English: linear temporal interpolation*
+
+**Kenapa dipakai.** WAVERYS tersedia tiap 3 jam, sedangkan buoy dan ERA5 per jam. Agar ketiga produk dibandingkan pada jam yang sama (dan pasangan satelit ±0,5 jam tidak terbuang dua pertiganya), nilai di antara dua waktu WAVERYS diisi dengan garis lurus.
+
+$$H(t) = H(t_0) + \frac{t - t_0}{t_1 - t_0}\,\big(H(t_1) - H(t_0)\big),\qquad t_0 \le t \le t_1$$
+
 ## Distribution Statistics
 
 *English: distribution statistics*

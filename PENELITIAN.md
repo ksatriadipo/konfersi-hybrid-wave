@@ -46,6 +46,14 @@ Lima kandidat saringan diterapkan ke buoy domain A, dinilai dari kewajaran data 
 
 _Dibuat 2026-12-09._
 
+### F1b-06 · WAVERYS vs ERA5 terhadap buoy dan IMOS
+
+![WAVERYS vs ERA5 terhadap buoy dan IMOS](riset/gambar/f1b_06_waverys.png)
+
+Pembanding diagnostik: WAVERYS (0,2°) dan ERA5 (asli & terkalibrasi) terhadap buoy domain A (saringan S1+S4) dan altimeter IMOS di titik Incheon. Perbandingan IMOS tidak independen (asimilasi altimeter).
+
+_Dibuat 2026-12-09._
+
 ## S1 · Lokasi studi Laut Kuning
 
 ### S1-01 · Peta regional lokasi studi

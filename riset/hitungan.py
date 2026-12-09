@@ -15,6 +15,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import xarray as xr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import buoy  # noqa: E402
@@ -250,10 +251,31 @@ def bangun(D):
                         "mewakili sel, buoy mengukur titik: ketiganya tidak identik.",
                   dipakai=[("calib.collocate_point", PKG + "calib.py#L26-L51"), ("MF-5", "#doc=MATHEMATICAL_FOUNDATION&mf-5"), ("DR-12", "#dr=DR-12")])
 
+    # interpolasi waktu WAVERYS (3-jam → per jam), contoh nyata dari cache riset/waverys.py
+    with xr.open_dataset(R / "cache" / "waverys" / "waverys_125.500_37.000.nc") as wd:
+        wv = wd.VHM0.sel(longitude=125.4, latitude=37.0, method="nearest").to_series()
+    wv.index = pd.to_datetime(wv.index)
+    t3 = wv["2024-11-27 06:00":"2024-11-27 12:00"]
+    jam = pd.date_range(t3.index[0], t3.index[-1], freq="h")
+    wi = t3.reindex(t3.index.union(jam)).interpolate("time").reindex(jam)
+    a3, b3 = float(t3.iloc[1]), float(t3.iloc[2])
+    kol_int = ent(id="interpolasi-waktu", judul="Interpolasi waktu (3-jam → per jam)", en="linear temporal interpolation",
+                  kenapa="WAVERYS tersedia tiap 3 jam, sedangkan buoy dan ERA5 per jam. Agar ketiga produk dibandingkan pada jam yang sama "
+                         "(dan pasangan satelit ±0,5 jam tidak terbuang dua pertiganya), nilai di antara dua waktu WAVERYS diisi dengan garis lurus.",
+                  rumus=[r"H(t) = H(t_0) + \frac{t - t_0}{t_1 - t_0}\,\big(H(t_1) - H(t_0)\big),\qquad t_0 \le t \le t_1"],
+                  var=[("t_0, t_1", "dua waktu WAVERYS berurutan (selisih 3 jam)", "jam"), ("H(t)", "Hs hasil interpolasi pada jam t", "m")],
+                  contoh=f"<p>WAVERYS sel 125,4°BT 37,0°LU, badai 27 Nov 2024. Nilai asli tiap 3 jam dan hasil per jam:</p>" +
+                         tabel(["Jam (UTC)", "WAVERYS asli (m)", "Per jam (m)"],
+                               [[str(x)[11:16], f(t3[x], 3) if x in t3.index else "—", f(wi[x], 3)] for x in jam]) +
+                         rf"$$H(10{{:}}00) = {fl(a3)} + \tfrac{{1}}{{3}}\,({fl(b3)} - {fl(a3)}) = {fl(a3 + (b3 - a3) / 3)}\ \text{{m}}$$",
+                  batas="Garis lurus menghaluskan puncak yang jatuh di antara dua waktu model: P99 WAVERYS bisa sedikit lebih rendah dari aslinya. "
+                        "Efek ini kecil dibanding selisih WAVERYS–buoy (±30 %), tetapi tetap dicatat.",
+                  dipakai=[("riset/waverys.py", REPO + "riset/waverys.py"), ("F1b-06", "#penelitian")])
+
     kol = ent(id="kolokasi", judul="Kolokasi (pemasangan data)", en="collocation",
               kenapa="Model dan pengamatan tidak pernah berada di titik dan waktu yang persis sama. Kolokasi adalah aturan memasangkan keduanya. "
                      "Aturan ini menentukan apa yang sebenarnya dibandingkan, jadi harus dicatat dan dipakai konsisten.",
-              anak=[kol_jam, kol_sat])
+              anak=[kol_jam, kol_sat, kol_int])
     E.append(ent(id="data", judul="Data & Quality Control", en="data preparation & quality control", bab=True,
                  kenapa="Sebelum menghitung apa pun, pastikan angka yang masuk layak dipakai dan dipasangkan dengan benar. Kesalahan di tahap ini "
                         "tidak bisa diperbaiki oleh metode secanggih apa pun (<i>garbage in, garbage out</i>).",

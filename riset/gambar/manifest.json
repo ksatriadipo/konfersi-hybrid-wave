@@ -98,6 +98,34 @@
   }
  },
  {
+  "id": "F1b-06",
+  "tahap": "F1b · Validasi dengan buoy KMA",
+  "judul": "WAVERYS vs ERA5 terhadap buoy dan IMOS",
+  "keterangan": "Pembanding diagnostik: WAVERYS (0,2°) dan ERA5 (asli & terkalibrasi) terhadap buoy domain A (saringan S1+S4) dan altimeter IMOS di titik Incheon. Perbandingan IMOS tidak independen (asimilasi altimeter).",
+  "file": "riset/gambar/f1b_06_waverys.png",
+  "dibuat": "2026-12-09",
+  "ringkasan": {
+   "Deokjeokdo": {
+    "ERA5 asli": "RMSE 0.201, r 0.885",
+    "WAVERYS": "RMSE 0.224, r 0.87"
+   },
+   "Pungdo": {
+    "ERA5 asli": "RMSE 0.12, r 0.814",
+    "WAVERYS": "RMSE 0.131, r 0.798"
+   },
+   "Incheon": {
+    "ERA5 asli": "RMSE 0.392, r 0.937",
+    "WAVERYS": "RMSE 0.449, r 0.935",
+    "ERA5 terkalibrasi": "RMSE 0.217, r 0.943"
+   },
+   "KOB163": {
+    "ERA5 asli": "RMSE 0.395, r 0.939",
+    "WAVERYS": "RMSE 0.523, r 0.919",
+    "ERA5 terkalibrasi": "RMSE 0.233, r 0.938"
+   }
+  }
+ },
+ {
   "id": "S1-01",
   "tahap": "S1 · Lokasi studi Laut Kuning",
   "judul": "Peta regional lokasi studi",
