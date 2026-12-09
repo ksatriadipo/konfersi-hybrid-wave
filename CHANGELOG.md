@@ -16,6 +16,16 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.19.4] — 2026-12-09
+
+### Metode
+- **DR-15 → REQUIRES EXPERIMENT** (keputusan PI). Kandidat angin = CMEMS L4 012_006.
+  - Dasar: F1b-08. L4 lebih baik dari ERA5 asli untuk angin kuat di 4/4 buoy domain A, dan tersedia di dekat pantai.
+  - Syarat sebelum dipakai:
+    1. uji homogenitas sambungan dataset 0,25° (1994–2009) dan 0,125° (2007–2026) di periode tumpang tindih 2007–2009;
+    2. uji angin di lebih banyak buoy.
+  - Antrian 1–5 tidak berubah.
+
 ## [0.19.3] — 2026-12-09
 
 ### Diubah

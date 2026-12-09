@@ -217,6 +217,9 @@ REVIEW_PI = {
     "DR-46": dict(status="APPROVED", catatan="PI 2026-12-08 menyetujui kriteria yang direvisi: ≥ 2 buoy di dalam domain berlaku untuk A "
                   "(domain pengembangan); C sebagai domain uji cukup 1 buoy di dalam (2200102) + 2 di tepi barat (2200298, 2200297); "
                   "≤ ±100 km untuk keduanya."),
+    "DR-15": dict(status="REQUIRES EXPERIMENT", catatan='PI 2026-12-09: "Yes bisa kita catat untuk itu, tetep perlu uji homogenitas sambungan '
+                  '2007-2009" → kandidat angin = CMEMS L4 012_006 (F1b-08: lebih baik dari ERA5 asli untuk angin kuat di 4/4 buoy, tersedia di dekat pantai). '
+                  "Syarat sebelum dipakai: (1) uji homogenitas sambungan dataset 0,25° (1994–2009) dan 0,125° (2007–2026); (2) uji angin di lebih banyak buoy."),
     "DR-48": dict(status="APPROVED", catatan='PI 2026-12-09: "c aja" → validasi memakai CMEMS (2023–2026), 2200102 (2007–2026), dan altimeter '
                   "terpisah per misi untuk ekstrem; keterbatasan domain A pada badai besar dicatat."),
     "DR-49": dict(status="APPROVED", catatan='PI 2026-12-09: "Boleh S1 + S4" → buang Hs yang menyimpang > 3 m dari median ±3 jam (S1) dan jam dengan '
