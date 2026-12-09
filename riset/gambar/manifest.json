@@ -48,6 +48,18 @@
   }
  },
  {
+  "id": "F1b-04",
+  "tahap": "F1b · Validasi dengan buoy KMA",
+  "judul": "Uji kalibrasi v0.1 terhadap buoy, domain A",
+  "keterangan": "Kalibrasi QM linear per sektor dari altimeter IMOS (kode v0.1 apa adanya) dinilai terhadap buoy lepas pantai domain A. Target dikunci sebelum uji (commit 6866d3d).",
+  "file": "riset/gambar/f1b_04_uji_kalibrasi_A.png",
+  "dibuat": "2026-12-09",
+  "ringkasan": {
+   "2200185": "bias -0.26→+0.00 m; P99 rasio 0.648→0.946",
+   "2200307": "bias -0.29→-0.01 m; P99 rasio 0.614→0.881"
+  }
+ },
+ {
   "id": "S1-01",
   "tahap": "S1 · Lokasi studi Laut Kuning",
   "judul": "Peta regional lokasi studi",

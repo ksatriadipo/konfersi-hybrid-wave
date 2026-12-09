@@ -1,0 +1,133 @@
+{
+ "target": {
+  "bias": 0.05,
+  "p99": [
+   0.95,
+   1.05
+  ],
+  "bias_besar": 0.3,
+  "ambang_besar": 3.0
+ },
+ "target_commit": "6866d3d",
+ "titik_era5": [
+  125.5,
+  37.0
+ ],
+ "kalibrasi": {
+  "n_lintasan": 1233,
+  "syarat_pantai_km": 20,
+  "misi": [
+   "CFOSAT",
+   "CRYOSAT-2",
+   "ENVISAT",
+   "ERS-1",
+   "ERS-2",
+   "GFO",
+   "HY-2",
+   "HY-2B",
+   "JASON-1",
+   "JASON-2",
+   "JASON-3",
+   "SARAL",
+   "SENTINEL-3A",
+   "SENTINEL-3B",
+   "SENTINEL-6A",
+   "SWOT",
+   "TOPEX"
+  ],
+  "sektor_valid_tahun_genap": 4,
+  "bentuk": "per sektor",
+  "parameter": {
+   "315-45": {
+    "n": 387,
+    "a": 1.431,
+    "b": -0.081,
+    "fallback": false
+   },
+   "45-135": {
+    "n": 112,
+    "a": 1.174,
+    "b": 0.002,
+    "fallback": false
+   },
+   "135-225": {
+    "n": 343,
+    "a": 1.493,
+    "b": 0.043,
+    "fallback": false
+   },
+   "225-315": {
+    "n": 391,
+    "a": 1.545,
+    "b": -0.028,
+    "fallback": false
+   }
+  }
+ },
+ "hasil": [
+  {
+   "kode": "2200185",
+   "nama": "Incheon",
+   "asli": {
+    "n": 24838,
+    "bias": -0.262,
+    "rmse": 0.401,
+    "r": 0.937,
+    "p99_rasio": 0.648,
+    "n_besar": 333,
+    "bias_besar": -1.519,
+    "lulus": {
+     "bias": false,
+     "p99": false,
+     "bias_besar": false
+    }
+   },
+   "terkalibrasi": {
+    "n": 24838,
+    "bias": 0.003,
+    "rmse": 0.221,
+    "r": 0.943,
+    "p99_rasio": 0.946,
+    "n_besar": 333,
+    "bias_besar": -0.538,
+    "lulus": {
+     "bias": true,
+     "p99": false,
+     "bias_besar": false
+    }
+   }
+  },
+  {
+   "kode": "2200307",
+   "nama": "KOB163",
+   "asli": {
+    "n": 6731,
+    "bias": -0.286,
+    "rmse": 0.544,
+    "r": 0.839,
+    "p99_rasio": 0.614,
+    "n_besar": 108,
+    "bias_besar": -2.095,
+    "lulus": {
+     "bias": false,
+     "p99": false,
+     "bias_besar": false
+    }
+   },
+   "terkalibrasi": {
+    "n": 6731,
+    "bias": -0.015,
+    "rmse": 0.42,
+    "r": 0.835,
+    "p99_rasio": 0.881,
+    "n_besar": 108,
+    "bias_besar": -1.341,
+    "lulus": {
+     "bias": true,
+     "p99": false,
+     "bias_besar": false
+    }
+   }
+  }
+ ]
+}

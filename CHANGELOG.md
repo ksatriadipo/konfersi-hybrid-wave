@@ -16,6 +16,24 @@ Bagian **Metode** dipakai untuk perubahan algoritma downscaling. Perubahan seper
 
 ---
 
+## [0.14.0] — 2026-12-09
+
+### Metode
+- **Uji independen pertama kalibrasi v0.1 terhadap buoy** (`riset/uji_kalibrasi.py`, `riset/uji_kalibrasi_A.json`, gambar F1b-04).
+  - Kalibrasi dihitung dari satelit saja dengan kode v0.1 apa adanya: 1.233 lintasan, 17 misi, 4 sektor valid, kemiringan a = 1,17–1,55.
+  - Buoy hanya menilai. Target dikunci sebelum uji (commit 6866d3d).
+  - **Hasil: 1 dari 3 target lulus di kedua buoy.**
+
+    | Buoy | Bias rata-rata | Rasio P99 (target 0,95–1,05) | Bias Hs ≥ 3 m (target ±0,3) |
+    |---|---|---|---|
+    | 2200185 Incheon | −0,262 → **+0,003 ✓** | 0,648 → **0,946 ✗** | −1,52 → **−0,54 ✗** |
+    | 2200307 KOB163 | −0,286 → **−0,015 ✓** | 0,614 → **0,881 ✗** | −2,10 → **−1,34 ✗** |
+
+  - Kesimpulan apa adanya: koreksi linear memperbaiki kondisi rata-rata (RMSE Incheon 0,40 → 0,22 m), tetapi gelombang besar masih diremehkan.
+  - Rasio P99 Incheon 0,946 dicatat **gagal** walau hanya 0,004 di bawah target. Target tidak dibulatkan.
+  - Bukti ini masuk antrian 3 (DR-13/14, bentuk kalibrasi). Tidak ada penyetelan yang dicoba.
+  - Kartu H1 diberi catatan uji independen; status tidak diubah.
+
 ## [0.13.1] — 2026-12-09
 
 ### Metode

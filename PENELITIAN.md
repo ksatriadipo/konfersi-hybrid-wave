@@ -30,6 +30,14 @@ Pasangan per jam ERA5 vs buoy KMA di domain A (Incheon sebagai panel utama), Q�
 
 _Dibuat 2026-12-09._
 
+### F1b-04 · Uji kalibrasi v0.1 terhadap buoy, domain A
+
+![Uji kalibrasi v0.1 terhadap buoy, domain A](riset/gambar/f1b_04_uji_kalibrasi_A.png)
+
+Kalibrasi QM linear per sektor dari altimeter IMOS (kode v0.1 apa adanya) dinilai terhadap buoy lepas pantai domain A. Target dikunci sebelum uji (commit 6866d3d).
+
+_Dibuat 2026-12-09._
+
 ## S1 · Lokasi studi Laut Kuning
 
 ### S1-01 · Peta regional lokasi studi
